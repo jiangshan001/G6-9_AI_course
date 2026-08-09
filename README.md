@@ -5,6 +5,16 @@
 
 学生会逐步经历：认识问题、认识 AI、理解机器学习与工具配置、进行数据分析、学习图像处理与计算机视觉，并把这些知识连接到后续的海洋垃圾识别原型和项目展示。当前公开仓库已经提供 Lesson 1–5 的主要材料；Lesson 6–8 仍属于课程整体规划或后续开发方向。
 
+## 📝 最近更新
+
+### 2026-08-09｜Lesson 4 数据分析课程升级
+
+- Lesson 4 扩展为约 3 小时课堂，保留基础统计，并新增 Correlation 深化、Linear Regression、ANOVA、PCA 和 K-means Clustering；
+- 主 Notebook 继续只有一个：103 个 Cell，使用问题 → 预测 → 运行 → 观察 → 解释的节奏；
+- 课堂 Slide 更新为 67 页，讲义更新为 16 页；Slide 先定义 r 和 p-value，再进入计算和解释，并移除观众页右下角素材标注；
+- 指定的逐页 Teacher Notes 已扩展为可直接授课的脚本，包含讲解词、提问、Cell、预期观察、常见误区和过渡；
+- 新增 [Lesson 4 高级内容开发报告](./05_课程/04_数据分析与统计/LESSON4_ADVANCED_UPDATE_REPORT.md) 与完整 QA 记录。
+
 ## 📚 课程快速导航
 
 下表是任课老师最适合先看的入口。链接均指向当前公开仓库中实际存在的文件。
@@ -14,7 +24,7 @@
 | Lesson 1 | [项目背景与目标](./05_课程/01_项目背景与目标/) | [中文讲义 PDF](./05_课程/01_项目背景与目标/03_课件/zh/lesson01_zh.pdf) | [中文 Slide PDF](./05_课程/01_项目背景与目标/03_课件/zh/lesson01_slides_zh.pdf) | — | [教师说明](./05_课程/01_项目背景与目标/lesson01_teacher_notes.md) | 已上传；课前需复核部分素材 |
 | Lesson 2 | [认识 AI](./05_课程/02_认识AI/) | [中文讲义 PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_zh.pdf) | [中文 Slide PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_slides_zh.pdf) | —（轻量文本练习） | [教师说明](./05_课程/02_认识AI/lesson02_teacher_notes.md) | 已上传 |
 | Lesson 3 | [机器学习与工具配置](./05_课程/03_机器学习与工具配置/) | [中文讲义 PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_zh.pdf) | [中文 Slide PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_slides_zh.pdf) | [hello_ai](./05_课程/03_机器学习与工具配置/05_Notebook/hello_ai.ipynb)；[环境检查](./05_课程/03_机器学习与工具配置/05_Notebook/environment_check.ipynb) | [教师说明](./05_课程/03_机器学习与工具配置/lesson03_teacher_notes.md) | 已上传 |
-| Lesson 4 | [数据分析与统计](./05_课程/04_数据分析与统计/) | [中文讲义 PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf) | [中文 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf) | [主 Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb) | [教师说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md) | 已上传 |
+| Lesson 4 | [数据分析与统计](./05_课程/04_数据分析与统计/) | [中文讲义 PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf) | [中文 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf) | [主 Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb) | [课程说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[逐页 Slide 备注](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh_teacher_notes.md) | 已上传 |
 | Lesson 5 | [图像处理与计算机视觉](./05_课程/05_图像处理与计算机视觉/) | [中文讲义 PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf) | [中文 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf) | [主 Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing.ipynb) | [Slide Teacher Notes](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh_teacher_notes.md) | 🚧 开发中；公开素材许可待确认 |
 
 ## 👩‍🏫 任课老师快速开始
@@ -188,7 +198,7 @@ UCharm_AI_course/
 
 **主要内容**
 
-从 Mean、Median、Mode、Range、Variance 和 Standard Deviation 开始，逐步学习 DataFrame、缺失值、分布、异常值、Bar Chart、Pie Chart、Histogram、Box Plot、Scatter Plot、Correlation、时间趋势和简单 groupby。最后用模拟海洋垃圾数据完成“哪个海滩需要优先清理”的 Mini Project，并练习写出有范围、有边界的结论。
+从 Mean、Median、Mode、Range、Variance 和 Standard Deviation 开始，逐步学习 DataFrame、缺失值、分布、异常值、Bar Chart、Pie Chart、Histogram、Box Plot、Scatter Plot、Correlation、Linear Regression、ANOVA、PCA、K-means Clustering 和简单 groupby。最后用模拟海洋垃圾数据完成 Marine Debris Data Investigation，并练习写出有证据、有范围、有边界的结论。
 
 **课堂使用**
 
@@ -201,6 +211,7 @@ UCharm_AI_course/
 - 数据字典：[data_dictionary.md](./05_课程/04_数据分析与统计/06_数据/data_dictionary.md)
 - Teacher Notes：[课程教师说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[逐页 Slide 备注](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh_teacher_notes.md)
 - QA 与执行记录：[讲义 QA](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh_QA.md)、[Slide QA](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh_QA.md)、[Notebook 执行检查](./05_课程/04_数据分析与统计/07_输出/notebook_execution_check.md)
+- 高级内容报告：[LESSON4_ADVANCED_UPDATE_REPORT.md](./05_课程/04_数据分析与统计/LESSON4_ADVANCED_UPDATE_REPORT.md)
 - 历史版本：[旧 Notebook 归档](./05_课程/04_数据分析与统计/05_Notebook/99_archive/old_notebooks_20260808/)
 
 这是当前唯一的主 Notebook，不需要在 student、teacher 和 demo 三个版本之间选择。CSV 是模拟教学数据，不代表真实海滩或全球海洋垃圾统计；具体边界请先看数据字典。

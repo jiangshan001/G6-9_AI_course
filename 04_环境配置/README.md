@@ -2,7 +2,7 @@
 
 ## 主方案
 
-主方案是 **Miniconda + Python 3.12 + conda-forge/JupyterLab + 项目固定依赖**。选择 Python 3.12 是为了让 NumPy、Pandas、Matplotlib、scikit-learn、Pillow 和 OpenCV 在学生电脑上有更成熟的 Windows 二进制包；这不表示 Python 3.14 不可用，而是本课程先固定一个较稳的教学基线。
+主方案是 **Miniconda + Python 3.12 + conda-forge/JupyterLab + 项目固定依赖**。选择 Python 3.12 是为了让 NumPy、Pandas、Matplotlib、SciPy、scikit-learn、Pillow 和 OpenCV 在学生电脑上有更成熟的 Windows 二进制包；这不表示 Python 3.14 不可用，而是本课程先固定一个较稳的教学基线。
 
 官方入口：
 
@@ -77,6 +77,10 @@ python -m pip install --no-index --find-links offline_wheels -r requirements.txt
 
 Miniconda 安装器本身也应提前下载并校验 SHA-256；不要把个人账号、学生照片或隐私数据放入离线包。
 
+## Lesson 4 新增依赖
+
+Lesson 4 的单一主 Notebook 额外使用 SciPy 的 pearsonr/f_oneway，以及 scikit-learn 的 PCA/KMeans。它们已写入 requirements.txt、environment.yml 和 verify_environment.py；教师应在课堂前运行环境检查。
+
 ## 课前检查
 
-教师应先运行 `verify_environment.py`，然后按 `06_教师公共资源/课堂管理/teacher_preflight_checklist.md` 检查：JupyterLab 能打开、浏览器能显示图表、学生账号不需要上传隐私、项目路径没有空格/权限问题、课程 4 三个 Notebook 可以从头执行。
+教师应先运行 `verify_environment.py`，然后按 `06_教师公共资源/课堂管理/teacher_preflight_checklist.md` 检查：JupyterLab 能打开、浏览器能显示图表、学生账号不需要上传隐私、项目路径没有空格/权限问题、Lesson 4 的单一主 Notebook 可以从头执行。

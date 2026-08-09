@@ -2,28 +2,32 @@
 
 ## 输出
 
-- `lesson04_slides_zh.tex`：XeLaTeX / ctexbeamer / 16:9 中文课堂 Slide；
-- `lesson04_slides_zh.pdf`：与主 Notebook 同步的课堂投影版；
-- `lesson04_slides_zh_teacher_notes.md`：Slide 页码到 Notebook cell/Experiment 的课堂脚本；
-- `lesson04_slides_zh_references.bib`：概念和数据来源登记；
-- `lesson04_slides_zh_assets_manifest.csv`：素材清单；
-- `lesson04_slides_zh_QA.md`：编译、渲染和同步检查记录。
+- lesson04_slides_zh.tex：XeLaTeX、ctexbeamer、16:9 中文课堂 Slide
+- lesson04_slides_zh.pdf：67 页课堂 Slide
+- lesson04_slides_zh_teacher_notes.md：Slide → Notebook Cell 的逐页课堂脚本
+- lesson04_slides_zh_references.bib：数据、官方文档和研发参考登记
+- lesson04_slides_zh_assets_manifest.csv：图片和原始素材清单
+- lesson04_slides_zh_QA.md：编译、渲染、同步和视觉检查
 
 ## 同步原则
 
-Slide 只讲概念、问题、预测和观察，不堆 Python 代码；具体代码放在唯一主 Notebook `../../05_Notebook/lesson04_data_analysis.ipynb`。课堂节奏按下面的顺序循环：
+Slide 只负责概念、问题、预测、观察和总结；具体 Python 代码放在唯一主 Notebook：
 
-`Slide 概念 → 打开 Notebook Experiment → 先预测 → 运行 → 看图/数字 → Slide 总结 → 下一 Experiment`。
+05_Notebook/lesson04_data_analysis.ipynb
 
-Experiment 1--6 对应数字统计；Experiment 7--8 对应 DataFrame 和缺失值；Experiment 9--13 对应类别图、分布图和离群值；Experiment 14--17 对应散点图、相关、Groupby 和时间趋势；最后进入 Mini Project。
+课堂循环：
+
+Slide 概念 → Notebook Experiment → 先预测 → 运行 → 看图/数字 → Slide 总结 → 下一 Experiment
+
+Slide 4–21 对应基础统计，22–33 对应 Correlation，34–40 对应 Linear Regression，41–48 对应 ANOVA，49–55 对应 PCA，56–63 对应 Clustering，64–67 对应综合挑战和退出检查。
+
+Slide 28 先定义 correlation coefficient（相关系数）r，再让学生观察 r 的范围；Slide 45 先定义 p-value，再运行 ANOVA。观众页不放右下角素材或课程提示标注，素材来源和教学备注分别保留在 manifest、references 和 Teacher Notes 中。
 
 ## 编译
 
-从本目录运行 XeLaTeX 两次：
+从本目录运行 XeLaTeX 至少两次：
 
-```powershell
-xelatex -interaction=nonstopmode -halt-on-error lesson04_slides_zh.tex
-xelatex -interaction=nonstopmode -halt-on-error lesson04_slides_zh.tex
-```
+    xelatex -interaction=nonstopmode -halt-on-error lesson04_slides_zh.tex
+    xelatex -interaction=nonstopmode -halt-on-error lesson04_slides_zh.tex
 
-主要流程图仍使用 inline TikZ；Bar Chart 页保留 TeX 示意，Pie Chart 和 Box Plot 页使用 `assets/` 中的下载素材。图片来源、许可和裁剪说明记录在 `lesson04_slides_zh_assets_manifest.csv`、`lesson04_slides_zh_references.bib` 与 Teacher Notes 中。
+主要概念图使用 inline TikZ；Pie Chart 和 Box Plot 使用 assets 目录中的下载素材。图像来源、许可和裁剪说明见 assets manifest 与 references bib。

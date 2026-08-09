@@ -1,33 +1,48 @@
-# 第 4 课：数据分析与统计
+# Lesson 4：数据分析与统计
 
-## 本课定位
+## 课程定位
 
-本课把“数据侦探”做成一条明显的五级阶梯：
+本课约 3 小时，从小数字和基础统计开始，逐步进入两个变量的 Correlation 与 Linear Regression、多个组的 ANOVA、多特征数据的 PCA，以及没有 Label 时的 K-means Clustering。
 
-1. 认识数据：从 5 个数字开始；
-2. 描述数据：Mean、Median、Mode、Range、Variance、Standard Deviation；
-3. 画图看数据：Bar Chart、Pie Chart、Histogram、Box Plot、Scatter Plot；
-4. 比较数据：Missing Value、Outlier、Correlation、时间趋势和简单 Groupby；
-5. 发现规律：完成“哪个海滩最需要优先清理”的 Mini Project。
+课堂节奏固定为：
 
-## 文件导航
+QUESTION → PREDICT → RUN → OBSERVE → EXPLAIN → CONNECT
 
-- `03_课件/zh/lesson04_zh.tex`、`lesson04_zh.pdf`：重新组织后的中文讲义；
-- `03_课件/zh/lesson04_slides_zh.tex`、`lesson04_slides_zh.pdf`：与 Notebook 同步的课堂 Slide；
-- `03_课件/zh/lesson04_slides_zh_teacher_notes.md`：Slide 到 Notebook Experiment 的逐页课堂脚本；
-- `05_Notebook/lesson04_data_analysis.ipynb`：本课唯一主 Notebook，教师和学生使用同一个文件；
-- `06_数据/marine_debris_data.csv`：120 行模拟教学数据；
-- `06_数据/data_dictionary.md`：每列含义、单位、特殊记录、来源与限制；
-- `05_Notebook/99_archive/old_notebooks_20260808/`：旧学生版、教师版、演示版及其说明，作为可恢复历史归档；
-- `03_课件/zh/*_QA.md`：讲义和 Slide 检查记录；
-- `07_输出/notebook_execution_check.md`：Restart Kernel and Run All 执行检查记录。
+学生不需要先学习复杂公式。每个新概念先回答“它在帮助我们解决什么问题”，再在 Notebook 中做一个小实验。
 
-## 启动和运行
+## 主要文件
 
-建议从 `05_Notebook/` 文件夹启动 JupyterLab，打开 `lesson04_data_analysis.ipynb`。Notebook 同时支持从 Lesson 4 根目录启动，因为它会尝试项目内的相对路径候选；不使用任何 `C:\Users\...` 绝对路径。
+- 讲义：03_课件/zh/lesson04_zh.tex 和 lesson04_zh.pdf
+- 课堂 Slide：03_课件/zh/lesson04_slides_zh.tex 和 lesson04_slides_zh.pdf
+- Slide 教师备注：03_课件/zh/lesson04_slides_zh_teacher_notes.md
+- 唯一主 Notebook：05_Notebook/lesson04_data_analysis.ipynb
+- 教学数据：06_数据/marine_debris_data.csv
+- 数据字典：06_数据/data_dictionary.md
+- 执行后的 Notebook：07_输出/executed/lesson04_data_analysis_executed.ipynb
+- 执行记录：07_输出/notebook_execution_check.md
+- 高级内容开发报告：LESSON4_ADVANCED_UPDATE_REPORT.md
 
-课堂上每个主要段落都使用“先预测 - 再运行 - 观察 - 解释 - 连接项目”的节奏。完成课堂后选择 **Restart Kernel and Run All**，从第一格到最后一格运行一次。
+旧版 Student / Teacher / Demo Notebook 已移动到 05_Notebook/99_archive，不删除原始数据或参考资料。
+
+## Notebook 结构
+
+1. 基础描述统计：Mean、Median、Mode、Range、Variance、Standard Deviation；
+2. 数据身份、DataFrame、Missing Value；
+3. Bar Chart、Pie Chart、Histogram、bins、Box Plot、Outlier；
+4. Scatter Plot、Positive / Negative / No clear、Strong / Weak、Correlation coefficient；
+5. Outlier 对 r 的影响、Correlation 不等于 Causation、Groupby；
+6. Linear Regression：输入/输出、回归线、Slope、Intercept、Prediction、Error 与边界；
+7. ANOVA：组间差异、组内波动、p-value 直觉；
+8. PCA：多 features、Standardize、PC1、PC2、解释边界；
+9. Clustering：无标签散点、K=3、最近中心、更新、改变 K；
+10. PCA + K-means 与 Marine Debris Data Investigation 综合挑战。
+
+## 运行方式
+
+建议从 05_Notebook 目录启动 JupyterLab。Notebook 使用相对路径，也支持从 Lesson 4 根目录启动。课堂结束必须执行 Restart Kernel → Run All，确认 103 个 Cell 从头到尾成功。
+
+依赖 SciPy 和 scikit-learn，具体版本见项目根目录 04_环境配置/requirements.txt 与 environment.yml。
 
 ## 数据边界
 
-CSV 明确标记为 `simulated_teaching_data`，不是 NOAA 数据子集，也不代表真实海滩污染趋势。学生的结论必须写出数据范围和限制；真实项目还要记录调查面积、天气、潮汐、观察者、重复调查和分类规则。
+marine_debris_data.csv 明确标记为 Synthetic Teaching Dataset。它不是 NOAA 观测数据，不代表真实海滩，也不能支持全球海洋垃圾或清理优先级的现实结论。异常记录、缺失值、派生表和字段限制见 data_dictionary.md。

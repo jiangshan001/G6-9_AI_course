@@ -1,7 +1,7 @@
 \PassOptionsToClass{fontset=fandol}{ctexbeamer}
 \documentclass[aspectratio=169,10pt]{ctexbeamer}
 
-% Lesson 4 classroom slides.  Compile with XeLaTeX.
+% Lesson 4 classroom slides. Compile with XeLaTeX.
 \setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular,BoldItalicFont=FandolSong-Bold]
 \setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold,ItalicFont=FandolHei-Regular,BoldItalicFont=FandolHei-Bold]
 \setCJKmonofont{FandolFang-Regular}
@@ -35,6 +35,7 @@
 \setbeamerfont{title}{size=\fontsize{32}{38}\selectfont,series=\bfseries}
 \setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
 \setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\hfuzz=3pt
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.25}
 \renewcommand{\tabularxcolumn}[1]{p{#1}}
@@ -51,7 +52,6 @@
 \setbeamertemplate{itemize subitem}{\color{Teal}\scriptsize$\blacktriangleright$}
 
 \newcommand{\term}[1]{\textbf{\color{DeepBlue}#1}}
-\newcommand{\source}[1]{\vfill\par\scriptsize\color{gray}\raggedleft #1\par}
 \newcommand{\askbox}[2]{%
   \begin{tcolorbox}[colback=PaleAccent,colframe=Accent,colbacktitle=Accent,coltitle=DeepBlue,
     boxrule=0.8pt,arc=1.5mm,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,
@@ -65,15 +65,15 @@
     #2
   \end{tcolorbox}}
 \tikzset{
-  flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,minimum width=2.65cm,minimum height=0.85cm},
-  flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,minimum width=2.65cm,minimum height=0.85cm},
-  flowaccent/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,minimum width=2.65cm,minimum height=0.85cm},
+  flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,minimum width=2.40cm,minimum height=0.82cm},
+  flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,minimum width=2.40cm,minimum height=0.82cm},
+  flowaccent/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,minimum width=2.40cm,minimum height=0.82cm},
   arrow/.style={-{Latex[length=3mm]},thick,draw=DeepBlue}
 }
 
 \begin{document}
 
-% TEACHER NOTE: 建议 2 分钟；读出“先问、再跑、再解释”。
+% 1
 \begin{frame}[plain]
   \vspace{0.65cm}
   \begin{center}
@@ -83,34 +83,71 @@
     \vspace{0.85cm}
     {\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
     \vspace{0.55cm}
-    {\Large 第 4 课：先预测，再让图表说话\par}
+    {\Large Lesson 4：从数字到证据\par}
     \vspace{0.50cm}
-    {\large “海洋垃圾智能监测 AI 项目”\par}
+    {\large 海洋垃圾调查：先预测，再让图表说话\par}
   \end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 3 分钟；让学生说出最想用数据回答的问题。
-\begin{frame}[t]{今天的节奏：Concept → Code → Observe → Think}
+% 2
+\begin{frame}[t]{今天的三小时路线：从描述到发现}
+\begin{center}
+\begin{tikzpicture}[node distance=0.28cm]
+\node[flowaccent] (a) {A 基础统计\\45--50 min};
+\node[flowteal,right=of a] (b) {B Correlation\\+ Regression\\45--50 min};
+\node[flow,right=of b] (c) {C ANOVA\\30--35 min};
+\node[flowteal,right=of c] (d) {D PCA\\30--35 min};
+\node[flowaccent,right=of d] (e) {E Clustering\\30--35 min};
+\draw[arrow] (a)--(b)--(c)--(d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{center}
+\small 综合挑战：把 DATA 变成\\EVIDENCE，再提出有边界的建议。
+\end{center}
+\end{frame}
+
+% 3
+\begin{frame}[t]{今天不是“看老师运行代码”}
 \begin{center}
 \begin{tikzpicture}[node distance=0.45cm]
-\node[flowaccent] (a) {概念\\Concept};
-\node[flowteal,right=of a] (b) {代码\\Code};
-\node[flow,right=of b] (c) {观察\\Observe};
-\node[flowaccent,right=of c] (d) {思考\\Think};
+\node[flowaccent] (a) {QUESTION\\问题};
+\node[flowteal,right=of a] (b) {PREDICT\\先猜};
+\node[flow,right=of b] (c) {RUN\\运行};
+\node[flowteal,right=of c] (d) {OBSERVE\\观察};
+\node[flowaccent,right=of d] (e) {EXPLAIN\\解释};
+\draw[arrow] (a)--(b)--(c)--(d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+\item 每个 Experiment 先停下来，和同伴说出预测。
+\item 代码只是测量和画图的工具；答案还要用语言解释。
+\item 今天全班使用同一个主 Notebook：lesson04\_data\_analysis.ipynb。
+\end{itemize}
+\askbox{现在打开}{Notebook，但先不要运行；等 Slide 出现 Experiment 提示。}
+\end{frame}
+
+% 4
+\begin{frame}[t]{PART A｜先描述一组数字}
+\begin{center}
+\begin{tikzpicture}[node distance=0.42cm]
+\node[flowaccent] (a) {数字\\5, 7, 8, 8, 10};
+\node[flowteal,right=of a] (b) {统计量\\Typical? Spread?};
+\node[flow,right=of b] (c) {图表\\看分布};
+\node[flowaccent,right=of c] (d) {证据\\海滩决策};
 \draw[arrow] (a)--(b)--(c)--(d);
 \end{tikzpicture}
 \end{center}
-\vspace{0.35cm}
-\begin{itemize}
-\item 五级阶梯：认识数字 → 描述数据 → 画图 → 比较 → 发现规律。
-\item 数据文件是模拟教学数据，不是真实海滩调查。
-\item 今天教师和学生使用同一个主 Notebook。
-\end{itemize}
-\askbox{现在打开}{`05\_Notebook/lesson04\_data\_analysis.ipynb`，先不要运行；每次先听问题、做预测。}
+\vspace{0.55cm}
+\begin{center}
+\Large Mean · Median · Mode · Range · Variance · Standard Deviation
+\end{center}
+\askbox{课堂规则}{先学会“它在回答什么问题”，再看 Python 怎么算。}
 \end{frame}
 
-% TEACHER NOTE: 建议 5 分钟；学生先口头回答，再运行 Experiment 1。
-\begin{frame}[t]{Experiment 1｜Mean：平均分配以后，每次大约多少？}
+% 5
+\begin{frame}[t]{Experiment 1｜Mean：平均分配以后是多少？}
 \begin{center}
 \begin{tikzpicture}[x=0.72cm,y=0.72cm]
 \foreach \x/\n in {0/5,1/7,2/8,3/8,4/10}{\fill[Teal!25] (\x,0) rectangle +(0.75,0.75);\node at (\x+0.375,0.375){\n};}
@@ -118,60 +155,79 @@
 \node[below] at (2.2,-0.4) {总数 ÷ 5 次调查};
 \end{tikzpicture}
 \end{center}
-\askbox{先预测}{平均数大约在哪里？运行 Notebook Experiment 1，比较 `sum() / len()` 与 `numpy.mean()`。}
 \vspace{0.25cm}
-平均数回答“平均摊开以后是多少”，但不保证每一次都接近它。
+\askbox{先预测}{如果把 5、7、8、8、10 平均分给 5 次调查，你猜每次大约是多少？}
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；回收奇数和偶数的不同答案。
-\begin{frame}[t]{Experiment 2｜Median：排序后谁站在中间？}
+% 6
+\begin{frame}[t]{Mean 是中心的一个描述，不是每一天的答案}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.46\textwidth}
-\tealbox{奇数个}{3，4，6，7，9\\中间值 = 6}
+\tealbox{Mean 在回答}{如果把所有数量重新平均分配，每个位置大约是多少？}
 \end{column}
 \begin{column}{0.46\textwidth}
-\askbox{偶数个}{3，4，6，7，9，20\\中间两个 = 6 和 7\\Median = (6+7) ÷ 2}
+\askbox{运行 Notebook 后追问}{平均数是 8，是否表示每一天都发现 8 件？为什么？}
 \end{column}
 \end{columns}
-\vspace{0.4cm}
-\textbf{Notebook：}Experiment 2 会把数字排序，再比较奇数和偶数的中位数。
+\vspace{0.45cm}
+\begin{center}
+\Large 统计量是“压缩信息”的方式；压缩以后仍要记得它丢掉了一些细节。
+\end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 3 分钟；用“最常出现”而不是“正中间”做对比。
-\begin{frame}[t]{Experiment 3｜Mode：什么类别最常见？}
+% 7
+\begin{frame}[t]{Experiment 2｜Median：排队以后谁站在中间？}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{奇数个}{3、5、6、8、9\\中间值 = 6}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{偶数个}{3、5、6、8\\中间两个 = 5 和 6\\Median = (5+6) ÷ 2}
+\end{column}
+\end{columns}
+\vspace{0.45cm}
+\askbox{现在打开 Notebook}{Experiment 2 会先排序；请比较奇数个和偶数个数据。}
+\end{frame}
+
+% 8
+\begin{frame}[t,shrink=8]{Experiment 3｜Mode：谁出现得最多？}
 \small
 \begin{center}
-\begin{tikzpicture}[x=0.8cm,y=0.55cm]
-\foreach \x/\h/\lab in {0/3/瓶,1/1/袋,2/1/渔网,3/0/易拉罐}{%
-  \fill[Teal!70] (\x,0) rectangle +(0.6,\h);
-  \node[below] at (\x+0.3,-0.1) {\lab};
-  \node[above] at (\x+0.3,\h+0.1) {\h};}
+\begin{tikzpicture}[x=1.0cm,y=0.55cm]
+\foreach \x/\h/\lab in {0/3/塑料瓶,1/1/塑料袋,2/1/渔网,3/0/易拉罐}{%
+  \fill[Teal!70] (\x,0) rectangle +(0.65,\h);
+  \node[below] at (\x+0.32,-0.12) {\lab};
+  \node[above] at (\x+0.32,\h+0.12) {\h};}
 \end{tikzpicture}
 \end{center}
-\askbox{先预测}{在“瓶、瓶、渔网、袋、瓶”中，众数是什么？}
-众数回答“最常出现”，不是“总数量最多”，也不是“平均重量”。
+\askbox{先预测}{塑料瓶、塑料瓶、渔网、塑料袋、塑料瓶的 Mode 是什么？}
+\vspace{0.20cm}
+\begin{center}
+\large Mode 可以描述最常见的数字，也可以描述最常见的类别。
+\end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 5 分钟；运行 Experiment 4 后追问为什么中位数更稳。
-\begin{frame}[t]{Experiment 4｜一个极端值会把 Mean 拉走}
+% 9
+\begin{frame}[t,shrink=8]{一个极端值会把 Mean 拉向哪里？}
 \small
-\footnotesize
+\small
 \begin{tabularx}{\textwidth}{B{3.3cm}Y Y}
 \toprule
-数据 & 平常几天 & 加入暴雨后的一天 \\
+数据 & 普通几天 & 加入一个特殊日 \\
 \midrule
-数值 & 3，4，4，5，5 & 3，4，4，5，5，30 \\
+数字 & 3、4、4、5、5 & 3、4、4、5、5、30 \\
 Mean & 接近 4 & 明显变大 \\
 Median & 接近 4 & 变化较小 \\
-Mode & 看出现次数 & 仍然看出现次数 \\
+Mode & 看出现次数 & 仍看出现次数 \\
 \bottomrule
 \end{tabularx}
-\vspace{0.05cm}
-\scriptsize\textbf{想一想：}30 是错误，还是暴雨后的特殊事件？先问来源，不要自动删除。
+\vspace{0.2cm}
+\askbox{追问}{30 是录入错误，还是暴雨后的特殊事件？先查来源，不要自动删除。}
 \end{frame}
 
-% TEACHER NOTE: 建议 3 分钟；把 range 说成“最宽跨度”。
-\begin{frame}[t]{Experiment 5｜Range：最大值和最小值之间有多远？}
+% 10
+\begin{frame}[t]{Experiment 5｜Range：最大值和最小值有多远？}
 \begin{center}
 \begin{tikzpicture}[x=0.12cm,y=1cm]
 \draw[DeepBlue,very thick] (5,0)--(10,0);
@@ -181,250 +237,958 @@ Mode & 看出现次数 & 仍然看出现次数 \\
 \node[below] at (7.5,-0.35) {Range = 10 - 5 = 5};
 \end{tikzpicture}
 \end{center}
-\textbf{限制：}极差只看两个端点；还要看中位数、分布和标准差，才知道中间的数据怎样聚集。
-\end{frame}
-
-% TEACHER NOTE: 建议 5 分钟；运行 Experiment 6 前让学生投票 A/B。
-\begin{frame}[t]{Experiment 6｜平均数一样，分布也一样吗？}
-\begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.47\textwidth}
-\tealbox{A：聚得紧}{9，10，10，10，11\\平均数 = 10}
-\end{column}
-\begin{column}{0.47\textwidth}
-\askbox{B：更分散}{1，5，10，15，19\\平均数 = 10}
-\end{column}
-\end{columns}
-\vspace{0.35cm}
-方差把“离平均数有多远”的信息汇总；标准差让我们用原来的单位描述分散程度。\textbf{标准差小 = 更紧，标准差大 = 更散。}
-\end{frame}
-
-% TEACHER NOTE: 建议 3 分钟；让学生按相对路径打开 Notebook。
-\begin{frame}[t]{现在打开 Notebook：第一次读取 CSV}
+\vspace{0.25cm}
 \begin{center}
-\begin{tikzpicture}[node distance=0.55cm]
-\node[flowaccent] (question) {数据是什么？};
-\node[flowteal,right=of question] (run) {Experiment 7\\运行};
-\node[flow,right=of run] (observe) {看 row、column\\head、shape};
-\draw[arrow] (question)--(run)--(observe);
-\end{tikzpicture}
+\Large Range 很直观，但只看两个端点；还要观察中间的数据。
 \end{center}
-\vspace{0.35cm}
-\textbf{运行前问：}一行代表什么？120 行和 10 列分别说明什么？\par
-\textbf{运行后说：}我们现在知道数据的形状了，但还没有回答海滩哪个更重要。
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；把 DataFrame 说成带标签的表格。
-\begin{frame}[t]{Experiment 7｜DataFrame：带标签的表格}
+% 11
+\begin{frame}[t,shrink=10]{Experiment 6｜平均数相同，分布也一样吗？}
 \small
 \begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.57\textwidth}
-\footnotesize
-\begin{tabularx}{\linewidth}{B{2.2cm}Y}
+\begin{column}{0.47\textwidth}
+\tealbox{A：聚得紧}{9、10、10、10、11\\Mean = 10\\Standard Deviation 小}
+\end{column}
+\begin{column}{0.47\textwidth}
+\askbox{B：更分散}{1、5、10、15、19\\Mean = 10\\Standard Deviation 大}
+\end{column}
+\end{columns}
+\vspace{0.3cm}
+\begin{center}
+\Large Variance / Standard Deviation 描述 spread：数据离自己的中心有多散。
+\end{center}
+\askbox{Notebook Experiment 6}{先看表格，再看 Box Plot；本课重点是理解意义，不要求手算公式。}
+\end{frame}
+
+% 12
+\begin{frame}[t]{现在第一次读取 CSV：先确认数据身份}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {CSV\\120 行};
+\node[flowteal,right=of a] (b) {DataFrame\\表格};
+\node[flow,right=of b] (c) {head()\\shape\\columns};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.4cm}
+\begin{itemize}
+\item 一行：一次海滩、一次日期、一个垃圾类别的记录。
+\item 这是一份 Synthetic Teaching Dataset，不是真实海滩观测。
+\item 运行前猜：shape 会告诉我们什么？head() 会显示什么？
+\end{itemize}
+\end{frame}
+
+% 13
+\begin{frame}[t,shrink=15]{DataFrame：给表格中的信息贴标签}
+\small
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{B{2.4cm}Y}
 \toprule
-词 & 意思 \\
+名称 & 它帮助我们看什么？ \\
 \midrule
-row & 一条调查记录。\\
-column & 一个字段，例如 `item\_count`。\\
-head() & 先看前几行。\\
-shape & 行数和列数。\\
-columns & 所有列名。\\
+row & 一条调查记录 \\
+column & 一个字段，例如 beach 或 item\_count \\
+head() & 先看前几行，确认读入是否合理 \\
+shape & 有几行、几列 \\
+columns & 所有字段名称 \\
 \bottomrule
 \end{tabularx}
-\end{column}
-\begin{column}{0.37\textwidth}
-\askbox{观察}{先看表头和列名，再决定下一步要画什么图。}
-\end{column}
-\end{columns}
+\end{center}
+\vspace{0.35cm}
+\askbox{先预测再运行}{你认为这张表能直接回答“哪个海滩最需要清理”吗？还缺什么信息？}
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；运行 Experiment 8 前问“空白是不是零”。
-\begin{frame}[t]{Experiment 8｜Missing Value：空白不是 0}
+% 14
+\begin{frame}[t]{Missing Value：空白不等于 0}
 \begin{center}
 \begin{tikzpicture}[node distance=0.55cm]
-\node[flowaccent] (blank) {weight\_kg\\空白};
-\node[flowteal,right=of blank] (question) {没称？漏填？\\不适合称？};
-\node[flow,right=of question] (action) {检查来源\\再决定};
-\draw[arrow] (blank)--(question)--(action);
+\node[flowaccent] (a) {weight\_kg\\NaN};
+\node[flowteal,right=of a] (b) {漏称？\\没有称？};
+\node[flow,right=of b] (c) {回到来源\\再决定};
+\draw[arrow] (a)--(b)--(c);
 \end{tikzpicture}
 \end{center}
-\askbox{运行后解释}{`isna()` 只帮我们找到缺失，不替我们决定答案。把空白填成 0 会改变数据的含义。}
+\vspace{0.4cm}
+\askbox{运行 Experiment}{isna() 只负责找出缺失；它不会替我们猜答案。}
+\begin{center}
+\large 先检查、再解释；不要把不确定的记录偷偷变成 0。
+\end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 5 分钟；运行 Experiment 9 前让学生猜最高类别。
-\begin{frame}[t]{Experiment 9｜Bar Chart：类别比较}
+% 15
+\begin{frame}[t,shrink=15]{选择图表：问题不同，图也不同}
 \small
 \begin{center}
-\begin{tikzpicture}[x=0.85cm,y=0.08cm]
-\draw[DeepBlue,->] (0,0)--(6,0) node[right]{trash\_type};
-\draw[DeepBlue,->] (0,0)--(0,38) node[above]{records};
-\foreach \x/\barheight/\lab in {1/30/瓶,2/18/袋,3/10/渔网,4/24/罐,5/14/其他}{\fill[Teal!70] (\x,0) rectangle +(0.55,\barheight);\node[below] at (\x+0.27,-3){\lab};}
-\end{tikzpicture}
+\begin{tabularx}{0.88\textwidth}{B{3.1cm}Y}
+\toprule
+我想比较什么？ & 合适的第一张图 \\
+\midrule
+不同类别谁更多？ & Bar Chart \\
+整体中各部分占多少？ & Pie Chart \\
+连续数字集中在哪里？ & Histogram \\
+中位数、范围和异常点？ & Box Plot \\
+\bottomrule
+\end{tabularx}
 \end{center}
-\vspace{-0.12cm}
-\footnotesize\textbf{先看示意：}柱高不同，哪一类会更多？运行 Notebook 后再以真实数据为准；横轴是类别，不是连续数字。
+\vspace{0.3cm}
+\askbox{小组讨论}{同一张数据表可以画很多图；你要先说清楚图想回答的是什么问题。}
 \end{frame}
 
-% TEACHER NOTE: 建议 3 分钟；提醒饼图类别少时才好读。
-\begin{frame}[t]{Experiment 10｜Pie Chart：整体中的部分}
+% 16
+\begin{frame}[t,shrink=5]{Bar Chart：类别比较要看高度差}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.08cm]
+\draw[DeepBlue,->] (0,0)--(6.5,0);
+\draw[DeepBlue,->] (0,0)--(0,38);
+\foreach \x/\h/\lab in {1/30/瓶,2/18/袋,3/10/渔网,4/24/罐,5/14/其他}{%
+\fill[Teal!70] (\x,0) rectangle +(0.58,\h);
+\node[below] at (\x+0.29,-3) {\lab};}
+\node[right] at (6.5,0) {类别};
+\node[above] at (0,38) {总件数};
+\end{tikzpicture}
+\end{center}
+\askbox{Experiment 7}{运行后回答：哪种垃圾总数量最多？柱子为什么不能都一样高？}
+\end{frame}
+
+% 17
+\begin{frame}[t]{Pie Chart：整体中各部分的比例}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.48\textwidth}
 \centering
-\includegraphics[width=\linewidth,height=3.80cm,keepaspectratio]{assets/l4_pie_chart.png}
+\includegraphics[width=\linewidth,height=4.30cm,keepaspectratio]{assets/l4_pie_chart.png}
 \end{column}
-\begin{column}{0.43\textwidth}
-\askbox{先问分母}{是按记录数算比例，还是按垃圾件数算比例？两种分母回答不同的问题。}
-\end{column}
-\end{columns}
-\end{frame}
-
-% TEACHER NOTE: 建议 4 分钟；运行 Experiment 11 前先猜 bins 变化。
-\begin{frame}[t]{Experiment 11｜Bar Chart vs Histogram}
-\begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.47\textwidth}
-\tealbox{Bar Chart}{横轴 = 类别\\比较瓶、袋、渔网等类别大小}
-\end{column}
-\begin{column}{0.47\textwidth}
-\askbox{Histogram}{横轴 = 数值区间\\观察 `item\_count` 的分布}
+\begin{column}{0.42\textwidth}
+\askbox{它回答什么？}{一个整体里，各类别分别占多少。}
+\vspace{0.2cm}
+\tealbox{它的限制}{类别太多时，饼块很难比较；这时 Bar Chart 往往更清楚。}
 \end{column}
 \end{columns}
-\vspace{0.35cm}
-\textbf{现在运行：}Notebook Experiment 11 会同时画 `bins = 5、10、20`。\par
-\textbf{观察：}区间越宽越概括，区间越窄细节越多，也可能更嘈杂。
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；让学生先指出箱体、中间线、远点。
-\begin{frame}[t]{Experiment 12｜Box Plot：看中间和范围}
+% 18
+\begin{frame}[t]{Histogram：连续数值的分布}
 \begin{center}
-\includegraphics[width=0.86\textwidth,height=4.00cm,keepaspectratio]{assets/l4_box_plot.png}
-\end{center}
-\textbf{先读图：}中位数在哪里？大部分数据在哪里？有没有特别远的点？Q1、Q3、IQR 放到稍后再学。
-\end{frame}
-
-% TEACHER NOTE: 建议 4 分钟；运行 Experiment 13 后让学生回到 survey_note。
-\begin{frame}[t]{Experiment 13｜Outlier：异常点是一个问题，不是一个按钮}
-\begin{center}
-\begin{tikzpicture}[node distance=0.55cm]
-\node[flowaccent] (high) {item\_count 特别高};
-\node[flowteal,right=of high] (check) {回到来源};
-\node[flow,right=of check] (reason) {暴雨？错误？\\特殊活动？};
-\draw[arrow] (high)--(check)--(reason);
-\end{tikzpicture}
-\end{center}
-\askbox{本课线索}{`turtle\_point` 的 5 月记录带有 `after\_storm`。先保留、标注、调查；不要看到高值就删除。}
-\end{frame}
-
-% TEACHER NOTE: 建议 4 分钟；运行 Experiment 14 前让学生猜点云方向。
-\begin{frame}[t]{Experiment 14｜Scatter Plot：两个数会一起变吗？}
-\begin{center}
-\begin{tikzpicture}[x=0.72cm,y=0.55cm]
-\draw[DeepBlue,->] (0,0)--(8,0) node[right]{游客人数};
-\draw[DeepBlue,->] (0,0)--(0,6) node[above]{垃圾件数};
-\foreach \x/\y in {1/1,1.5/1.7,2/1.4,2.5/2,3/2.4,3.5/2.8,4/3.0,4.6/3.6,5/3.2,5.5/4.2,6/4.1,6.6/4.8}{\fill[Accent] (\x,\y) circle (0.10);}
-\end{tikzpicture}
-\end{center}
-\textbf{每个点}是一条记录。散点图能帮助我们观察趋势，但不会自动告诉我们原因。
-\end{frame}
-
-% TEACHER NOTE: 建议 5 分钟；用“可能、在这份数据中、还需要”训练限定语。
-\begin{frame}[t]{Experiment 15｜Correlation $\ne$ Causation}
-\begin{columns}[T,totalwidth=\textwidth]
-\begin{column}{0.45\textwidth}
-\tealbox{可以说}{“在这份模拟数据中，两个数有一起变化的迹象。”}
-\end{column}
-\begin{column}{0.47\textwidth}
-\askbox{不能直接说}{“游客一定造成垃圾增加。”还要检查天气、潮汐、海流、调查方法和时间。}
-\end{column}
-\end{columns}
-\vspace{0.35cm}
-\textbf{运行后问：}相关系数是描述工具，不是因果证明。
-\end{frame}
-
-% TEACHER NOTE: 建议 5 分钟；运行 Experiment 16 后逐句解释代码。
-\begin{frame}[t]{Experiment 16｜Groupby：先分组，再做一个动作}
-\begin{center}
-\begin{tikzpicture}[node distance=0.55cm]
-\node[flowaccent] (all) {120 行};
-\node[flowteal,right=of all] (group) {按 beach\\分成 4 组};
-\node[flow,right=of group] (mean) {每组的\\平均件数};
-\draw[arrow] (all)--(group)--(mean);
+\begin{tikzpicture}[x=0.55cm,y=0.08cm]
+\draw[DeepBlue,->] (0,0)--(13,0) node[right]{一次调查的垃圾总件数};
+\draw[DeepBlue,->] (0,0)--(0,38) node[above]{调查次数};
+\foreach \x/\h in {0/2,1/4,2/8,3/13,4/20,5/28,6/25,7/17,8/10,9/5,10/2}{\fill[Accent!80] (\x,0) rectangle +(.82,\h);}
 \end{tikzpicture}
 \end{center}
 \vspace{0.3cm}
-\textbf{运行后解释：} `groupby('beach')` 把相同海滩放在一起；再计算平均或总件数。先拆成小动作，代码更容易读懂。
+\begin{center}
+\Large 横轴是数值区间，不是垃圾类别；柱子彼此相连。
+\end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；把“趋势”与“原因”分开。
-\begin{frame}[t]{Experiment 17｜按时间看趋势，但不要急着说原因}
-\small
+% 19
+\begin{frame}[t]{Experiment 8｜bins 会改变我们看到的细节}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.30\textwidth}
+\tealbox{bins 少}{区间宽\\图更平滑}
+\end{column}
+\begin{column}{0.30\textwidth}
+\askbox{bins 中}{细节与整体之间折中}
+\end{column}
+\begin{column}{0.30\textwidth}
+\tealbox{bins 多}{区间窄\\小数据可能很零碎}
+\end{column}
+\end{columns}
+\vspace{0.55cm}
 \begin{center}
-\begin{tikzpicture}[x=0.85cm,y=0.45cm]
-\draw[DeepBlue,->] (0,0)--(5.5,0) node[right]{月份};
-\draw[DeepBlue,->] (0,0)--(0,7) node[above]{总件数};
-\draw[Teal,very thick] plot coordinates {(0.5,2) (1.5,3) (2.5,3.6) (3.5,4.3) (4.5,6.4)};
-\foreach \x/\y in {0.5/2,1.5/3,2.5/3.6,3.5/4.3,4.5/6.4}{\fill[Teal] (\x,\y) circle (0.10);}
+\Large 现在运行 Notebook：bins = 5、10、20。数据没有改变，分箱方式改变了。
+\end{center}
+\end{frame}
+
+% 20
+\begin{frame}[t]{Box Plot：先看中间、范围和远点}
+\begin{center}
+\includegraphics[width=0.82\textwidth,height=4.15cm,keepaspectratio]{assets/l4_box_plot.png}
+\end{center}
+\vspace{-0.05cm}
+\begin{center}
+\large 中间线 = Median；箱体 = 中间大部分数据；远点 = 可能的 Outlier。
+\end{center}
+\end{frame}
+
+% 21
+\begin{frame}[t]{Outlier：异常值是一个需要调查的问题}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {一个特别高的点};
+\node[flowteal,right=of a] (b) {回看日期\\survey\_note};
+\node[flow,right=of b] (c) {暴雨？错误？\\特殊活动？};
+\draw[arrow] (a)--(b)--(c);
 \end{tikzpicture}
 \end{center}
-\footnotesize\textbf{观察：}5 月总件数更高。\\[-1mm]
-\textbf{解释：}可能与暴雨或记录条件有关，还要更多数据确认。
+\vspace{0.45cm}
+\askbox{本课线索}{turtle\_point 的暴雨后记录可能解释高值。先保留、标注、调查，不要看到高值就删除。}
 \end{frame}
 
-% TEACHER NOTE: 建议 8 分钟；这是整节课的证据链挑战。
-\begin{frame}[t]{Mini Project：哪个海滩最需要优先清理？}
+% 22
+\begin{frame}[t]{PART B｜两个变量会不会一起变化？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm]
+\node[flowaccent] (a) {Scatter Plot\\先看点};
+\node[flowteal,right=of a] (b) {方向\\正 / 负 / 无};
+\node[flow,right=of b] (c) {强弱\\靠近还是分散};
+\node[flowaccent,right=of c] (d) {Correlation\\谨慎解释};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{center}
+\Large 先画图，再讨论 r；最后一定问：相关是否等于因果？
+\end{center}
+\end{frame}
+
+% 23
+\begin{frame}[t,shrink=8]{Experiment 9｜Scatter Plot：每个点是一条记录}
+\small
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.38cm]
+\draw[DeepBlue,->] (0,0)--(8,0) node[right]{游客人数};
+\draw[DeepBlue,->] (0,0)--(0,7) node[above]{垃圾件数};
+\foreach \x/\y in {1/1,1.5/1.7,2/1.4,2.5/2,3/2.4,3.5/2.8,4/3,4.6/3.6,5/3.2,5.5/4.2,6/4.1,6.6/4.8}{\fill[Accent] (\x,\y) circle (0.11);}
+\end{tikzpicture}
+\end{center}
+\vspace{0.25cm}
+\askbox{先猜}{这些点有没有大致方向？Notebook 会把六类垃圾合成一次调查的 total item count。}
+\end{frame}
+
+% 24
+\begin{frame}[t]{Positive Relationship：一起向上}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.55cm]
+\draw[DeepBlue,->] (0,0)--(8,0) node[right]{变量 A 增加};
+\draw[DeepBlue,->] (0,0)--(0,7) node[above]{变量 B};
+\foreach \x/\y in {1/1,1.5/1.8,2/2,2.5/2.6,3/3,3.5/3.3,4/4.2,4.5/4.1,5/5,5.5/5.4,6/6.1}{\fill[Teal] (\x,\y) circle (0.12);}
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\Large 一个变量增加时，另一个通常也增加。
+\end{center}
+\end{frame}
+
+% 25
+\begin{frame}[t,shrink=8]{Negative Relationship：一个向上，一个向下}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.55cm]
+\draw[DeepBlue,->] (0,0)--(8,0) node[right]{变量 A 增加};
+\draw[DeepBlue,->] (0,0)--(0,7) node[above]{变量 B};
+\foreach \x/\y in {1/6.2,1.5/5.7,2/5.4,2.5/4.8,3/4.5,3.5/4,4/3.7,4.5/3.1,5/2.6,5.5/2,6/1.5}{\fill[Accent] (\x,\y) circle (0.12);}
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\Large 一个变量增加时，另一个通常减少。
+\end{center}
+\end{frame}
+
+% 26
+\begin{frame}[t,shrink=8]{No Clear Relationship：点云没有明显方向}
+\small
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.55cm]
+\draw[DeepBlue,->] (0,0)--(8,0) node[right]{变量 A};
+\draw[DeepBlue,->] (0,0)--(0,7) node[above]{变量 B};
+\foreach \x/\y in {1/4,1.5/1.2,2/5.5,2.5/2,3/6,3.5/3.1,4/1.5,4.5/5,5/2.4,5.5/6.2,6/3.5}{\fill[DeepBlue] (\x,\y) circle (0.12);}
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\Large 没有明显直线方向，不代表两个变量永远没有任何关系。
+\end{center}
+\end{frame}
+
+% 27
+\begin{frame}[t,shrink=15]{Strong vs Weak：都向上，但靠近程度不同}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[x=0.40cm,y=0.27cm]
+\draw[DeepBlue,->] (0,0)--(9,0);
+\draw[DeepBlue,->] (0,0)--(0,18);
+\foreach \x/\y in {1/2.1,2/3.9,3/6.2,4/7.8,5/10.1,6/11.9,7/14.2,8/16.1}{\fill[Teal] (\x,\y) circle (0.18);}
+\end{tikzpicture}
+\large Strong positive
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[x=0.40cm,y=0.27cm]
+\draw[DeepBlue,->] (0,0)--(9,0);
+\draw[DeepBlue,->] (0,0)--(0,18);
+\foreach \x/\y in {1/2,2/12,3/4,4/13,5/6,6/10,7/5,8/17}{\fill[Accent] (\x,\y) circle (0.18);}
+\end{tikzpicture}
+\large Weak positive
+\end{column}
+\end{columns}
+\vspace{0.15cm}
+\askbox{先投票}{哪一张图的关系更强？先不用数字，看看点有多靠近一条直线。}
+\end{frame}
+
+% 28
+\begin{frame}[t,shrink=8]{r 是什么？Correlation coefficient（相关系数）}
+\begin{center}
+\tealbox{先给 r 一个名字}{r 是一个数字，用来描述两个数值变量之间的\textbf{直线方向}和\textbf{靠近程度}。}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=0.65cm]
+\draw[DeepBlue,->] (-1.15,0)--(1.15,0);
+\foreach \x/\lab in {-1/-1,0/0,1/+1}{\draw[DeepBlue] (\x,-0.12)--(\x,0.12);\node[below] at (\x,-0.12) {\lab};}
+\node[above,align=center] at (-0.92,0.22) {强\\负向};
+\node[above,align=center] at (0,0.62) {无明显\\线性};
+\node[above,align=center] at (0.92,0.22) {强\\正向};
+\end{tikzpicture}
+\end{center}
+\vspace{0.12cm}
+\begin{itemize}
+\item r 接近 +1：点大致沿向上的直线；
+\item r 接近 -1：点大致沿向下的直线；
+\item r 接近 0：没有明显的线性方向。
+\end{itemize}
+\askbox{不要忘记}{r 不是因果证明；它也不能替代 Scatter Plot。}
+\end{frame}
+
+% 29
+\begin{frame}[t]{Correlation Challenge：先看图，再运行 r}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=0.48cm]
+\node[flowaccent] (a) {看散点};
+\node[flowteal,right=of a] (b) {预测\\正 / 负 / 无};
+\node[flow,right=of b] (c) {运行\\pearsonr};
+\node[flowaccent,right=of c] (d) {比较\\图与数字};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\askbox{Notebook Experiment 10}{会比较 Strong positive 和 Weak positive。请先写下：哪个 r 的绝对值更大？}
+\end{frame}
+
+% 30
+\begin{frame}[t]{Outlier 会怎样影响 Correlation？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.45\textwidth}
+\tealbox{没有极端点}{点沿着向上的方向\\r 接近 +1}
+\end{column}
+\begin{column}{0.45\textwidth}
+\askbox{加入一个极端点}{点跑到很右、很低的位置\\r 可能明显变小}
+\end{column}
+\end{columns}
+\vspace{0.48cm}
+\begin{center}
+\Large Notebook 会实际比较加入前后的 r。先猜：数字会不会改变？
+\end{center}
+\end{frame}
+
+% 31
+\begin{frame}[t]{Correlation $\ne$ Causation：第三个变量可能在背后}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (w) {天气更热};
+\node[flowteal,below left=of w] (i) {冰淇淋销量上升};
+\node[flowteal,below right=of w] (s) {游泳人数上升};
+\draw[arrow] (w)--(i);
+\draw[arrow] (w)--(s);
+\draw[DeepBlue,dashed,thick] (i)--(s) node[midway,below]{可能相关};
+\end{tikzpicture}
+\end{center}
+\vspace{0.25cm}
+\begin{center}
+\Large 冰淇淋不是让大家去游泳的原因；天气同时影响了二者。
+\end{center}
+\end{frame}
+
+% 32
+\begin{frame}[t]{回到海洋垃圾数据：r 说明什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\tealbox{可以说}{在这份模拟调查中，游客人数与垃圾总件数有怎样的线性关系。}
+\end{column}
+\begin{column}{0.47\textwidth}
+\askbox{不能直接说}{游客一定造成垃圾增加。还要检查天气、潮汐、调查面积、时间和方法。}
+\end{column}
+\end{columns}
+\vspace{0.45cm}
+\begin{center}
+\Large 运行 Notebook：先看 Scatter Plot，再读 visitor\_item\_r。
+\end{center}
+\end{frame}
+
+% 33
+\begin{frame}[t]{Groupby：从很多行变成每个海滩的一行摘要}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {很多行\\120 条记录};
+\node[flowteal,right=of a] (b) {按 beach\\分组};
+\node[flow,right=of b] (c) {平均垃圾总件数\\排序比较};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{Notebook}{先运行 grouped = survey\_level.groupby("beach")，再计算每组的 mean；每个 Cell 只做一个主要动作。}
+\end{frame}
+
+% 34
+\begin{frame}[t,shrink=8]{Linear Regression：不只看关系，还可以估计一个数}
+\begin{center}
+\begin{tikzpicture}[node distance=0.52cm]
+\node[flowaccent] (a) {输入\\游客人数};
+\node[flowteal,right=of a] (b) {寻找\\大致直线};
+\node[flow,right=of b] (c) {输出\\预测垃圾数};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\askbox{先想一想}{如果知道明天大约有 60 位游客，你能不能估计会发现多少件垃圾？}
+\vspace{0.25cm}
+\begin{center}
+\Large Linear Regression（线性回归）用一条“最能代表整体趋势”的直线，帮助我们估计一个连续数值。
+\end{center}
+\end{frame}
+
+% 35
+\begin{frame}[t,shrink=8]{Correlation 和 Linear Regression：问题不完全一样}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{Correlation\\相关系数}{两个数字是否一起变化？\\方向和强弱怎样？}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{Linear Regression\\线性回归}{给定一个输入数字，输出大约是多少？\\能不能画出一条趋势线？}
+\end{column}
+\end{columns}
+\vspace{0.45cm}
+\begin{center}
+\Large 两者都从 Scatter Plot 开始；回归多走一步，尝试给出一个数值估计。
+\end{center}
+\end{frame}
+
+% 36
+\begin{frame}[t,shrink=8]{回归线：它不必穿过每一个点}
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.46cm]
+\draw[DeepBlue,->] (0,0)--(9,0) node[right]{游客人数};
+\draw[DeepBlue,->] (0,0)--(0,9) node[above]{垃圾件数};
+\foreach \x/\y in {1/1.6,2/2.8,3/3.4,4/4.9,5/5.2,6/6.5,7/7.0,8/8.5}{\fill[Teal] (\x,\y) circle (0.16);}
+\draw[Accent,very thick] (0.6,1.05)--(8.4,8.25) node[right]{大致趋势};
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{center}
+\Large 这条线不是“每一次调查的答案”，而是把很多点的整体方向总结出来。
+\end{center}
+\end{frame}
+
+% 37
+\begin{frame}[t,shrink=8]{Slope：输入改变一点，预测值大约改变多少？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{斜率 slope 的定义}{输入增加一小段时，预测的输出大约增加或减少多少。}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{示意例子}{游客从 100 增到 110，回归线预测的垃圾数从 40 变成 43。\\斜率描述的就是这种“改变多少”。}
+\end{column}
+\end{columns}
+\vspace{0.42cm}
+\begin{center}
+\Large 向上的斜率：输入越大，预测值通常越大。\\
+\Large 向下的斜率：输入越大，预测值通常越小。
+\end{center}
+\end{frame}
+
+% 38
+\begin{frame}[t]{Prediction：输入一个新数字，得到一个估计值}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {输入\\60 位游客};
+\node[flowteal,right=of a] (b) {放到回归线\\对应的位置};
+\node[flow,right=of b] (c) {预测\\约 55 件垃圾};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\askbox{先预测}{这个 55 是保证会发生的数字，还是根据已有数据给出的估计？为什么？}
+\end{frame}
+
+% 39
+\begin{frame}[t,shrink=8]{真实值和预测值不会完全一样：这段差距叫误差}
+\begin{center}
+\begin{tikzpicture}[x=0.72cm,y=0.46cm]
+\draw[DeepBlue,->] (0,0)--(9,0) node[right]{输入};
+\draw[DeepBlue,->] (0,0)--(0,9) node[above]{输出};
+\draw[Accent,very thick] (0.6,1.1)--(8.4,8.2);
+\fill[Teal] (4.7,6.6) circle (0.18) node[above right]{真实值};
+\draw[DeepBlue,dashed,thick] (4.7,6.6)--(4.7,4.9) node[right]{误差};
+\fill[Accent] (4.7,4.9) circle (0.16) node[below right]{预测值};
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{center}
+\Large 回归线是有用的摘要，但数据本来就会有波动；要同时看点、线和误差。
+\end{center}
+\end{frame}
+
+% 40
+\begin{frame}[t,shrink=8]{Linear Regression 的边界：预测不是因果，也不能乱外推}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{可以做}{在已有数据范围内，根据一个输入估计一个连续数值；再检查预测和真实值相差多少。}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{不能直接做}{回归线不能证明游客造成垃圾；也不要把远远超出已有范围的输入当成可靠答案。}
+\end{column}
+\end{columns}
+\vspace{0.42cm}
+\begin{center}
+\Large 先看数据来源，再说“可能预测”；不要把估计值讲成保证。
+\end{center}
+\end{frame}
+
+% 41
+\begin{frame}[t]{PART C｜三个或更多组真的不一样吗？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {Beach A};
+\node[flowteal,right=of a] (b) {Beach B};
+\node[flow,right=of b] (c) {Beach C};
+\node[flowaccent,right=of c] (d) {真的不同？\\还是随机波动？};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{center}
+\Large 有三组、四组、五组时，ANOVA 帮助我们组织这个问题。
+\end{center}
+\end{frame}
+
+% 35
+\begin{frame}[t,shrink=25]{Experiment 12｜先用眼睛看三个海滩}
+\small
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.18cm]
+\draw[DeepBlue,->] (0,0)--(4.2,0);
+\draw[DeepBlue,->] (0,0)--(0,25);
+\foreach \x/\y in {1/9,1/10,1/10,1/11,1/10,2/15,2/16,2/15,2/17,2/16,3/22,3/23,3/21,3/24,3/23}{\fill[Accent] (\x,\y) circle (0.14);}
+\node[below] at (1,0) {A};
+\node[below] at (2,0) {B};
+\node[below] at (3,0) {C};
+\end{tikzpicture}
+\end{center}
+\askbox{先猜}{三个中心相距很远、每组又很集中。你觉得“确实有差异”的证据强不强？}
+\end{frame}
+
+% 36
+\begin{frame}[t]{ANOVA 的核心：组间差异 vs 组内波动}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{组间差异}{不同组的中心位置相差多远？}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{组内波动}{同一组自己的数据本来有多散？}
+\end{column}
+\end{columns}
+\vspace{0.5cm}
+\begin{center}
+\Large 组间很远 + 组内很紧 → 更像真的不同。\\
+\Large 组间很近 + 组内很散 → 可能只是随机波动。
+\end{center}
+\end{frame}
+
+% 37
+\begin{frame}[t,shrink=8]{同样是三组，图的故事可能不同}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.68cm,y=0.14cm]
+\draw[DeepBlue,->] (0,0)--(4,0);
+\draw[DeepBlue,->] (0,0)--(0,28);
+\foreach \x/\y in {1/9,1/10,1/10,1/11,1/10,2/15,2/16,2/15,2/17,2/16,3/22,3/23,3/21,3/24,3/23}{\fill[Teal] (\x,\y) circle (0.16);}
+\end{tikzpicture}\\
+\large 组间远、组内紧
+\end{column}
+\begin{column}{0.46\textwidth}
+\centering
+\begin{tikzpicture}[x=0.68cm,y=0.14cm]
+\draw[DeepBlue,->] (0,0)--(4,0);
+\draw[DeepBlue,->] (0,0)--(0,28);
+\foreach \x/\y in {1/8,1/12,1/10,1/15,1/7,2/10,2/14,2/9,2/13,2/8,3/12,3/16,3/11,3/15,3/10}{\fill[Accent] (\x,\y) circle (0.16);}
+\end{tikzpicture}\\
+\large 组内很散
+\end{column}
+\end{columns}
+\askbox{Notebook}{运行 clear groups 和 noisy groups；先描述图，再讨论 ANOVA。}
+\end{frame}
+
+% 45
+\begin{frame}[t,shrink=8]{p-value 是什么？先给它一个清楚的定义}
+\begin{center}
+\tealbox{定义}{先假设“各组没有真实差别”，再问：如果这个假设是真的，看到当前差异或更大差异的结果有多罕见？这个“罕见程度”的数字叫 p-value。}
+\end{center}
+\vspace{0.22cm}
+\begin{center}
+\begin{tikzpicture}[node distance=0.48cm]
+\node[flowaccent] (a) {先假设\\没有真实差别};
+\node[flowteal,right=of a] (b) {看见的差异\\会不会很罕见？};
+\node[flow,right=of b] (c) {p 较小\\值得继续调查};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+\item p 较小：在“没有差别”的假设下，这样的结果不太常见。
+\item p 较大：当前证据不足，不能说一定相同，也不能说一定不同。
+\end{itemize}
+\end{frame}
+
+% 39
+\begin{frame}[t]{Experiment 12｜运行 ANOVA，读结果而不是背公式}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {Beach A\\一组数字};
+\node[flowteal,right=of a] (b) {Beach B\\一组数字};
+\node[flow,right=of b] (c) {Beach C\\一组数字};
+\node[flowaccent,right=of c] (d) {ANOVA\\F + p};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{Notebook}{教师提供的 f\_oneway() 负责计算；学生重点回答：p 值对“至少一组不同”提供了什么证据？}
+\end{frame}
+
+% 40
+\begin{frame}[t]{ANOVA 输出：能说什么，不能说什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{可以说}{如果 p 很小，三组的整体差异值得进一步调查，至少可能有一组不同。}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{不能说}{p < 0.05 不是 95\% 结论正确；ANOVA 也没有直接告诉我们哪两组不同。}
+\end{column}
+\end{columns}
+\vspace{0.4cm}
+\begin{center}
+\Large 下一步可以做成对比较；本课不进入 Tukey 和完整推导。
+\end{center}
+\end{frame}
+
+% 41
+\begin{frame}[t]{ANOVA 的边界：统计结果要回到调查设计}
+\begin{itemize}
+\item 海滩调查面积是否相同？
+\item 每个海滩调查次数是否相同？
+\item 天气、潮汐和暴雨是否改变了记录？
+\item 一组的高值是不是一个特殊事件？
+\end{itemize}
+\vspace{0.25cm}
+\askbox{连接项目}{ANOVA 是“值得继续调查”的证据，不是自动发出的清理命令。}
+\end{frame}
+
+% 42
+\begin{frame}[t]{PART D｜数据维度太多怎么办？}
 \begin{center}
 \begin{tikzpicture}[node distance=0.45cm]
-\node[flowaccent] (look) {查看数据};
-\node[flowteal,right=of look] (calc) {算统计量};
-\node[flow,right=of calc] (chart) {选一张图};
-\node[flowteal,right=of chart] (write) {写有边界的结论};
-\draw[arrow] (look)--(calc)--(chart)--(write);
+\node[flowaccent] (a) {2 个变量\\容易画};
+\node[flowteal,right=of a] (b) {6 个变量\\难以直接看};
+\node[flow,right=of b] (c) {换一个观察方向};
+\node[flowaccent,right=of c] (d) {PC1 + PC2\\重新观察};
+\draw[arrow] (a)--(b)--(c)--(d);
 \end{tikzpicture}
 \end{center}
-\vspace{0.35cm}
-\textbf{现在运行 Notebook Mini Project：}先看总件数和平均件数，再回答“为什么这还不够决定现实清理行动？”
+\vspace{0.5cm}
+\begin{center}
+\Large PCA = Principal Component Analysis 的儿童版问题：怎样把复杂数据看得更清楚？
+\end{center}
 \end{frame}
 
-% TEACHER NOTE: 建议 5 分钟；要求结论包含观察、范围、下一步。
-\begin{frame}[t]{一条好的数据结论，要有三层}
-\small
-\begin{tabularx}{\textwidth}{B{3.1cm}Y}
+% 43
+\begin{frame}[t,shrink=5]{高维数据：每一次调查有很多 Features}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{B{3.0cm}Y Y}
 \toprule
-层次 & 示例句式 \\
+一次调查 & 垃圾类别特征 & 还有其他信息 \\
 \midrule
-我看见什么？ & “在这份表中，某海滩的总件数较高。”\\
-范围是什么？ & “这个结果只描述 120 行模拟教学数据。”\\
-下一步做什么？ & “还需要记录调查面积、天气和重复日期，再复核。”\\
+一行 & bottle、bag、net、can、line、other & weight、visitor、temperature \\
+\end{tabularx}
+\end{center}
+\vspace{0.45cm}
+\askbox{先问}{你能直接把 6 个特征画在一张普通的二维图上吗？如果不能，我们能不能换一个观察方式？}
+\end{frame}
+
+% 44
+\begin{frame}[t]{PCA 前先 Standardize：让不同列公平比较}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {原始列\\大小、单位不同};
+\node[flowteal,right=of a] (b) {Standardize\\调整尺度};
+\node[flow,right=of b] (c) {PCA\\重新组合};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{center}
+\Large 标准化不是删除数据，而是避免“数字较大的列”自动占据全部影响。
+\end{center}
+\end{frame}
+
+% 45
+\begin{frame}[t]{PCA 的直观图：换一个更能看出差异的角度}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\draw[DeepBlue,->] (-3,0)--(3,0) node[right]{原来的方向};
+\draw[DeepBlue,->] (0,-2.5)--(0,2.5);
+\foreach \x/\y in {-2/-1.2,-1.5/-0.8,-1/-0.5,-0.5/-0.1,0/0.2,0.6/0.5,1.2/0.9,1.8/1.3}{\fill[Accent] (\x,\y) circle (0.10);}
+\draw[Teal,very thick,->] (-2.3,-1.6)--(2.4,1.8) node[right]{变化最大的方向};
+\end{tikzpicture}
+\end{center}
+\vspace{0.15cm}
+\begin{center}
+\Large 我们不是把数据变成魔法，而是换一个角度看点云。
+\end{center}
+\end{frame}
+
+% 46
+\begin{frame}[t]{PC1 和 PC2：两个新的观察方向}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{PC1}{保留数据中最多的主要变化。}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{PC2}{与 PC1 不同的第二个重要变化方向。}
+\end{column}
+\end{columns}
+\vspace{0.45cm}
+\begin{center}
+\Large 它们不是原来的某一列，而是很多 features 重新组合后的方向。
+\end{center}
+\end{frame}
+
+% 47
+\begin{frame}[t]{Experiment 13｜从很多列变成 PC1 + PC2}
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm]
+\node[flowaccent] (a) {6 类垃圾\\一行很多列};
+\node[flowteal,right=of a] (b) {StandardScaler};
+\node[flow,right=of b] (c) {PCA\\n\_components=2};
+\node[flowaccent,right=of c] (d) {二维 Scatter\\找相似点};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{Notebook}{逐步运行：X → scaled\_features → points\_2d。每一步都先说明它改变了什么。}
+\end{frame}
+
+% 48
+\begin{frame}[t]{PCA 图怎么看？它不是分类器}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.62cm]
+\draw[DeepBlue,->] (-4,0)--(4,0) node[right]{PC1};
+\draw[DeepBlue,->] (0,-2.5)--(0,2.5) node[above]{PC2};
+\foreach \x/\y in {-2.7/-1.1,-2.3/-0.7,-1.8/-0.5,1.4/1.2,1.9/1.4,2.4/1.0,0.0/-1.5,0.5/-1.1}{\fill[Teal] (\x,\y) circle (0.12);}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item 点靠近：这些 features 组合下可能比较相似。
+\item 点很远：可能存在明显差别，值得回看原始列。
+\item 颜色可以帮助提出问题，但 PCA 本身不告诉我们类别名称。
+\end{itemize}
+\end{frame}
+
+% 49
+\begin{frame}[t]{PART E｜没有标签时，电脑能找到自然分组吗？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm]
+\node[flowaccent] (a) {有 Label?};
+\node[flowteal,right=of a] (b) {没有答案};
+\node[flow,right=of b] (c) {比较相似程度};
+\node[flowaccent,right=of c] (d) {可能的 Cluster};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{center}
+\Large 先让眼睛自己圈点，再给电脑一个尝试的机会。
+\end{center}
+\end{frame}
+
+% 50
+\begin{frame}[t,shrink=15]{Experiment 14｜没有标签的散点图}
+\small
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.45cm]
+\draw[DeepBlue,->] (0,0)--(11,0) node[right]{特征 1};
+\draw[DeepBlue,->] (0,0)--(0,8) node[above]{特征 2};
+\foreach \x/\y in {1/1.1,1.4/.8,.8/1.5,1.3/1.4,5/5.2,5.5/4.7,4.6/5.6,5.2/5.8,8.5/1,9/1.4,8.1/.6,9.3/.8}{\fill[DeepBlue] (\x,\y) circle (0.14);}
+\end{tikzpicture}
+\end{center}
+\askbox{先圈一圈}{你觉得这批点自然可以分成几组？先猜 K，再运行 Notebook。}
+\end{frame}
+
+% 51
+\begin{frame}[t]{K-means：先告诉电脑 K = 3}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {K = 3};
+\node[flowteal,right=of a] (b) {放 3 个\\临时中心};
+\node[flow,right=of b] (c) {每个点找\\最近中心};
+\draw[arrow] (a)--(b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{center}
+\Large K 是“我们想尝试找几组”，不是“电脑已经证明世界只有几组”。
+\end{center}
+\end{frame}
+
+% 52
+\begin{frame}[t]{K-means 第一步：每个点找最近的中心}
+\small
+\begin{center}
+\begin{tikzpicture}[x=0.58cm,y=0.48cm]
+\draw[DeepBlue,->] (0,0)--(10,0);
+\draw[DeepBlue,->] (0,0)--(0,8);
+\foreach \x/\y in {1/1.1,1.4/.8,.8/1.5,1.3/1.4,5/5.2,5.5/4.7,4.6/5.6,5.2/5.8,8.5/1,9/1.4,8.1/.6,9.3/.8}{\fill[DeepBlue] (\x,\y) circle (0.14);}
+\fill[Accent] (1.1,1.1) circle (0.25);
+\fill[Accent] (5.1,5.2) circle (0.25);
+\fill[Accent] (8.7,1.0) circle (0.25);
+\foreach \x/\y/\cx/\cy in {1/1.1/1.1/1.1,1.4/.8/1.1/1.1,5/5.2/5.1/5.2,5.5/4.7/5.1/5.2,8.5/1/8.7/1,9/1.4/8.7/1}{\draw[LineGray,dashed] (\x,\y)--(\cx,\cy);}
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\Large 这一步先做“最近的中心”分配。
+\end{center}
+\end{frame}
+
+% 53
+\begin{frame}[t]{K-means 第二步：重新计算中心，再分一次}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {分配点};
+\node[flowteal,right=of a] (b) {每组重新\\算中心};
+\node[flow,right=of b] (c) {再分配};
+\node[flowaccent,right=of c] (d) {重复几次\\直到稳定};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\askbox{不要推导公式}{我们只记住算法故事：尝试 → 分组 → 移动中心 → 再尝试。}
+\end{frame}
+
+% 54
+\begin{frame}[t]{K Challenge｜K 越大越好吗？}
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\draw[DeepBlue,->] (0,0)--(12,0);
+\draw[DeepBlue,->] (0,0)--(0,7);
+\foreach \x/\y in {1/1.1,1.4/.8,.8/1.5,1.3/1.4,5/5.2,5.5/4.7,4.6/5.6,5.2/5.8,8.5/1,9/1.4,8.1/.6,9.3/.8}{\fill[DeepBlue] (\x,\y) circle (0.13);}
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\Large Notebook 试 K = 2、3、4、5。\\
+\large 讨论：哪个结果最容易解释？有没有过度切分？
+\end{center}
+\end{frame}
+
+% 55
+\begin{frame}[t]{连接 Lesson 3：有答案 vs 没有答案}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.46\textwidth}
+\tealbox{Supervised Learning}{有 Label：\\Plastic、Net、Can\\模型学习已有答案}
+\end{column}
+\begin{column}{0.46\textwidth}
+\askbox{Clustering}{没有 Label：\\电脑根据相似程度寻找可能的群组}
+\end{column}
+\end{columns}
+\vspace{0.45cm}
+\begin{center}
+\Large Cluster 1 不自动等于“污染严重”；还要回看原始数据解释。
+\end{center}
+\end{frame}
+
+% 56
+\begin{frame}[t]{Experiment 15｜PCA + Clustering：先压缩，再找群}
+\begin{center}
+\begin{tikzpicture}[node distance=0.42cm]
+\node[flowaccent] (a) {很多 features};
+\node[flowteal,right=of a] (b) {Standardize};
+\node[flow,right=of b] (c) {PCA\\PC1 + PC2};
+\node[flowteal,right=of c] (d) {K-means};
+\node[flowaccent,right=of d] (e) {自然分组线索};
+\draw[arrow] (a)--(b)--(c)--(d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{center}
+\Large 这是探索数据的工具链，不是自动发出的清理命令。
+\end{center}
+\end{frame}
+
+% 57
+\begin{frame}[t,shrink=15]{Final Challenge｜Marine Debris Data Investigation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{B{1.0cm}Y Y}
+\toprule
+部分 & 你要回答的问题 & 需要的证据 \\
+\midrule
+A--D & 典型值、spread、outlier？ & Mean / Median / SD / Box Plot \\
+E--F & 游客和垃圾有没有 relationship？ & Scatter Plot + r + 限制 \\
+G--H & 三个海滩是否可能不同？ & Box Plot + ANOVA + p 的直觉 \\
+I--J & features 多、有没有自然分组？ & PCA + K-means 图 \\
+K & 给清理团队什么建议？ & 数据 → 证据 → 解释 → 决策 \\
 \bottomrule
 \end{tabularx}
-\vspace{0.05cm}
-\askbox{不要夸大}{图表要同时告诉我们证据、范围和下一步。}
+\vspace{-0.05cm}
+\askbox{小组任务}{每个结论都要写“根据哪一个数字或图”，并写出不能直接得出的结论。}
 \end{frame}
 
-% TEACHER NOTE: 建议 4 分钟；学生独立回答并互相检查。
-\begin{frame}[t]{Exit Ticket：把统计量说回海龟项目}
-\begin{enumerate}
-\item Mean、Median、Mode 分别适合回答什么问题？
-\item Bar Chart 和 Histogram 的横轴有什么不同？
-\item Box Plot 怎样帮助我们看分布和离群值？
-\item 为什么缺失重量不能自动填成 0？
-\item 为什么 Correlation 不等于 Causation？
-\item 你会给下一轮数据收集增加哪一列？
-\end{enumerate}
-\askbox{最后一步}{Restart Kernel and Run All：从第一格到最后一格成功，才算 Notebook 真正可用。}
-\end{frame}
-
-% TEACHER NOTE: 建议 2 分钟；强调这节课之后的项目连接。
-\begin{frame}[t]{下一步：让数据成为项目的证据}
+% 58
+\begin{frame}[t]{好的数据建议：四层证据链}
 \begin{center}
-\begin{tikzpicture}[node distance=0.6cm]
-\node[flowaccent] (data) {数据};
-\node[flowteal,right=of data] (chart) {图表};
-\node[flow,right=of chart] (question) {更好的问题};
-\node[flowteal,right=of question] (project) {海龟守护行动};
-\draw[arrow] (data)--(chart)--(question)--(project);
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (a) {DATA\\原始记录};
+\node[flowteal,right=of a] (b) {EVIDENCE\\统计量和图};
+\node[flow,right=of b] (c) {INTERPRETATION\\谨慎解释};
+\node[flowaccent,right=of c] (d) {DECISION\\下一步行动};
+\draw[arrow] (a)--(b)--(c)--(d);
 \end{tikzpicture}
 \end{center}
-\vspace{0.35cm}
-本课不要求复杂模型，也不要求立刻给出真实世界答案。我们先学会把一条数据读清楚、把一张图解释诚实，再把证据交给后续的 AI 项目。
+\vspace{0.45cm}
+\askbox{检查句式}{“我看到……；这可能说明……；但本数据不能证明……；下一步我会检查……”}
+\end{frame}
+
+% 59
+\begin{frame}[t]{Exit Ticket：把今天的词说回项目}
+\begin{enumerate}
+\item Mean、Median、Mode 分别在回答什么问题？
+\item Bar Chart 和 Histogram 的横轴为什么不同？
+\item Correlation coefficient 接近 +1、-1、0 时，图可能怎样？
+\item 为什么 Correlation 不等于 Causation？
+\item Linear Regression 的输入、输出、slope、prediction 和误差分别是什么？
+\item ANOVA 为什么同时看组间差异和组内波动？
+\item PCA 和 Clustering 分别帮助我们做什么？
+\end{enumerate}
+\askbox{最后一步}{Restart Kernel and Run All：从第一格到最后一格成功，Notebook 才是真正可复用的课堂工具。}
+\end{frame}
+
+% 60
+\begin{frame}[t]{下一步：把工具连接到“拯救海龟”项目}
+\begin{center}
+\begin{tikzpicture}[node distance=0.58cm]
+\node[flowaccent] (a) {读数据};
+\node[flowteal,right=of a] (b) {画图};
+\node[flow,right=of b] (c) {提出问题};
+\node[flowteal,right=of c] (d) {检查证据};
+\node[flowaccent,right=of d] (e) {保护行动};
+\draw[arrow] (a)--(b)--(c)--(d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{center}
+\Large 数据分析不是把数字变复杂，而是让下一步问题更清楚。
+\end{center}
 \end{frame}
 
 \end{document}
