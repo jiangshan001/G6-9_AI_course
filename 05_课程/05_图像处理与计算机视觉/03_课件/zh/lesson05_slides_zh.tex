@@ -1,0 +1,1055 @@
+\documentclass[aspectratio=169,10pt,fontset=fandol]{ctexbeamer}
+
+% Lesson 5 classroom slides. Compile with XeLaTeX from this directory.
+% Geometry and visual language follow Lesson 2--4; the project-local Noto font
+% is used so Chinese glyphs render reliably in the delivered PDF.
+\setCJKmainfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKsansfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKmonofont{FandolFang-Regular}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{Teal}{RGB}{0,125,137}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+\definecolor{WarmGray}{RGB}{90,90,90}
+\definecolor{PaleTeal}{RGB}{232,246,244}
+\definecolor{PaleAccent}{RGB}{252,238,233}
+
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\graphicspath{{../../02_素材/示意图/}{../../02_素材/Peas案例/}{../../02_素材/练习图片/}{../../02_素材/海洋垃圾/}}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamercolor{normal text}{fg=black!85,bg=white}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{frametitle}{fg=DeepBlue,bg=white}
+\setbeamerfont{frametitle}{size=\fontsize{26}{30}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{18}{23}\selectfont}
+\setbeamerfont{title}{size=\fontsize{32}{38}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcolumntype{Y}{>{\vspace{0pt}\raggedright\arraybackslash}X}
+\newcolumntype{B}[1]{>{\vspace{0pt}\bfseries\color{DeepBlue}\raggedright\arraybackslash}p{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.28cm}\insertframetitle\par\vspace{0.10cm}%
+  {\color{DeepBlue}\rule{\linewidth}{0.55pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{0.85cm}\vspace{0.18cm}}%
+}
+\setbeamertemplate{itemize item}{\color{DeepBlue}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{Teal}\scriptsize$\blacktriangleright$}
+
+\newcommand{\term}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\notebook}[1]{\begin{tcolorbox}[colback=PaleTeal,colframe=Teal!70!black,boxrule=0.7pt,arc=1.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]\small\textbf{Notebook：}#1\end{tcolorbox}}
+\newcommand{\askbox}[2]{%
+  \begin{tcolorbox}[colback=PaleAccent,colframe=Accent,colbacktitle=Accent,coltitle=DeepBlue,
+    boxrule=0.8pt,arc=1.5mm,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,
+    title={#1},fonttitle=\bfseries,before upper=\raggedright]
+    #2
+  \end{tcolorbox}}
+\newcommand{\tealbox}[2]{%
+  \begin{tcolorbox}[colback=PaleTeal,colframe=Teal!70!black,colbacktitle=Teal!70!black,coltitle=white,
+    boxrule=0.7pt,arc=1.5mm,left=4mm,right=4mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries,before upper=\raggedright]
+    #2
+  \end{tcolorbox}}
+\newcommand{\source}[1]{\vfill\par{\scriptsize\color{gray}\raggedleft #1\par}}
+
+\tikzset{
+  flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,minimum width=2.55cm,minimum height=0.82cm},
+  flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,minimum width=2.55cm,minimum height=0.82cm},
+  flowaccent/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,minimum width=2.55cm,minimum height=0.82cm},
+  arrow/.style={-{Latex[length=3mm]},thick,draw=DeepBlue}
+}
+
+\title{机器之眼}
+\subtitle{图像处理与计算机视觉基础}
+\author{UCharm AI 项目式学习课程}
+\date{第 5 课 · 约 3 小时}
+
+\begin{document}
+
+% 01
+\begin{frame}[plain]
+  \vspace{0.65cm}
+  \begin{center}
+    {\color{DeepBlue}\usebeamerfont{title}机器之眼\par}
+    \vspace{0.25cm}
+    {\color{black!75}\usebeamerfont{subtitle}图像处理与计算机视觉基础\par}
+    \vspace{0.85cm}
+    {\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
+    \vspace{0.55cm}
+    {\Large 第 5 课：电脑看到的，究竟是什么？\par}
+    \vspace{0.50cm}
+    {\large 海洋垃圾智能监测 AI 项目\par}
+    \vspace{0.22cm}
+    {\color{WarmGray}Look · Predict · Process · Measure\par}
+  \end{center}
+\end{frame}
+
+% 02
+\begin{frame}[t]{今天的任务：让电脑学会“看”}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.55\textwidth}
+\small
+\begin{enumerate}
+  \item 先弄懂图片怎样变成数字。
+  \item 再把数字简化成 object / background。
+  \item 然后找到物体、测量物体、数物体。
+  \item 最后问：真实海洋垃圾图片为什么更难？
+\end{enumerate}
+\notebook{先打开唯一的课堂 Notebook；今天会在 Slide 与 Notebook 之间来回切换。}
+\column{0.40\textwidth}
+\begin{tikzpicture}[node distance=0.25cm]
+\node[flowaccent] (a) {图片\\Image};
+\node[flowteal,below=of a] (b) {数字\\Pixels};
+\node[flow,below=of b] (c) {物体\\Objects};
+\node[flowaccent,below=of c] (d) {计数\\Count};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+% 03
+\begin{frame}[t]{三小时的节奏：概念不连续讲}
+\begin{center}
+\begin{tikzpicture}[node distance=0.2cm]
+\node[flowaccent,minimum width=2.1cm,font=\small] (a) {LOOK\\看};
+\node[flowteal,right=of a,minimum width=2.1cm,font=\small] (b) {ASK\\提问};
+\node[flow,right=of b,minimum width=2.1cm,font=\small] (c) {PREDICT\\预测};
+\node[flowteal,right=of c,minimum width=2.1cm,font=\small] (d) {RUN\\运行};
+\node[flow,right=of d,minimum width=2.1cm,font=\small] (e) {OBSERVE\\观察};
+\node[flowaccent,right=of e,minimum width=2.1cm,font=\small] (f) {EXPLAIN\\解释};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);\draw[arrow](d)--(e);\draw[arrow](e)--(f);
+\draw[arrow] (f.south) .. controls +(0,-0.85) and +(0,-0.85) .. (a.south);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\askbox{课堂约定}{每一个重要数字先猜一次，再运行一次。猜错不是问题，猜测让观察变得有目标。}
+\end{frame}
+
+% 04
+\begin{frame}[t]{人眼看到什么？电脑先看到什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth,height=0.49\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\column{0.43\textwidth}
+\tealbox{人眼可能说}{这里有很多豌豆、桌面、阴影、不同颜色。}
+\askbox{电脑第一眼}{它不会先得到“豌豆”这个词，而是先得到像素位置和数字。}
+\notebook{Experiment 1：读取图片，查看 `shape` 和一个像素。}
+\end{columns}
+\vspace{-0.12cm}
+\source{Peas 图片：BIOE70036 Practical2；许可备注见素材清单。}
+\end{frame}
+
+% 05
+\begin{frame}[t]{从照片到数字数组}
+\begin{center}
+\begin{tikzpicture}[node distance=0.65cm]
+\node[flowaccent,minimum width=3.0cm] (a) {Original\\一张照片};
+\node[flowteal,right=of a,minimum width=3.0cm] (b) {Array\\数字数组};
+\node[flow,right=of b,minimum width=3.0cm] (c) {Computer\\可以比较};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{itemize}
+  \item 图片有高度 height、宽度 width。
+  \item 彩色图片通常还有 3 个颜色 channels。
+  \item 现在还没有“认识”任何物体，只是把它们写成数字。
+\end{itemize}
+\notebook{运行 Experiment 1；先问：`shape` 的最后一个数字是什么？}
+\end{frame}
+
+% 06
+\begin{frame}[t]{Pixel：Picture Element}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\begin{center}
+{\color{DeepBlue}\fontsize{32}{38}\selectfont\bfseries Pixel}\par
+\vspace{0.2cm}
+一个 pixel = 图片里的一个小格子。
+\end{center}
+\column{0.47\textwidth}
+\begin{itemize}
+  \item Pixel 有位置。
+  \item Pixel 有数字。
+  \item 很多 pixel 放在一起，才成为一张图片。
+\end{itemize}
+\askbox{先猜}{`image[y, x]` 会得到一个数字，还是三个数字？}
+\end{columns}
+\notebook{Experiment 1：选择 `y=220, x=220`，看一个像素。}
+\end{frame}
+
+% 07
+\begin{frame}[t]{Pixel Grid：把图片放大}
+\begin{center}
+\includegraphics[width=0.64\linewidth,height=0.44\textheight,keepaspectratio]{pixel_grid.png}
+\end{center}
+\askbox{观察}{放大后不是“看见了一个更大的豌豆”，而是看见了很多个小格子。每格都有自己的数字组合。}
+\end{frame}
+
+% 08
+\begin{frame}[t]{Shape：电脑怎样知道图片有多大？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm]
+\node[flowteal] (a) {height\\有多少行};
+\node[flowteal,right=of a] (b) {width\\有多少列};
+\node[flowaccent,right=of b] (c) {channels\\每格几组颜色数字};
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{center}
+\Large 彩色图片常见：\quad \texttt{(height, width, 3)}
+\end{center}
+\notebook{看到 `shape=(512,512,3)` 后，请学生用自己的话解释三个数字。}
+\end{frame}
+
+% 09
+\begin{frame}[t]{RGB：三个数字一起决定一个颜色}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{itemize}
+  \item R = Red，红色。
+  \item G = Green，绿色。
+  \item B = Blue，蓝色。
+\end{itemize}
+\begin{center}
+\Large \texttt{(R, G, B)}
+\end{center}
+\column{0.45\textwidth}
+\includegraphics[width=\linewidth]{rgb_patches.png}
+\end{columns}
+\source{示意图：本项目原创合成素材。}
+\end{frame}
+
+% 10
+\begin{frame}[t]{RGB values：0 到 255}
+\small
+\renewcommand{\arraystretch}{0.98}
+\begin{tabularx}{\textwidth}{B{3.5cm}Y Y}
+\toprule
+组合 & 看到什么 & 想一想\\
+\midrule
+\texttt{(255,0,0)} & 红色 & 哪个 channel 最大？\\
+\texttt{(0,255,0)} & 绿色 & 绿色通道变大了。\\
+\texttt{(0,0,255)} & 蓝色 & 只有蓝色最强。\\
+\texttt{(255,255,255)} & 白色 & 三个数字都很强。\\
+\texttt{(0,0,0)} & 黑色 & 三个数字都为 0。\\
+\bottomrule
+\end{tabularx}
+\vspace{0cm}
+\askbox{不要背颜色表}{改变一个数字，再重新看一次，观察哪一部分颜色发生变化。}
+\end{frame}
+
+% 11
+\begin{frame}[t]{RGB Detective：先猜，再运行}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\r/\g/\b in {0/255/120/40,2/40/160/210,4/180/60/180,6/230/230/230}{%
+  \fill[DeepBlue!4] (\x,0) rectangle +(1.35,1.35);
+  \node[align=center] at (\x+0.675,0.68) {\scriptsize (\r,\g,\b)\\\scriptsize 你猜是什么颜色？};
+}
+\end{tikzpicture}
+\end{center}
+\askbox{互动}{每人选一个组合，说出预测；然后打开 Notebook 的 RGB Detective Cell，改数字、运行、比较。}
+\notebook{Experiment 2：RGB Detective。}
+\end{frame}
+
+% 12
+\begin{frame}[t]{RGB Channels：同一张图片的三个观察角度}
+\begin{center}
+\includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{peas_channels.png}
+\end{center}
+\askbox{问题}{为什么一个物体在 R、G、B 三张图里亮度可能不同？}
+\source{Peas channel 示意图：本项目由 Peas 图片生成。}
+\end{frame}
+
+% 13
+\begin{frame}[t]{Channel 不是“颜色滤镜”而已}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+一个 channel 可以回答：
+\begin{itemize}
+  \item 这个位置有多少红色？
+  \item 这个位置有多少绿色？
+  \item 这个位置有多少蓝色？
+\end{itemize}
+\column{0.50\textwidth}
+\tealbox{观察重点}{如果目标物体在某个 channel 和背景差别大，这个 channel 就可能是分割线索。}
+\askbox{先猜}{绿色豌豆在哪张 channel 图里更容易看清？}
+\end{columns}
+\notebook{Experiment 2：RGB Channels。}
+\end{frame}
+
+% 14
+\begin{frame}[t]{Colour Space：表示颜色的方法不止一种}
+\begin{center}
+\begin{tikzpicture}[node distance=1.0cm]
+\node[flowteal,minimum width=3.2cm] (a) {RGB\\红、绿、蓝};
+\node[flowaccent,minimum width=3.2cm,right=of a] (b) {HSV\\颜色、浓度、亮度};
+\draw[arrow](a)--(b);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+  \item Colour space 像一种记录颜色的坐标语言。
+  \item 我们可以选择更容易表达任务的表示方式。
+  \item 今天只做直观观察，不推导转换公式。
+\end{itemize}
+\end{frame}
+
+% 15
+\begin{frame}[t]{HSV：Hue、Saturation、Value}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth]{hsv_demo.png}
+\column{0.43\textwidth}
+\begin{itemize}
+  \item Hue：是什么颜色。
+  \item Saturation：颜色有多浓。
+  \item Value：有多亮。
+\end{itemize}
+\askbox{预测}{灰灰的海水和鲜艳的塑料盖，谁的 Saturation 可能更高？}
+\end{columns}
+\source{示意图：本项目原创合成素材。}
+\end{frame}
+
+% 16
+\begin{frame}[t]{Palette / Colour Map：数字怎样显示成颜色？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm]
+\node[flowteal,minimum width=3.2cm] (a) {像素数字\\0, 1, 2, ...};
+\node[flow,minimum width=3.2cm,right=of a] (b) {Colour map\\查色表};
+\node[flowaccent,minimum width=3.2cm,right=of b] (c) {屏幕颜色};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\askbox{关键区别}{Colour map 改变的是显示方式，不是原始数组里的数字。}
+\end{frame}
+
+% 17
+\begin{frame}[t]{同一组数字，可以有不同的外观}
+\begin{center}
+\includegraphics[width=0.86\linewidth,height=0.35\textheight,keepaspectratio]{colourmap_demo.png}
+\end{center}
+\askbox{观察}{gray、viridis、hot 看起来完全不同，但横向对应的数字仍然是 0 到 255。}
+\notebook{Experiment 3：Palette / Colour Map。}
+\end{frame}
+
+% 18
+\begin{frame}[t]{Grayscale：只保留亮度线索}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\begin{center}
+{\color{DeepBlue}\fontsize{25}{30}\selectfont RGB}\par
+\vspace{0.15cm}
+每个 pixel 有 3 个颜色数字。
+\end{center}
+\column{0.47\textwidth}
+\begin{center}
+{\color{DeepBlue}\fontsize{25}{30}\selectfont Grayscale}\par
+\vspace{0.15cm}
+每个 pixel 主要看 1 个亮度数字。
+\end{center}
+\end{columns}
+\vspace{0.4cm}
+\askbox{为什么变灰？}{如果任务只需要分开亮和暗，少一些颜色信息可能更容易分析。}
+\end{frame}
+
+% 19
+\begin{frame}[t]{RGB vs Grayscale：shape 发生了什么？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.75cm]
+\node[flowteal,minimum width=4.0cm] (a) {RGB\\(height, width, 3)};
+\node[flowaccent,minimum width=4.0cm,right=of a] (b) {Grayscale\\(height, width)};
+\draw[arrow](a)--(b);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+  \item 图片的空间位置还在。
+  \item 每个位置的颜色信息被压成一个主要亮度值。
+  \item 这不是“删除了目标”，而是换一种表示方式。
+\end{itemize}
+\notebook{Experiment 4：Original RGB vs Grayscale。}
+\end{frame}
+
+% 20
+\begin{frame}[t]{Histogram：有多少像素在不同亮度范围？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.43\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.20cm,y=0.05cm,font=\scriptsize]
+\draw[->,thick] (0,0)--(24,0) node[right]{亮度};
+\draw[->,thick] (0,0)--(0,70) node[above]{像素数量};
+\foreach \x/\h in {1/10,2/18,3/30,4/52,5/67,6/58,7/34,8/20,9/13,10/8,11/5,12/3,13/4,14/6,15/9,16/13,17/18,18/25,19/21,20/15,21/8,22/4}{\fill[Teal!75] (\x,0) rectangle +(0.8,\h);}
+\end{tikzpicture}
+\end{center}
+\column{0.50\textwidth}
+\begin{itemize}
+  \item 横轴：亮度范围。
+  \item 纵轴：落在这个范围的像素数量。
+  \item 它暂时不关心像素在图片的哪里。
+\end{itemize}
+\askbox{先猜}{如果暗色桌面很多，histogram 的左边会不会更高？}
+\end{columns}
+\end{frame}
+
+% 21
+\begin{frame}[t]{Histogram 与 Lesson 4 的连接}
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm]
+\node[flowaccent] (a) {Lesson 4\\观察数据分布};
+\node[flowteal,right=of a] (b) {Lesson 5\\观察像素分布};
+\node[flow,right=of b] (c) {选择一个规则\\Threshold};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\tealbox{共同习惯}{先看数据落在哪里，再解释一个数字为什么可能有用。不要一上来就随便写 threshold。}
+\notebook{Experiment 4：Grayscale Histogram。}
+\end{frame}
+
+% 22
+\begin{frame}[t]{Part A checkpoint：电脑现在知道了什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.52\textwidth}
+\begin{enumerate}
+  \item 图片是像素数组。
+  \item 彩色像素可以用 RGB 表示。
+  \item Channel、HSV、colour map 是不同观察方式。
+  \item Grayscale 和 histogram 帮助我们简化、观察数字。
+\end{enumerate}
+\column{0.42\textwidth}
+\askbox{下一步}{怎样让电脑先说：“这里可能是物体，那里可能是背景”？}
+\end{columns}
+\notebook{现在回到 Notebook：完成 Pixel、RGB、Channels、HSV、Grayscale、Histogram。}
+\end{frame}
+
+% 23
+\begin{frame}[t]{Threshold 是什么？}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\draw[->,thick] (0,0)--(10,0) node[right]{像素数字};
+\foreach \x/\lab in {0/0,2/50,4/100,6/150,8/200,10/255}{\draw (\x,0.1)--(\x,-0.1) node[below]{\lab};}
+\draw[Accent,very thick] (4,-0.6)--(4,0.7) node[above]{threshold};
+\fill[Teal!20] (0,0.2) rectangle (4,0.7);
+\fill[Accent!15] (4,0.2) rectangle (10,0.7);
+\node at (2,0.45) {background?};\node at (7,0.45) {object?};
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{center}
+\Large \texttt{pixel value} $\geq T$ \quad $\Rightarrow$ \quad object
+\end{center}
+\askbox{问题}{阈值太低和阈值太高，分别可能发生什么？}
+\end{frame}
+
+% 24
+\begin{frame}[t]{Threshold：把复杂照片变成一个问题}
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+\node[flowaccent] (a) {复杂图片};
+\node[flowteal,right=of a] (b) {选一个数字 T};
+\node[flow,right=of b] (c) {每个 pixel\\比较一次};
+\node[flowaccent,right=of c] (d) {object / background};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{itemize}
+  \item 规则清楚、快速、容易检查。
+  \item 规则只使用我们选择的数字，可能会漏掉复杂变化。
+\end{itemize}
+\notebook{Experiment 5：先在 Peas 灰度图上看 Threshold。}
+\end{frame}
+
+% 25
+\begin{frame}[t]{改变 Threshold 会发生什么？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm]
+\node[flow,minimum width=2.1cm] (a) {T=50\\白色更多？};
+\node[flow,minimum width=2.1cm,right=of a] (b) {T=100};
+\node[flowteal,minimum width=2.1cm,right=of b] (c) {T=150};
+\node[flowaccent,minimum width=2.1cm,right=of c] (d) {T=180\\白色更少？};
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\askbox{先猜}{threshold 变大，满足 `gray > threshold` 的像素会变多还是变少？}
+\notebook{Experiment 5：运行 50、80、100、120、150、180 六个结果。}
+\end{frame}
+
+% 26
+\begin{frame}[t]{Binary Image：只有两种状态}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\begin{center}
+{\color{DeepBlue}\fontsize{28}{34}\selectfont\bfseries 0 / 1}\par
+\vspace{0.25cm}
+False / True\\
+black / white
+\end{center}
+\column{0.48\textwidth}
+\tealbox{电脑现在问的不是}{“它是什么？”}
+\askbox{而是}{“这个 pixel 暂时像 object，还是像 background？”}
+\end{columns}
+\end{frame}
+
+% 27
+\begin{frame}[t]{Threshold Challenge：先预测，再调整}
+\begin{center}
+\begin{tikzpicture}[node distance=0.30cm]
+\node[flowaccent] (a) {LOOK\\看图片};
+\node[flowteal,right=of a] (b) {PREDICT\\猜 T};
+\node[flow,right=of b] (c) {RUN\\运行};
+\node[flowteal,right=of c] (d) {OBSERVE\\看白色区域};
+\node[flowaccent,right=of d] (e) {TRY AGAIN\\再改一次};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);\draw[arrow](d)--(e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\askbox{学生记录}{T = \rule{1.4cm}{0.4pt}；理由：\rule{2cm}{0.4pt}}
+\notebook{Experiment 5：在 Peas 上练习改 threshold；Exercise 2 将换成新图片。}
+\end{frame}
+
+% 28
+\begin{frame}[t]{Noise：这些小白点都是真正的目标吗？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.23cm,y=0.23cm]
+\fill[black!12] (0,0) rectangle (20,13);
+\foreach \x/\y in {2/3,5/10,7/2,10/6,13/11,17/4,18/9,4/6,15/2}{\fill[white] (\x,\y) circle (0.45);}
+\fill[white] (9,5) circle (2.0);
+\draw[DeepBlue,thick] (0,0) rectangle (20,13);
+\end{tikzpicture}
+\end{center}
+\column{0.43\textwidth}
+\askbox{观察}{小区域可能来自纹理、反光、压缩或传感器噪声。}
+\tealbox{简单规则}{面积太小的区域先暂时忽略。}
+\end{columns}
+\end{frame}
+
+% 29
+\begin{frame}[t]{简单清理：先去掉小区域}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+\node[flow] (a) {Raw binary\\很多小点};
+\node[flowteal,right=of a] (b) {Area filter\\太小就忽略};
+\node[flowaccent,right=of b] (c) {Cleaner mask\\更容易看};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{注意}{如果真实目标本来就很小，area filter 也可能误删它。参数不是永远正确的答案。}
+\notebook{Experiment 6：比较 Peas 的 raw mask 和 clean mask。}
+\end{frame}
+
+% 30
+\begin{frame}[t]{Boundary：有时只需要知道边在哪里}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.3cm,y=0.3cm]
+\fill[SoftGray] (0,0) rectangle (13,10);
+\fill[Teal!55] (2,2) circle (2.2);\fill[Accent!55] (8,6) ellipse (2.8 and 1.8);
+\draw[DeepBlue,very thick] (0,0) rectangle (13,10);
+\end{tikzpicture}
+\end{center}
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Binary mask 告诉我们哪里是白色区域。
+  \item Boundary 告诉我们这些区域的外边缘。
+  \item 边界适合观察形状和相邻关系。
+\end{itemize}
+\end{columns}
+\notebook{Experiment 7：Binary mask vs Boundary overlay。}
+\end{frame}
+
+% 31
+\begin{frame}[t]{Connected Components 小游戏：连在一起吗？}
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\foreach \x/\y in {0/2,1/2,0/1,1/1,4/2,4/1,5/1,6/1}{\fill[DeepBlue] (\x,\y) rectangle +(0.85,0.85);}
+\draw[gray,thin] (-0.1,0.9) grid (7,3.9);
+\end{tikzpicture}
+\end{center}
+\vspace{0cm}
+\askbox{先猜}{左边是一块 object，右边是一块 object，还是所有白格都是一个？为什么？}
+\notebook{Experiment 8：先看 0/1 格子，再看 Peas 的 components。}
+\end{frame}
+
+% 32
+\begin{frame}[t]{Connected Components：从像素组合成区域}
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm]
+\node[flowteal,minimum width=3.0cm] (a) {White pixels\\相互连接};
+\node[flow,minimum width=3.0cm,right=of a] (b) {一个区域\\component};
+\node[flowaccent,minimum width=3.0cm,right=of b] (c) {一个 label\\一个编号};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+  \item 电脑根据像素是否连在一起做组合。
+  \item 它还不知道这个区域是豌豆、叶子还是垃圾。
+\end{itemize}
+\end{frame}
+
+% 33
+\begin{frame}[t]{Label Image：给每个区域编号}
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\foreach \x/\y/\n in {0/2/1,1/2/1,0/1/1,1/1/1,4/2/2,4/1/2,5/1/2,6/1/2,2/5/3,3/5/3}{\fill[DeepBlue!20] (\x,\y) rectangle +(0.85,0.85);\node at (\x+0.42,\y+0.42){\small\n};}
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{center}
+\Large 0 = background \quad 1 = object 1 \quad 2 = object 2 \quad 3 = object 3
+\end{center}
+\notebook{Experiment 8：用 colour map 显示 Peas label image。}
+\end{frame}
+
+% 34
+\begin{frame}[t]{从 Components 到 Counting}
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm]
+\node[flow] (a) {Binary mask};
+\node[flowteal,right=of a] (b) {Labels};
+\node[flowaccent,right=of b] (c) {区域数量};
+\node[flow,right=of c] (d) {大概 count};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{为什么是“约等于”？}{粘在一起的两个 object 可能变成一个 component；noise 也可能被算进去。}
+\notebook{Experiment 9：Peas label、regionprops 和 count。}
+\end{frame}
+
+% 35
+\begin{frame}[t]{Peas：第一个完整 Computer Vision Pipeline}
+\begin{center}
+\begin{tikzpicture}[node distance=0.15cm]
+\node[flow,minimum width=2.1cm,font=\small] (a) {Original};
+\node[flowteal,right=of a,minimum width=2.1cm,font=\small] (b) {Colour cue};
+\node[flow,right=of b,minimum width=2.1cm,font=\small] (c) {Threshold};
+\node[flowaccent,right=of c,minimum width=2.1cm,font=\small] (d) {Binary};
+\node[flowteal,right=of d,minimum width=2.1cm,font=\small] (e) {Label};
+\node[flowaccent,right=of e,minimum width=2.1cm,font=\small] (f) {Count};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/f}{\draw[arrow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{center}\Large Image $\rightarrow$ Pixels $\rightarrow$ Objects $\rightarrow$ Count\end{center}
+\end{frame}
+
+% 36
+\begin{frame}[t]{Peas：规则怎样找到物体？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.54\textwidth}
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\column{0.40\textwidth}
+\begin{itemize}
+  \item normalized green 给每个 pixel 一个 colour cue。
+  \item threshold 产生 binary mask。
+  \item 小区域先清掉。
+  \item label 后可数、可量、可画框。
+\end{itemize}
+\notebook{Peas 主案例：先运行，再观察 count 是否和人工数接近。}
+\end{columns}
+\source{Peas 图片：BIOE70036 Practical2 本地教学材料。}
+\end{frame}
+
+% 37
+\begin{frame}[t]{Part B checkpoint：我们已经从图到物体}
+\begin{center}
+\begin{tikzpicture}[node distance=0.30cm]
+\node[flowaccent] (a) {Threshold};
+\node[flowteal,right=of a] (b) {Binary};
+\node[flow,right=of b] (c) {Noise clean};
+\node[flowteal,right=of c] (d) {Components};
+\node[flowaccent,right=of d] (e) {Count};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arrow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vspace{0.4cm}
+\askbox{下一问}{知道有几个 object 还不够。它们多大？在哪里？朝哪个方向？}
+\notebook{现在运行 Peas 的 Bounding Box、Area、Centroid、Orientation、Skeleton。}
+\end{frame}
+
+% 38
+\begin{frame}[t]{Bounding Box：给每个物体画矩形}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.55\textwidth}
+\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\column{0.40\textwidth}
+\begin{itemize}
+  \item 框住 object 的位置。
+  \item 给出大概的 width、height。
+  \item 这是传统方法产生的 bbox。
+\end{itemize}
+\tealbox{连接 Lesson 6}{下一节 AI 模型也会输出 bbox，但它不一定先手动 threshold。}
+\end{columns}
+\notebook{Experiment 10：Bounding boxes。}
+\end{frame}
+
+% 39
+\begin{frame}[t]{Area：哪些物体更大？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.28cm,y=0.07cm]
+\draw[->,thick] (0,0)--(19,0) node[right]{area};
+\foreach \x/\h in {1/10,2/18,3/30,4/42,5/50,6/35,7/25,8/15,9/8,10/5,12/12,13/20,14/28,15/18,17/7}{\fill[Teal!70] (\x,0) rectangle +(0.7,\h);}
+\end{tikzpicture}
+\end{center}
+\column{0.48\textwidth}
+\begin{itemize}
+  \item area = 区域占用的像素数量。
+  \item 小 area：可能是 noise。
+  \item 很大 area：可能是多个物体粘在一起。
+\end{itemize}
+\askbox{注意}{像素面积不是现实世界的厘米或克。}
+\end{columns}
+\notebook{Experiment 11：画 area histogram，找最大和最小区域。}
+\end{frame}
+
+% 40
+\begin{frame}[t]{Centroid：物体的大致中心}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.75cm]
+\fill[Teal!45] (0,0) ellipse (2.6 and 1.4);
+\fill[Accent] (0.6,0.2) circle (0.13);
+\draw[DeepBlue,very thick,->] (0,0)--(0.6,0.2);
+\node[DeepBlue,above right] at (0.65,0.2) {centroid};
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+  \item 可以给每个 object 画一个中心点。
+  \item 可以帮助追踪、比较、裁剪局部图片。
+  \item 今天先用“物体大概在哪里保持平衡”来理解。
+\end{itemize}
+\notebook{Experiment 12：在 Peas 上画 centroid dots。}
+\end{frame}
+
+% 41
+\begin{frame}[t]{Object information card：一张小卡片}
+\begin{center}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,boxrule=0.9pt,arc=1.5mm,width=0.72\linewidth]
+\small
+\textbf{Object 12}\par\vspace{0.05cm}
+area：\quad 1024 pixels\par
+centroid：\quad (y=180, x=240)\par
+bbox：\quad (y=165..195, x=220..260)\par
+orientation：\quad 稍微向右倾斜
+\end{tcolorbox}
+\end{center}
+\vspace{0cm}
+\askbox{想一想}{如果 Python 给每个区域一张信息卡，我们就可以比较物体。}
+\end{frame}
+
+% 42
+\begin{frame}[t]{Area Filter：用大小检查结果}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+\node[flow] (a) {All regions\\小点也在里面};
+\node[flowteal,right=of a] (b) {Area < X?};
+\node[flowaccent,right=of b] (c) {Ignore / Keep};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\askbox{参数挑战}{把 `area filter` 改大或改小：会漏掉小目标，还是保留更多 noise？}
+\notebook{Experiment 11：area histogram；随后在 Notebook 中改变过滤想法。}
+\end{frame}
+
+% 43
+\begin{frame}[t]{Orientation：物体大致朝哪个方向？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.7cm]
+\node[flowteal] at (1,0) {horizontal};
+\node[flow] at (4,0) {vertical};
+\node[flowaccent] at (7,0) {diagonal};
+\draw[DeepBlue,very thick] (0.2,-1)--(1.8,-1);
+\draw[DeepBlue,very thick] (4,-1.5)--(4,0);
+\draw[Accent,very thick] (6.3,-1.3)--(7.7,0.1);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+  \item Orientation 是形状的线索，不是物体类别。
+  \item 长条垃圾、树枝、吸管和叶子都适合观察。
+\end{itemize}
+\notebook{Experiment 13：在 Peas 和 Long thin objects 上看 orientation line。}
+\end{frame}
+
+% 44
+\begin{frame}[t]{Orientation Detective：换一张长条物体图}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.59\textwidth}
+\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{long_thin_objects.png}
+\column{0.36\textwidth}
+\begin{itemize}
+  \item 哪个 object 接近 horizontal？
+  \item 哪个 object 接近 vertical？
+  \item 哪个 object 是 diagonal？
+  \item 有一块区域发生了重叠，可能会被算成一个。
+\end{itemize}
+\end{columns}
+\notebook{Exercise 7：改 threshold，观察 orientation 和连通区域怎样变化。}
+\source{本项目原创合成练习图。}
+\end{frame}
+
+% 45
+\begin{frame}[t]{Skeleton：把形状压成骨架线}
+\begin{center}
+\begin{tikzpicture}[node distance=0.7cm]
+\node[flow] (a) {粗形状\\有厚度};
+\node[flowteal,right=of a] (b) {Binary mask};
+\node[flowaccent,right=of b] (c) {Skeleton\\路线线索};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.5cm}
+\begin{tabularx}{\textwidth}{B{3.1cm}Y Y}
+\toprule
+保留 & 大致路线、连接、方向、长度线索 & 可能帮助分析树枝、绳子、细长垃圾\\
+丢失 & 厚度、颜色、大部分完整边界 & skeleton 单独不能回答“有多粗”\\
+\bottomrule
+\end{tabularx}
+\notebook{Experiment 14：Binary shape vs Skeleton。}
+\end{frame}
+
+% 46
+\begin{frame}[t]{Part C checkpoint：测量物体}
+\begin{center}
+\begin{tikzpicture}[node distance=0.30cm]
+\node[flowteal] (a) {Bounding box\\在哪里};
+\node[flow,right=of a] (b) {Area\\多大};
+\node[flowteal,right=of b] (c) {Centroid\\中心};
+\node[flowaccent,right=of c] (d) {Orientation\\方向};
+\node[flow,right=of d] (e) {Skeleton\\路线};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arrow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vspace{0.48cm}
+\askbox{下一步}{不再只看 Peas。换新图片，检查同一套方法会不会仍然有效。}
+\notebook{完成 Part C 后进入 Practice Lab。}
+\end{frame}
+
+% 47
+\begin{frame}[t]{Practice Lab：换图片，换问题}
+\begin{center}
+\begin{tikzpicture}[node distance=0.30cm]
+\node[flowaccent] (a) {新图片};
+\node[flowteal,right=of a] (b) {先人工观察};
+\node[flow,right=of b] (c) {改一个参数};
+\node[flowteal,right=of c] (d) {比较结果};
+\node[flowaccent,right=of d] (e) {解释成功 / 失败};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[arrow](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+  \item Coins：Threshold、Count、Bounding Box、Area。
+  \item Leaves：Boundary、Area、Orientation。
+  \item Long thin objects：Orientation、Skeleton。
+  \item Beach litter：第一次连接回海洋垃圾项目。
+\end{itemize}
+\end{frame}
+
+% 48
+\begin{frame}[t]{Practice Case 1：Coins / Buttons}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.57\textwidth}
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{coins_buttons.png}
+\column{0.38\textwidth}
+\begin{enumerate}
+  \item 先人工数。
+  \item 选择一个 channel。
+  \item 改 threshold。
+  \item Label，再 Count。
+  \item 画 bounding boxes。
+\end{enumerate}
+\notebook{Exercise 2--5：Coins / Buttons。}
+\end{columns}
+\source{本项目原创合成练习图。}
+\end{frame}
+
+% 49
+\begin{frame}[t]{Practice Case 2：Leaves}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.57\textwidth}
+\includegraphics[width=\linewidth,height=0.60\textheight,keepaspectratio]{leaves.png}
+\column{0.38\textwidth}
+\begin{itemize}
+  \item 哪些区域是真正的叶子？
+  \item 边框和树枝会不会也被选中？
+  \item 叶子的 area 是否相近？
+  \item orientation 线跟着叶片变化吗？
+\end{itemize}
+\notebook{Exercise 6：Leaves Orientation Detective。}
+\end{columns}
+\source{本项目原创合成练习图。}
+\end{frame}
+
+% 50
+\begin{frame}[t]{Practice Case 3：Long thin objects}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{long_thin_objects.png}
+\column{0.39\textwidth}
+\askbox{Skeleton Challenge}{Skeleton 保留了什么？丢失了什么？如果两根物体碰在一起，会发生什么？}
+\notebook{Exercise 7：Long thin objects。}
+\end{columns}
+\source{本项目原创合成练习图。}
+\end{frame}
+
+% 51
+\begin{frame}[t]{Practice Case 4：Simple beach litter}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{simple_beach_litter.png}
+\column{0.37\textwidth}
+\begin{itemize}
+  \item 背景比较简单。
+  \item bottle、can、lid 的颜色和沙滩有差异。
+  \item 先试 `G < 0.72`，再观察画框结果。
+\end{itemize}
+\notebook{Exercise 8：第一次把 threshold pipeline 连接到海洋垃圾。}
+\end{columns}
+\source{本项目原创合成练习图。}
+\end{frame}
+
+% 52
+\begin{frame}[t]{Final Challenge：Hard marine debris}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth,height=0.48\textheight,keepaspectratio]{marine_debris_hard.png}
+\column{0.37\textwidth}
+\askbox{先问}{你还敢只选一个 threshold 吗？如果敢，先预测它会找到什么、漏掉什么。}
+\notebook{Final Challenge：完成四步 pipeline，观察 bounding box。}
+\end{columns}
+\source{本项目原创合成教学图，用于观察失败模式。}
+\end{frame}
+
+% 53
+\begin{frame}[t]{为什么它开始失败？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\tealbox{简单环境}{背景稳定\\颜色差异明显\\物体分开\\光线稳定}
+\column{0.47\textwidth}
+\askbox{真实环境}{海水复杂\\光线变化\\颜色接近\\物体重叠\\阴影、反光、模糊}
+\end{columns}
+\vspace{0.5cm}
+\begin{center}\Large 同一个 threshold，不可能同时适合所有位置。\end{center}
+\end{frame}
+
+% 54
+\begin{frame}[t]{传统图像处理 vs AI Vision Model}
+\small
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{B{4.2cm}Y Y}
+\toprule
+问题 & 传统图像处理 & AI Vision Model\\
+\midrule
+从哪里来？ & 我们手动写 rule / threshold。 & 从很多例子中学习 patterns。\\
+简单背景？ & 快、透明、容易检查。 & 也可以，但不一定需要手动选阈值。\\
+复杂变化？ & 可能需要不停调参。 & 可能更能适应，但也会犯错。\\
+需要什么？ & 观察数据和选择规则。 & 数据、模型、验证和人工检查。\\
+\bottomrule
+\end{tabularx}
+\vspace{0.1cm}
+\askbox{重要}{AI 不是魔法；它只是把“从例子学习规则”这件事做得更复杂、更有弹性。}
+\end{frame}
+
+% 55
+\begin{frame}[t]{Final Challenge：用证据解释，不只报数字}
+\small
+\footnotesize
+\begin{enumerate}
+  \item 找到了什么？
+  \item 漏掉了什么？
+  \item 哪些地方识别错了？
+  \item 为什么？是颜色、阴影、反光、重叠还是 threshold？
+  \item 如果让 AI 学习很多海洋垃圾图片，会不会更好？
+\end{enumerate}
+\vspace{0.35cm}
+\notebook{Notebook Final Challenge：先看图和框，再写一条有范围、有证据的结论。}
+\end{frame}
+
+% 56
+\begin{frame}[t]{今天学会了什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+  \item Pixel 是图片的小格子。
+  \item RGB 是三条颜色 channel。
+  \item Grayscale 和 histogram 帮助我们简化、观察。
+  \item Threshold 产生 binary image。
+\end{itemize}
+\column{0.47\textwidth}
+\begin{itemize}
+  \item Connected Components 组合并编号区域。
+  \item Bounding box、area、centroid、orientation、skeleton 描述物体。
+  \item 简单环境适合规则，真实海洋环境更复杂。
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 57
+\begin{frame}[t]{Exit Ticket：不用 API 名称解释一次}
+\footnotesize
+\begin{enumerate}
+  \item 图片由什么组成？
+  \item RGB 的三个字母是什么？
+  \item Binary image 有几种状态？
+  \item Connected Components 怎样帮助 counting？
+  \item Bounding Box、Area、Centroid、Orientation 分别告诉我们什么？
+  \item Skeleton 保留了什么？
+  \item Threshold 在复杂海洋场景中为什么会失效？
+\end{enumerate}
+\vspace{0cm}
+\askbox{最后一句}{今天哪个实验让你第一次感觉“电脑真的在看图”？因为我改变了 \rule{1.8cm}{0.4pt}，所以我观察到 \rule{1.8cm}{0.4pt}。}
+\end{frame}
+
+% 58
+\begin{frame}[plain]
+\vspace{0.75cm}
+\begin{center}
+{\color{DeepBlue}\usebeamerfont{title}下一节：让 AI 认出垃圾\par}
+\vspace{0.3cm}
+{\color{black!75}\usebeamerfont{subtitle}Pre-trained Models \& Scene Optimization\par}
+\vspace{0.85cm}
+{\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
+\vspace{0.65cm}
+\begin{tikzpicture}[node distance=0.65cm]
+\node[flow] (a) {今天\\手动写规则};
+\node[flowteal,right=of a] (b) {下一节\\从例子学习};
+\node[flowaccent,right=of b] (c) {更复杂的\\海洋场景};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}
+\vspace{0.65cm}
+{\Large 从“我告诉电脑怎么分”走向“电脑从很多图片中学习”。\par}
+\end{center}
+\end{frame}
+
+\end{document}

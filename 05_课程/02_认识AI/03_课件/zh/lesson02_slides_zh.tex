@@ -1,0 +1,1236 @@
+\PassOptionsToClass{fontset=fandol}{ctexbeamer}
+\documentclass[aspectratio=169,10pt]{ctexbeamer}
+
+% Use the standard TeX-distributed Fandol fonts rather than a computer-local font.
+% No absolute font path is used, so the same names work in TeX Live/Overleaf.
+\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular,BoldItalicFont=FandolSong-Bold]
+\setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold,ItalicFont=FandolHei-Regular,BoldItalicFont=FandolHei-Bold]
+\setCJKmonofont{FandolFang-Regular}
+
+% Lesson 2 classroom slides.  Compile with XeLaTeX.
+% The deck deliberately uses the standard ctex/Fandol font setup so that
+% it can be compiled in a clean TeX Live or Overleaf environment.
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{Teal}{RGB}{0,125,137}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+\definecolor{WarmGray}{RGB}{90,90,90}
+
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\graphicspath{{../../02_素材/图片/}{../../02_素材/}}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{frametitle}{fg=DeepBlue}
+\setbeamerfont{frametitle}{size=\fontsize{26}{30}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{18}{23}\selectfont}
+\setbeamerfont{title}{size=\fontsize{32}{38}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+% Keep every table row top-aligned when one cell wraps onto multiple lines.
+% Y is a ragged-right, top-aligned flexible column for tabularx.
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcolumntype{Y}{>{\vspace{0pt}\raggedright\arraybackslash}X}
+\newcolumntype{B}[1]{>{\vspace{0pt}\bfseries\color{DeepBlue}\raggedright\arraybackslash}p{#1}}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.28cm}\insertframetitle\par\vspace{0.10cm}%
+  {\color{DeepBlue}\rule{\linewidth}{0.55pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{0.85cm}\vspace{0.18cm}}%
+}
+\setbeamertemplate{itemize item}{\color{DeepBlue}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{Teal}\scriptsize$\blacktriangleright$}
+
+\newcommand{\term}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\citepage}[1]{{\scriptsize\color{gray}（#1）}}
+\newcommand{\askbox}[2]{%
+  \begin{tcolorbox}[colback=SoftGray,colframe=Accent,colbacktitle=Accent,coltitle=DeepBlue,
+    boxrule=0.8pt,arc=1.5mm,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,
+    title={#1},fonttitle=\bfseries]
+    #2
+  \end{tcolorbox}}
+\newcommand{\tealbox}[2]{%
+  \begin{tcolorbox}[colback=Teal!5,colframe=Teal!70!black,colbacktitle=Teal!70!black,coltitle=white,
+    boxrule=0.7pt,arc=1.5mm,left=4mm,right=4mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries]
+    #2
+  \end{tcolorbox}}
+\newcommand{\smalllabel}[1]{{\scriptsize\color{gray}#1}}
+
+\begin{document}
+
+% TEACHER NOTE:
+% 建议时间：2 分钟。
+% 讲解重点：告诉学生今天要从“生活中的 AI”走到“可靠使用 AI”。
+% 互动：让学生先读副标题，不急着解释术语。
+% 常见误区：学生可能以为这是一节教如何使用某个聊天工具的课。
+% 过渡语：先从大家每天都会遇到的判断题开始。
+\begin{frame}[plain]
+  \vspace{0.65cm}
+  \begin{center}
+    {\color{DeepBlue}\usebeamerfont{title}认识人工智能\par}
+    \vspace{0.25cm}
+    {\color{black!75}\usebeamerfont{subtitle}从规则程序到多模态智能工具\par}
+    \vspace{0.85cm}
+    {\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
+    \vspace{0.55cm}
+    {\Large 第 2 课：先理解，再使用；先验证，再相信\par}
+    \vspace{0.50cm}
+    {\large “海洋垃圾智能监测 AI 项目”\par}
+    \vspace{0.22cm}
+  \end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：3 分钟。
+% 讲解重点：展示本节路线：识别、解释、实验、核查、连接项目。
+% 互动：请学生用手势选择自己最想先了解的部分。
+% 常见误区：不要把“术语越多”当成学习目标。
+% 过渡语：今天的任务不是记住一串缩写，而是学会用问题拆开它们。
+\begin{frame}[t]{今天的任务：给 AI 做一次“体检”}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{enumerate}
+        \item 认出生活中哪些系统可能用了 AI。
+        \item 把 AI 的历史和能力画成一张“地图”。
+        \item 用小实验理解 Prompt、Token、Context、RAG 和 Agent。
+        \item 学会发现“听起来很像真的”错误。
+        \item 把这些能力放回海龟项目，决定人类必须检查什么。
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \begin{tikzpicture}[x=0.88cm,y=0.88cm]
+        \node[circle,draw=DeepBlue,very thick,fill=DeepBlue!6,minimum size=2.4cm,align=center] (ai) at (0,0) {AI\\地图};
+        \node[rounded corners,draw=Teal,fill=Teal!8,align=center,minimum width=2.0cm,minimum height=0.65cm] (see) at (-2.0,1.45) {看图};
+        \node[rounded corners,draw=Accent,fill=Accent!8,align=center,minimum width=2.0cm,minimum height=0.65cm] (talk) at (2.0,1.45) {对话};
+        \node[rounded corners,draw=Teal,fill=Teal!8,align=center,minimum width=2.0cm,minimum height=0.65cm] (check) at (-2.0,-1.45) {核查};
+        \node[rounded corners,draw=Accent,fill=Accent!8,align=center,minimum width=2.0cm,minimum height=0.65cm] (act) at (2.0,-1.45) {行动};
+        \draw[-{Latex},thick,DeepBlue] (ai)--(see);
+        \draw[-{Latex},thick,DeepBlue] (ai)--(talk);
+        \draw[-{Latex},thick,DeepBlue] (check)--(ai);
+        \draw[-{Latex},thick,DeepBlue] (act)--(ai);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \askbox{先记住一句话}{AI 是工具，不是魔法；工具越强，越需要清楚的任务、可靠的资料和人的检查。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：6 分钟。
+% 讲解重点：学生先凭直觉分类，不马上公布答案；强调“需要更多信息”是合理答案。
+% 互动：个人举手投票，再与同桌比较理由。
+% 常见误区：把所有会自动动起来的东西都叫 AI；把“用了电脑”当成 AI 证据。
+% 过渡语：我们先不争论定义，先看看为什么有些案例很难一眼判断。
+\begin{frame}[t]{开场问答：这是 AI 吗？}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item 计算器算出 \(37\times 24\)
+        \item 自动门感应到有人靠近
+        \item 手机人脸解锁
+        \item 短视频推荐下一条内容
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item 电梯按下楼层后自动运行
+        \item 游戏角色会学习玩家习惯
+        \item 搜索引擎给出网页排序
+        \item 定时开关在 7:00 打开灯
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \askbox{回答规则}{每个案例只回答三种之一：\textbf{固定规则}、\textbf{可能使用 AI}、\textbf{需要更多信息}。然后说出你依据的一个问题：它是否需要从数据中找规律？}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：用生活案例建立“输入—处理—输出”的共同结构；推荐系统不一定只有一种实现。
+% 互动：请学生把一个案例改写成“输入是什么，输出是什么”。
+% 常见误区：以为一个产品只能有一种技术；忽略系统中规则和模型可以混合。
+% 过渡语：AI 不一定长得像机器人，它可能藏在一个普通按钮后面。
+\begin{frame}[t]{生活里的 AI：输入不同，任务相连}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.58\textwidth}
+      \small
+      \begin{tabularx}{\linewidth}{B{2.7cm}Y}
+        \toprule
+        应用 & 它可能处理什么？\\
+        \midrule
+        人脸解锁 & 摄像头画面与已登记特征\\
+        地图导航 & 位置、道路、拥堵与路线\\
+        推荐系统 & 观看、点击、内容和相似用户\\
+        语音助手 & 声音、文字与对话上下文\\
+        海洋垃圾识别 & 图片、类别、位置与数量\\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{tikzpicture}[node distance=0.42cm]
+        \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.5cm,minimum height=0.7cm,align=center] (in) {输入\smalllabel{照片 / 声音 / 行为}};
+        \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.5cm,minimum height=0.7cm,align=center,below=of in] (process) {处理\smalllabel{规则 / 模型}};
+        \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=2.5cm,minimum height=0.7cm,align=center,below=of process] (out) {输出\smalllabel{判断 / 推荐 / 生成}};
+        \draw[-{Latex},very thick,DeepBlue] (in)--(process);
+        \draw[-{Latex},very thick,DeepBlue] (process)--(out);
+      \end{tikzpicture}
+      \vspace{0.25cm}
+      \small\color{gray}共同结构不等于相同算法；要看具体系统如何被设计。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：用“固定说明书”与“从例子找规律”区别自动化和学习型系统。
+% 互动：教师读出一个系统，学生回答“规则是否足够”，并说明还缺什么信息。
+% 常见误区：认为机器学习会自己创造目标；忽视目标和评价标准仍由人设定。
+% 过渡语：现在把“自动运行”与“从数据学习”分开。
+\begin{frame}[t]{自动运行，不一定是人工智能}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \tealbox{固定规则的自动化}{%
+        \begin{itemize}
+          \item 如果温度超过 30 度，就开风扇。
+          \item 7:00 开灯，22:00 关灯。
+          \item 按下楼层按钮，电梯驶向对应楼层。
+        \end{itemize}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \askbox{可能需要学习的系统}{%
+        \begin{itemize}
+          \item 从大量照片中判断猫、狗或塑料瓶。
+          \item 根据行为预测可能喜欢的视频。
+          \item 根据复杂路况预测一条路线。
+        \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{center}
+    \Large\term{关键问题：}系统有没有面对复杂输入、利用数据寻找规律并产生预测？
+  \end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：给出足够准确但不神秘的儿童友好定义；强调 AI 是一类方法和系统。
+% 互动：让学生用自己的话把“AI”解释给一个没有学过电脑的家人。
+% 常见误区：把 AI 说成“机器真的有思想”；把“聪明”当成唯一判断标准。
+% 过渡语：有了定义，下一步是看 AI 依靠哪些要素工作。
+\begin{frame}[t]{什么是人工智能？}
+  \begin{center}
+    \vspace{0.15cm}
+    {\color{DeepBlue}\fontsize{25}{31}\selectfont 人类设计系统，让机器完成通常需要观察、判断、理解或创造的任务。}
+  \end{center}
+  \vspace{0.30cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.23\textwidth}\centering\Large 感知\\\small 看图、听声\end{column}
+    \begin{column}{0.23\textwidth}\centering\Large 预测\\\small 推荐、分类\end{column}
+    \begin{column}{0.23\textwidth}\centering\Large 决策\\\small 路线、排序\end{column}
+    \begin{column}{0.23\textwidth}\centering\Large 生成\\\small 文字、图像、代码\end{column}
+  \end{columns}
+  \vspace{0.30cm}
+  \vspace{-0.25cm}
+  \askbox{不要把 AI 想成什么？}{它不是会思考的神秘大脑，也不是“自动”的同义词；它依赖数据、算法、计算能力和人的目标。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：用同一输入—输出结构解释 AI 不是魔法，并引出训练数据与人类设计。
+% 互动：问“谁决定系统要识别什么、怎样算做得好？”
+% 常见误区：学生可能只提“电脑很快”，没有提数据和目标。
+% 过渡语：同一台电脑可以执行规则，也可以运行模型；区别要看中间发生了什么。
+\begin{frame}[t]{AI 的工作台：四样东西缺一不可}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.9cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=3.2cm,minimum height=0.85cm},arrow/.style={-{Latex},very thick,draw=Teal}]
+      \node[box] (data) {数据\smalllabel{照片、文字、行为}};
+      \node[box,right=of data] (algo) {算法\smalllabel{怎样找规律}};
+      \node[box,right=of algo] (compute) {计算\smalllabel{把步骤跑起来}};
+      \node[box,below=1.2cm of algo,minimum width=4.0cm,fill=Accent!8,draw=Accent] (human) {人类设计\smalllabel{目标、边界、检查标准}};
+      \draw[arrow] (data)--(algo)--(compute);
+      \draw[arrow] (human.north) -- (algo.south);
+      \draw[arrow] (human.north west) to[bend left=18] (data.south);
+      \draw[arrow] (human.north east) to[bend right=18] (compute.south);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \begin{center}\large 结果好不好，既取决于模型，也取决于任务怎样被定义、数据怎样被准备。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：用“食谱”和“从很多例子学经验”做对比；说明真实软件常混合规则与模型。
+% 互动：给出“看到网状结构就判定渔网”的规则，问它在哪些场景会失败。
+% 常见误区：以为模型不需要人类写规则；以为数据越多就必然越好。
+% 过渡语：这就是 AI 历史上反复出现的两条路线：写规则，或者从数据中学习。
+\begin{frame}[t]{普通程序 vs 机器学习}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \tealbox{普通程序}{%
+        \begin{center}\Large 人提前写清步骤\end{center}
+        \vspace{0.1cm}
+        输入温度 \(>30^\circ\mathrm{C}\)\par
+        \hspace{0.5cm}\(\Downarrow\)\par
+        输出：打开风扇
+        \begin{center}\small\color{gray}规则清楚，情况变化大时需要重新写。
+        \end{center}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \askbox{机器学习}{%
+        \begin{center}\Large 给很多“例子 + 结果”\end{center}
+        \vspace{0.1cm}
+        照片 + “塑料瓶”标签\par
+        \hspace{0.5cm}\(\Downarrow\)\par
+        学习规律，再预测新照片
+        \begin{center}\small\color{gray}能处理复杂图案，但会受样本和标签影响。
+        \end{center}}
+    \end{column}
+  \end{columns}
+  \vspace{0.20cm}
+  \begin{center}\term{我们的项目：}让系统从带标签的海洋垃圾图片中学习，再识别新图片。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：讲述图灵的问题，不必追求完整传记；强调“可观察的测试”。
+% 互动：问学生“怎样设计一个公平的测试，让我们知道系统到底会什么？”
+% 常见误区：把图灵测试说成“只要会聊天就等于有意识”。
+% 过渡语：一个问题被提出之后，研究者还需要给这门新领域一个名字和路线。
+\begin{frame}[t]{故事 1：图灵把大问题变成测试}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.32\textwidth}
+      \centering
+      \includegraphics[height=4.0cm,keepaspectratio]{alan_turing_1951.jpg}\par
+      \small\color{gray}Alan Turing，1951\par
+      \scriptsize Public domain, Wikimedia Commons
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \begin{center}\color{DeepBlue}\Large 1950：机器能思考吗？\end{center}
+      \vspace{0.15cm}
+      \begin{itemize}
+        \item 图灵没有只争论“思考”这个词到底是什么意思。
+        \item 他提出：如果通过文字交流，人很难稳定分辨对方是人还是机器，会发生什么？
+        \item 这类思想启发我们：评价 AI，要设计任务和证据，而不是只看“感觉很聪明”。
+      \end{itemize}
+      \askbox{请你想一想}{如果要测试“海洋垃圾识别 AI”，你会准备哪些新图片？只测清澈海水够不够？}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：Dartmouth 提案把 AI 作为研究议题；符号主义强调知识表示和规则。
+% 互动：请学生举一个“如果……那么……”的海洋垃圾规则，并指出它的边界。
+% 常见误区：把早期规则型 AI 说成毫无价值；忽略规则可解释、可审查。
+% 过渡语：规则很清楚，但真实世界的变化会让规则变得越来越难写。
+\begin{frame}[t]{故事 2：早期 AI 用规则表达世界}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=3.45cm,minimum height=1.25cm,align=center] (symbol) at (0,0.5) {\begin{minipage}{3.05cm}\centering\bfseries\large 符号主义\par\vspace{-1pt}\scriptsize 用符号、逻辑、规则表达知识\end{minipage}};
+    \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=3.45cm,minimum height=1.25cm,align=center] (expert) at (4.0,0.5) {\begin{minipage}{3.05cm}\centering\bfseries\large 专家系统\par\vspace{-1pt}\scriptsize 知识库 + 推理规则\end{minipage}};
+    \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=3.45cm,minimum height=1.25cm,align=center] (edge) at (8.0,0.5) {\begin{minipage}{3.05cm}\centering\bfseries\large 边界\par\vspace{-1pt}\scriptsize 规则难覆盖所有情况\end{minipage}};
+    \draw[-{Latex},very thick,DeepBlue] (symbol)--(expert);
+    \draw[-{Latex},very thick,DeepBlue] (expert)--(edge);
+  \end{tikzpicture}
+  \vspace{0.35cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \item 优点：规则容易解释和检查。
+        \item 适合：步骤明确、边界清楚的任务。
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \item 困难：照片角度、光线、遮挡、背景不断变化。
+        \item 一条规则能覆盖多少种真实海滩？
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：机器学习和深度学习不是凭空出现；AlphaGo 用来说明任务设计、数据和搜索的结合。
+% 互动：问“哪一个转折最像从写规则变成看例子？”
+% 常见误区：认为历史是一条一直上升的直线；把 AlphaGo 当成会做所有事的 AI。
+% 过渡语：历史不是一条魔法升级线，而是许多方法在不同任务上接力。
+\begin{frame}[t]{故事 3：从机器学习到生成式 AI}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[very thick,DeepBlue] (0,0)--(10.3,0);
+    \foreach \x/\year/\text in {0/1956/{研究议题},2.3/1980/{专家系统},4.6/2010/{深度学习},6.8/2016/{AlphaGo},8.5/2017/{Transformer},10.1/今天/{生成式 AI}} {
+      \fill[Accent] (\x,0) circle (2.5pt);
+      \node[above=0.22cm,align=center,font=\small] at (\x,0) {\year};
+      \node[below=0.18cm,align=center,font=\scriptsize,text width=1.8cm] at (\x,0) {\text};
+    }
+  \end{tikzpicture}
+  \vspace{0.8cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}\term{深度学习：}多层神经网络在图像、声音和语言任务上表现提升。\end{column}
+    \begin{column}{0.48\textwidth}\term{生成式 AI：}不只判断“是什么”，还可以生成文字、图像、音频或代码。\end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：3 分钟。
+% 讲解重点：用一个转折点选择问题回顾时间线，答案可以不同，但理由要能被课堂听见。
+% 互动：四人小组选择一个节点，完成“它解决了什么问题？留下了什么问题？”口头回答。
+% 常见误区：只背年份，不理解问题与方法的关系。
+% 过渡语：现在把历史放回一张地图，看这些词的上下级关系。
+\begin{frame}[t]{一分钟历史暂停：哪一次转弯最重要？}
+  \askbox{小组问答}{请从“规则、机器学习、深度学习、Transformer、生成式 AI”中选一个转弯，回答两句话：}
+  \begin{enumerate}
+    \item 它让机器多会做了什么？
+    \item 它仍然不能保证什么？
+  \end{enumerate}
+  \vspace{0.28cm}
+  \begin{center}\Large\color{Teal}不要只说“更强了”，要说清楚“任务、数据和限制”。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：画出包含关系；强调 AI、ML、DL 不同层级，不是三个并列品牌。
+% 互动：让学生用手指比出“大伞—中伞—小伞”，再举一个项目例子。
+% 常见误区：把所有 AI 都说成深度学习；把生成式 AI 等同于 LLM。
+% 过渡语：先看“学习”这把伞下的三种常见方式。
+\begin{frame}[t]{AI 关系图：三层包含关系}
+  \begin{center}
+    \begin{tikzpicture}
+      \fill[DeepBlue!8,draw=DeepBlue,thick] (0,0) ellipse (4.5cm and 2.1cm);
+      \node[DeepBlue,font=\Large\bfseries] at (-3.25,1.30) {人工智能 AI};
+      \fill[Teal!10,draw=Teal,thick] (0,0) ellipse (3.25cm and 1.50cm);
+      \node[Teal!70!black,font=\large\bfseries] at (-2.10,0.82) {机器学习 ML};
+      \fill[Accent!10,draw=Accent,thick] (0,0) ellipse (1.85cm and 0.85cm);
+      \node[Accent!80!black,font=\large\bfseries] at (0,0.05) {深度学习 DL};
+      \node[align=center,font=\small] at (2.75,-0.20) {规则、搜索、\\专家系统};
+      \node[align=center,font=\small] at (-0.65,-1.08) {神经网络\\与多层表示};
+      \end{tikzpicture}
+    \end{center}
+  \vspace{-0.35cm}
+  \askbox{一句话}{机器学习是实现 AI 的一种方式；深度学习是机器学习中的一类方法。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：只讲直观区别；强化学习将在第三课展开，不把它和监督学习混在一起。
+% 互动：给三种情境，让学生判断是哪种学习，并说明“答案从哪里来”。
+% 常见误区：认为无监督学习就是“没有数据”；认为强化学习就是所有 AI 的学习方式。
+% 过渡语：海龟项目先从有标签图片开始，但我们要知道还有其他学习方式。
+\begin{frame}[t]{机器学习的三种“学习场景”}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\textwidth}
+      \tealbox{监督式机器学习}{%
+        \raggedright
+        给例子和答案：\par
+        “这张图是塑料瓶。”\par
+        \vspace{0.1cm}\small 适合分类、预测；需要标签。
+      }
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \tealbox{非监督式机器学习}{%
+        \raggedright
+        只给例子：\par
+        “这些照片像不像一组？”\par
+        \vspace{0.1cm}\small 让系统寻找分组或结构。
+      }
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \askbox{强化学习}{%
+        \raggedright
+        做行动，得到奖励或惩罚：\par
+        “迷宫怎样走得更好？”\par
+        \vspace{0.1cm}\small 第三课会继续学习。
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \noindent\hfil\term{问法：}系统是从答案、从分组，还是从行动的结果中得到反馈？\hfil\par
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：分类、检测、分割是视觉任务的不同问题；不要用数学公式。
+% 互动：展示想象中的海滩照片，问“只回答有没有垃圾”和“指出每个垃圾位置”有什么不同。
+% 常见误区：把“检测”理解成检测人，而不是在图像中定位目标。
+% 过渡语：我们的项目不止要说“有垃圾”，还要知道在哪里、是什么、多少个。
+\begin{frame}[t]{计算机视觉：处理图片的三种任务}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\textwidth}
+      \tealbox{分类}{\centering 这张图是什么？\\\vspace{0.15cm}\Large 瓶子}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \tealbox{目标检测}{\centering 画出每个目标的位置\\\vspace{0.15cm}\Large 框出 3 个瓶子}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \tealbox{分割}{\centering 精细标出目标像素\\\vspace{0.15cm}\Large 哪些像素属于垃圾}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \begin{center}\Large\color{DeepBlue}人脸解锁、自动驾驶、医学图像、海洋垃圾识别都可能用到计算机视觉。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：结合第一课照片，说明“看见”只是第一步，还要定义类别、位置和不确定性。
+% 互动：请学生指出照片中哪些区域可能让模型犹豫，并说明理由。
+% 常见误区：认为相机拍到就等于 AI 看懂；忽视水下光线、背景和遮挡。
+% 过渡语：计算机视觉的三个问题，正好对应我们的项目需求。
+\begin{frame}[t]{海洋垃圾识别：视觉任务四问}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth,height=4.4cm,keepaspectratio]{plastic_in_ocean_lesson02.jpg}\par
+      \small\color{gray}项目素材照片；图像本身不等于自动生成标签。
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{enumerate}
+        \item 这张图里有没有垃圾？
+        \item 垃圾属于哪一类？
+        \item 它在什么位置？有几个？
+        \item 哪些判断需要人工复核？
+      \end{enumerate}
+      \askbox{项目连接}{我们的目标是“识别 + 定位 + 统计 + 可视化”，不是只输出一个看似准确的词。}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：NLP 处理文字和语言；语音助手可能还包含语音识别和语音合成。
+% 互动：让学生把“翻译、摘要、问答、聊天”分别说成输入和输出。
+% 常见误区：认为 NLP 只等于聊天机器人；认为语言模型理解和人完全一样。
+% 过渡语：视觉让机器处理图片，语言让机器处理人类的文字和声音。
+\begin{frame}[t]{自然语言处理：让机器处理文字和语言}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}[node distance=0.55cm]
+        \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=3.0cm,minimum height=0.72cm,align=center] (text) {输入：一段话};
+        \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=3.0cm,minimum height=0.72cm,align=center,below=of text] (nlp) {NLP 处理};
+        \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=3.0cm,minimum height=0.72cm,align=center,below=of nlp] (out) {翻译 / 摘要 / 问答};
+        \draw[-{Latex},very thick,DeepBlue] (text)--(nlp)--(out);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \item 机器翻译
+        \item 语音助手
+        \item 搜索问答
+        \item 聊天机器人
+        \item 海洋保护报告的摘要与改写
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{center}\term{注意：}语言输出流畅，只说明表达像样，不自动说明事实正确。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：3 分钟。
+% 讲解重点：推荐系统通常做预测和排序；讨论“推荐对谁有利、会不会越看越窄”。
+% 互动：问学生推荐系统可能看见哪些行为数据，哪些信息不该被随意使用。
+% 常见误区：把推荐说成“系统知道你真正喜欢什么”；忽略反馈循环。
+% 过渡语：AI 可以给出一个排序，也可以直接生成新的内容。
+\begin{frame}[t]{推荐系统：AI 也可以是“排序助手”}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.8cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=3.3cm,minimum height=0.82cm},arrow/.style={-{Latex},very thick,draw=Teal}]
+      \node[box] (behavior) {行为与内容\smalllabel{看过、点过、相似主题}};
+      \node[box,right=of behavior] (predict) {预测\smalllabel{可能感兴趣}};
+      \node[box,right=of predict] (rank) {排序\smalllabel{先展示哪些}};
+      \draw[arrow] (behavior)--(predict)--(rank);
+      \draw[arrow,Accent] (rank.north) to[bend right=35] node[above,font=\small]{新的行为会继续影响推荐} (behavior.north);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.25cm}
+  \askbox{问答}{如果你只点击一种类型的海洋新闻，推荐系统可能怎样改变你看到的内容？这一定表示它“知道真相”吗？}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：对比分类与生成；生成式 AI 的“像样”与“正确”分开。
+% 互动：给学生一条海龟介绍，问它是判断、改写，还是创造新内容。
+% 常见误区：认为生成就是从数据库复制；认为能生成就一定有原创意图。
+% 过渡语：生成式 AI 中最常被提到的一个系统，就是大语言模型。
+\begin{frame}[t]{生成式 AI：从“判断”到“生成”}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.45\textwidth}
+      \tealbox{传统分类}{%
+        输入一张照片\par
+        \(\Downarrow\)\par
+        输出：可能是“塑料瓶”\par
+        \vspace{0.1cm}\small 主要是在已有选项中判断。
+      }
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \askbox{生成式 AI}{%
+        输入一个任务\par
+        \(\Downarrow\)\par
+        输出：文字、图像、音乐或代码\par
+        \vspace{0.1cm}\small 生成新的表达，但不保证事实。
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \begin{center}\Large\color{Accent}生成不等于正确，也不等于可以跳过来源、版权和人工检查。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：解释多模态是处理多种信息类型，不是“比人更懂世界”。
+% 互动：请学生把“海滩照片 + 问题 + 文字回答”说成三种模态的组合。
+% 常见误区：把多模态理解成“可以同时使用很多 App”；忽视输入质量。
+% 过渡语：当语言、图片、声音被放进同一个任务，系统会显得更像一个通用助手。
+\begin{frame}[t]{多模态 AI：不同信息一起工作}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.8cm]
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.2cm,minimum height=0.75cm,align=center] (text) {文字};
+      \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.2cm,minimum height=0.75cm,align=center,right=0.7cm of text] (image) {图片};
+      \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=2.2cm,minimum height=0.75cm,align=center,right=0.7cm of image] (audio) {声音};
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.2cm,minimum height=0.75cm,align=center,right=0.7cm of audio] (video) {视频};
+      \node[circle,draw=DeepBlue,very thick,fill=DeepBlue!8,minimum size=2.4cm,align=center,below=1.0cm of image] (model) {同一个\\任务空间};
+      \foreach \n in {text,image,audio,video} {\draw[-{Latex},thick,DeepBlue] (\n.south) -- (model.north);}
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \vspace{-0.12cm}
+  \begin{center}\large 示例：给模型一张海滩照片，问“请指出可能的垃圾，并说明哪些地方需要人工确认”。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：让学生观察一个工具可以同时承担识别、排序、生成和问答，不等于所有能力都可靠。
+% 互动：四人一组为每种能力举一个海洋项目例子，教师随机邀请一组分享。
+% 常见误区：把“有多个功能”当作“是多个完全不同的 AI”。
+% 过渡语：接下来把“最热门的一串词”拆开，先从 LLM 开始。
+\begin{frame}[t]{同一个 AI 工具，可能有多种能力}
+  \small
+  \begin{tabularx}{\textwidth}{B{3.0cm}Y}
+    \toprule
+    看到的能力 & 在海洋垃圾项目里的问题\\
+    \midrule
+    看图 & “这张图哪里可能有塑料瓶？”\\
+    排序 & “先检查哪一批照片？”\\
+    生成 & “把统计结果写成给同学看的说明。”\\
+    对话 & “解释为什么这张图片难判断。”\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{-0.20cm}
+  \askbox{快速判断}{能力名称不是可靠性证明。每次使用都要问：输入是什么？证据在哪里？谁来检查？}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：LLM 是 Large Language Model；“超级文字接龙”只是入门类比，必须补充它不是完整原理。
+% 互动：让学生补完“海洋垃圾识别需要……”并比较多个合理续写。
+% 常见误区：把预测下一个 token 说成“模型只会鹦鹉学舌”；把预测等同于事实检索。
+% 过渡语：如果模型一次只处理一个大词，很多细节就不容易处理；因此需要 token。
+\begin{frame}[t]{LLM：超级文字接龙}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.45cm]
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.9cm,minimum height=0.75cm,align=center] (prompt) {“海洋垃圾会进入”};
+      \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.1cm,minimum height=0.75cm,align=center,right=of prompt] (predict) {预测下一个};
+      \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=2.1cm,minimum height=0.75cm,align=center,right=of predict] (answer) {“河流”};
+      \draw[-{Latex},very thick,DeepBlue] (prompt)--(predict)--(answer);
+      \draw[-{Latex},thick,Teal] (answer.north) to[bend right=35] (predict.north);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.35cm}
+  \begin{itemize}
+    \item LLM = Large Language Model，大语言模型。
+    \item 它从大量文字中学习语言规律，根据当前上下文预测接下来的 token。
+    \item 这种能力可以用来写作、解释、总结和编程。
+  \end{itemize}
+  \askbox{重要提醒}{“很像人说话”不等于“像人一样理解世界”，更不等于“每句话都是真的”。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：token 是模型处理的单位，可能是词、子词、字符或其他片段；不要声称中文一个字一定一个 token。
+% 互动：把“塑料瓶 / plastic bottle / marine debris”分成几种“语言积木”，只讨论概念，不做真实分词。
+% 常见误区：认为 token 等于字数；认为 token 越少回答就一定越好。
+% 过渡语：token 是一块一块读的；context 决定它当前桌面上能看到哪些块。
+\begin{frame}[t]{Token：语言的“积木块”}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.14cm]
+      \foreach \i/\word/\col in {0/海/DeepBlue,1/洋/Teal,2/垃/Accent,3/圾/DeepBlue,4/监/Teal,5/测/Accent} {
+        \node[rounded corners=1pt,draw=\col,fill=\col!10,minimum width=0.8cm,minimum height=0.72cm,align=center] at (\i*0.95,0) {\word};
+      }
+      \node[font=\small,color=gray] at (2.35,-0.75) {示意：真实切分由具体模型的 tokenizer 决定};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item token 可能是一个词、一个词的一部分、一个字符或其他片段。
+    \item 模型先把文字转换成可计算的 token，再根据它们的关系生成回应。
+    \item token 不是“意思本身”，只是处理语言的一种单位。
+  \end{itemize}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：用书桌类比 context window；说明当前对话、文件和检索结果都会影响回答。
+% 互动：给出两个相同问题，只改变背景信息，问为什么合理回答会改变。
+% 常见误区：把 context 当成模型永久记忆；认为把所有资料都塞进去一定更好。
+% 过渡语：有了词块和可见资料，下一步就是给模型一张清楚的任务单。
+\begin{frame}[t]{Context：AI 当前能看到什么}
+  \begin{center}
+    \begin{tikzpicture}
+      \draw[rounded corners=3pt,fill=WarmGray!8,draw=LineGray,very thick] (-5,-1.8) rectangle (5,1.8);
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!8,minimum width=2.5cm,minimum height=0.65cm,align=center] at (-2.7,0.8) {你的问题};
+      \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.5cm,minimum height=0.65cm,align=center] at (0,0.8) {前面对话};
+      \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=2.5cm,minimum height=0.65cm,align=center] at (2.7,0.8) {资料片段};
+      \node[rounded corners,draw=LineGray,fill=white,minimum width=3.0cm,minimum height=0.65cm,align=center] at (-1.4,-0.8) {输出格式};
+      \node[rounded corners,draw=LineGray,fill=white,minimum width=3.0cm,minimum height=0.65cm,align=center] at (2.0,-0.8) {限制条件};
+      \node[font=\large\bfseries,color=DeepBlue] at (0,-1.4) {当前 context};
+    \end{tikzpicture}
+  \end{center}
+  \askbox{问答}{如果桌面上没有“数据来源”和“地区范围”，AI 能否可靠回答“全球哪类垃圾最多”？为什么？}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：6 分钟。
+% 讲解重点：把抽象词配到生活类比，先让学生说明类比，再补充技术边界。
+% 互动：两人一组抽两个词，分别解释“像什么”和“哪里不像”。
+% 常见误区：把类比当成完整技术定义；只背中文翻译不说使用场景。
+% 过渡语：术语真正有用，是因为它们能帮助我们问得更具体。
+\begin{frame}[t]{术语配对：先说类比，再说边界}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{tabularx}{\linewidth}{B{2.35cm}Y}
+        \toprule
+        术语 & 类比\\
+        \midrule
+        Prompt & 任务说明书\\
+        Token & 语言积木\\
+        Context & 资料桌面\\
+        RAG & 开卷查资料\\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{tabularx}{\linewidth}{B{2.35cm}Y}
+        \toprule
+        术语 & 类比\\
+        \midrule
+        Hallucination & 说得像真的但要核实\\
+        Agent & 带任务清单的助手\\
+        Tool calling & 向工具箱求助\\
+        Vibe coding & 边说需求边协作写代码\\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \begin{center}\small\color{gray}类比帮助入门，但不代表完整技术原理；每个词都要回到任务和证据。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：Prompt 是任务说明、问题、背景、格式和限制的组合；不是神奇咒语。
+% 互动：让学生把“帮我做海洋垃圾项目”说成一个可执行的小任务。
+% 常见误区：只加“请认真回答”而没有任务边界；把长度要求当成全部提示设计。
+% 过渡语：我们把同一个任务写两遍，看看清晰度怎样改变可检查性。
+\begin{frame}[t]{Prompt：给 AI 的任务说明书}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.35cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=1.75cm,minimum height=0.75cm}]
+      \node[box] (role) {角色};
+      \node[box,right=of role] (task) {任务};
+      \node[box,right=of task] (context) {背景};
+      \node[box,right=of context] (format) {格式};
+      \node[box,right=of format] (limit) {限制};
+      \draw[-{Latex},thick,Teal] (role)--(task)--(context)--(format)--(limit);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.35cm}
+  \begin{center}\Large\color{DeepBlue}清楚不是“写得很长”，而是让目标、范围和检查方法变得清楚。\end{center}
+  \askbox{项目例子}{“请把海滩照片按垃圾类别整理，并把不确定的图片单独列出，不要编造统计数字。”}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：指出模糊提示没有角色、对象、格式、边界和核查要求。
+% 互动：请学生先预测两种提示哪一种更容易检查，不必真的打开 AI 工具。
+% 常见误区：把长提示当成好提示；忽略“不要编造数字”这类边界。
+% 过渡语：有了对比，进入本节第一次真正的提示改写挑战。
+\begin{frame}[t]{同一个目标，两张不同的任务单}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.43\textwidth}
+      \tealbox{模糊 Prompt}{\centering\Large 帮我做海洋垃圾项目。\\\vspace{0.25cm}\small 目标、对象、格式、边界都不清楚。}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \askbox{清晰 Prompt}{%
+        你是小学科学课助教。\par
+        请为海滩照片分类活动写 5 个观察问题；\par
+        每题不超过 20 字；\par
+        不要编造统计数字；\par
+        最后列出需要人工确认的地方。
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \begin{center}\term{比较：}哪一条更容易判断“完成了吗”？为什么？\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：8 分钟。
+% 讲解重点：按步骤执行：独立改写、同桌交换、指出可检查处、全班分享一例。
+% 互动：四人小组完成一个清晰 Prompt；不强制联网，可以只写任务单。
+% 常见误区：小组只改词语不改任务结构；没有加入资料范围和禁止编造要求。
+% 过渡语：好 Prompt 能减少误解，但不能把 AI 变成不会犯错的机器。
+\begin{frame}[t]{Prompt 挑战：把模糊任务改成可执行任务}
+  \askbox{任务}{把“帮我做海洋垃圾项目”改写成一条清晰 Prompt。}
+  \vspace{0.18cm}
+  \begin{enumerate}
+    \item 个人写 2 分钟：补上角色、任务、背景和输出形式。
+    \item 同桌互换 2 分钟：圈出仍然不清楚的地方。
+    \item 小组修改 3 分钟：加入限制条件和检查要求。
+    \item 分享 1 分钟：说出你改动最大的一处。
+  \end{enumerate}
+  \vspace{0.15cm}
+  \begin{center}\small\color{gray}不需要调用真实工具；先练习把需求说清楚。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：把 Prompt engineering 说成不断改写、测试、比较的工程过程。
+% 互动：让学生从六个元素中挑三个，解释为什么这三个会改变答案。
+% 常见误区：认为提示工程是“骗模型”；认为只需要增加角色称呼。
+% 过渡语：即使 Prompt 写得清楚，输出仍然可能错误；现在学习一个重要的错误名称。
+\begin{frame}[t]{Prompt engineering：不是咒语，是小型实验}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.65cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=2.25cm,minimum height=0.72cm}]
+      \node[box] (write) {写一版};
+      \node[box,right=of write] (run) {运行或模拟};
+      \node[box,right=of run] (compare) {比较};
+      \node[box,right=of compare] (revise) {修改};
+      \draw[-{Latex},very thick,Teal] (write)--(run)--(compare)--(revise);
+      \draw[-{Latex},thick,Accent] (revise.north) to[bend right=35] (write.north);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.28cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}\term{六个检查点：}角色、任务、背景、输出格式、限制条件、检查标准。\end{column}
+    \begin{column}{0.47\textwidth}\term{工程习惯：}不只看一次回答，要比较、测试、改进并记录变化。\end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：用“很像真的但没有证据”定义 hallucination；避免使用恐吓语气。
+% 互动：读出一句无来源的海龟数字，让学生回答“它听起来像真的，为什么还不够？”
+% 常见误区：把幻觉理解成图片幻觉或机器坏了；认为加一句“不要错”就能消除。
+% 过渡语：既然错误会穿着流利语言的外衣出现，我们需要一套侦探步骤。
+\begin{frame}[t]{Hallucination：流畅但可能不实}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.75cm]
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=3.4cm,minimum height=0.8cm,align=center] (answer) {“听起来很确定”};
+      \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=3.4cm,minimum height=0.8cm,align=center,right=1.0cm of answer] (question) {“来源在哪里？”};
+      \draw[-{Latex},very thick,Teal] (answer)--(question);
+      \node[below=0.6cm of answer,align=center,font=\large] {可能是正确的\\也可能是编出来的};
+      \node[below=0.6cm of question,align=center,font=\large] {开始核查\\而不是立刻转发};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \askbox{为什么会发生？}{资料不足、任务含糊、数据或检索有偏差时，模型仍可能生成一个语言上连贯的回答。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：8 分钟。
+% 讲解重点：逐句读案例，让学生区分“能查证”“范围过大”“图像不能推出”。
+% 互动：小组用三种标记回答：可以接受、需要查证、不应这样说；再改写一句。
+% 常见误区：把“有链接”当成“链接支持这句话”；只查一个搜索结果。
+% 过渡语：侦探不是为了抓住 AI，而是为了让我们的项目证据更可靠。
+\begin{frame}[t]{AI 侦探：找出回答里的证据缺口}
+  \askbox{一段待检查的回答}{“研究表明，海洋垃圾中 85\% 是塑料。2024 年某论文证明，所有海龟都会因此濒危；这张照片也能说明当地海滩每月有 10 万件垃圾。”}
+  \vspace{0.2cm}
+  \begin{enumerate}
+    \item 哪一句有数字但没有单位、范围或来源？
+    \item 哪一句把一个物种或地区的结论扩大成了全部海龟？
+    \item 哪一句超过了照片本身能支持的证据？
+    \item 任选一句，改写成“范围更小、可以核查”的表达。
+  \end{enumerate}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：建立四问核查法；强调日期、地区、物种和方法范围。
+% 互动：教师给一个新数字，学生只回答四问中的一问，训练逐层检查。
+% 常见误区：把“官网”当成所有页面都适用；忽略独立交叉验证。
+% 过渡语：核查不一定要从零开始，有一种方法会先把指定资料找出来。
+\begin{frame}[t]{可靠使用 AI：四问核查法}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.45cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=2.7cm,minimum height=0.75cm}]
+      \node[box] (s) {来源是什么？};
+      \node[box,right=of s] (e) {支持这句吗？};
+      \node[box,right=of e] (scope) {日期、地区适用吗？};
+      \node[box,right=of scope] (cross) {有独立交叉检查吗？};
+      \draw[-{Latex},very thick,Teal] (s)--(e)--(scope)--(cross);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.35cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}\term{海龟数字：}回到物种和地区对应的权威页面，不把所有海龟写成一个统计类别。\end{column}
+    \begin{column}{0.46\textwidth}\term{项目照片：}判断“照片里看见了什么”，不要从一张图猜出全海滩的总量。\end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：RAG 是“先检索指定资料，再生成回答”；不承诺检索结果一定正确。
+% 互动：问学生开卷考试有哪些好处和新风险（资料选错、引用错、范围不够）。
+% 常见误区：把 RAG 说成模型重新训练；认为有检索就绝不幻觉。
+% 过渡语：如果只有“查资料再回答”，它还没有连续完成任务；Agent 会增加目标、步骤和工具。
+\begin{frame}[t]{RAG：像开卷考试，先查资料再回答}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.65cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=3.0cm,minimum height=0.78cm}]
+      \node[box] (q) {问题};
+      \node[box,right=of q] (retrieve) {从指定资料\\检索相关片段};
+      \node[box,right=of retrieve] (generate) {依据片段\\生成回答};
+      \node[box,right=of generate] (cite) {保留出处\\并核查};
+      \draw[-{Latex},very thick,Teal] (q)--(retrieve)--(generate)--(cite);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \askbox{海龟项目例子}{只允许使用课程资料库中的海洋垃圾报告，回答“这张照片里的类别如何定义”，并把使用的页码列出来。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：Agent 由目标、观察、规划、工具、检查组成；与固定流程和普通聊天区别。
+% 互动：让学生说出“海龟守护助手”下一步要做什么，而不是说它很聪明。
+% 常见误区：把 Agent 当成完全自主、不会停下来的机器人；忽略权限和人类监督。
+% 过渡语：一个 Agent 要行动，必须知道自己可以调用哪些具体工具。
+\begin{frame}[t]{Agent：目标、步骤和工具}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.35cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=1.95cm,minimum height=0.78cm}]
+      \node[box] (goal) {目标\smalllabel{回答一个项目问题}};
+      \node[box,right=of goal] (observe) {观察\smalllabel{读照片和数据}};
+      \node[box,right=of observe] (plan) {规划\smalllabel{决定下一步}};
+      \node[box,right=of plan] (tools) {工具\smalllabel{分类、统计、检索}};
+      \node[box,right=of tools] (review) {复核\smalllabel{人来检查}};
+      \draw[-{Latex},very thick,Teal] (goal)--(observe)--(plan)--(tools)--(review);
+      \draw[-{Latex},thick,Accent] (review.north) to[bend right=35] (goal.north);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.33cm}
+  \begin{center}\Large\color{DeepBlue}Agent 不是“自动做完一切”，而是把连续任务组织起来。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：工具调用是“模型请求工具执行”，工具的权限、输入和返回结果都要定义。
+% 互动：问“天气工具、计算器、文件读取工具各自接收什么输入？”
+% 常见误区：把模型自身的语言能力和外部工具能力混为一谈；忽视工具失败。
+% 过渡语：把工具当成工具箱，学生就能更容易看到 Agent 的边界。
+\begin{frame}[t]{Tool calling：一个会指挥工具箱的助手}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.42\textwidth}
+      \begin{tikzpicture}[node distance=0.55cm]
+        \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=3.0cm,minimum height=0.78cm,align=center] (model) {模型：决定需要什么};
+        \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=3.0cm,minimum height=0.78cm,align=center,below=of model] (tool) {工具：实际执行};
+        \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=3.0cm,minimum height=0.78cm,align=center,below=of tool] (result) {返回：结果或错误};
+        \draw[-{Latex},very thick,DeepBlue] (model)--(tool)--(result);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item 计算器：输入数字，返回计算结果。
+        \item 分类器：输入图片，返回类别和置信度。
+        \item 统计程序：输入表格，返回数量和图表。
+        \item 文件读取：只能读取被允许的文件。
+      \end{itemize}
+      \small\color{gray}模型“请求”工具，不等于工具一定成功；结果还要检查。
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：8 分钟。
+% 讲解重点：按六格卡片指导：目标、输入、工具、输出、人工检查、失败计划。
+% 互动：小组完成卡片并用一句话向全班介绍自己的 Agent；教师追问“工具返回什么”。
+% 常见误区：把“自动写报告”当作完整设计；没有失败计划和人工复核。
+% 过渡语：如果 Agent 会协助写代码，也要保持同样的目标、测试和责任意识。
+\begin{frame}[t]{活动：设计你的 Turtle Guardian Agent}
+  \askbox{情境}{海滩巡查小组有 20 张照片和一张类别说明表。你要设计一个“海龟守护 AI 助手”，帮助小组整理线索。}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{enumerate}
+        \item 它的目标是什么？
+        \item 能看到哪些输入？
+        \item 可以调用哪两个工具？
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{enumerate}
+        \setcounter{enumi}{3}
+        \item 每个工具返回什么？
+        \item 哪一步必须人工检查？
+        \item 如果照片太模糊怎么办？
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \begin{center}\small\color{gray}小组口头分享一张设计卡；禁止写“自动解决所有问题”。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：解释 Vibe coding 是非正式说法，核心不是“不会编程”，而是自然语言协作和快速迭代。
+% 互动：把“做一个识别系统”拆成三个更小的代码任务。
+% 常见误区：把 AI 生成的代码直接复制运行；认为能描述需求就不必理解程序。
+% 过渡语：项目里可以让 AI 帮忙，但每一个功能都要被运行、测试和修改。
+\begin{frame}[t]{Vibe coding 与 AI 辅助编程}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.35cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=1.80cm,minimum height=0.75cm}]
+      \node[box] (describe) {描述需求};
+      \node[box,right=of describe] (draft) {AI 生成初稿};
+      \node[box,right=of draft] (run) {运行};
+      \node[box,right=of run] (test) {测试};
+      \node[box,right=of test] (edit) {阅读与修改};
+      \draw[-{Latex},very thick,Teal] (describe)--(draft)--(run)--(test)--(edit);
+      \draw[-{Latex},thick,Accent] (edit.north) to[bend right=35] (describe.north);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{center}\Large\term{AI 可以加速写代码；学生仍要负责目标、测试、隐私、版权和最后的作品。}\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：把 AI 能做的事情说成“助手工作”，同时给出检查动作。
+% 互动：学生用手势选择“可以让 AI 起草 / 需要自己核对 / 不能交给 AI”三类。
+% 常见误区：只讲能力不讲边界；把草稿当成最终答案。
+% 过渡语：先列出可以合作的事情，再列出不能自动保证的事情。
+\begin{frame}[t]{AI 能做什么？——把它当作助手}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \tealbox{可以协助}{%
+        \begin{itemize}
+          \item 把大任务拆成小步骤。
+          \item 提供多个解释或表达版本。
+          \item 帮忙整理表格、写代码草稿。
+          \item 提醒可能遗漏的检查问题。
+        \end{itemize}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \askbox{使用动作}{%
+        \begin{itemize}
+          \item 先说明目标和范围。
+          \item 让它标出不确定处。
+          \item 运行、比较、查来源。
+          \item 人决定是否采用。
+        \end{itemize}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：AI 不保证事实、隐私、公平、版权和高风险决定；用“不能保证”而不是“永远不能”。
+% 互动：让学生把“不能保证”改写成“需要谁、怎样检查”。
+% 常见误区：把模型犯错和程序崩溃混为一谈；把高置信度当成证据。
+% 过渡语：可靠使用的重点不是害怕工具，而是为工具设置检查栏杆。
+\begin{frame}[t]{AI 不能保证什么？}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.55cm,box/.style={rounded corners,draw=Accent,fill=Accent!8,align=center,minimum width=3.1cm,minimum height=0.75cm}]
+      \node[box] (truth) {每句话都正确};
+      \node[box,right=of truth] (fair) {对所有人都公平};
+      \node[box,right=of fair] (private) {自动保护隐私};
+      \node[box,below=of truth] (copyright) {自动拥有版权许可};
+      \node[box,below=of fair] (decision) {替人承担重要决定};
+      \node[box,below=of private] (scope) {理解所有现场情况};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{center}\Large\color{DeepBlue}“不能保证”不等于“完全没用”，而是意味着要增加来源、测试、权限和人工复核。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：隐私是“能不能把这条信息交给这个工具”的问题；偏差来自数据、标签、目标和使用场景。
+% 互动：判断四个情境：姓名地址、公开海滩照片、同学脸部照片、密码；再说为什么。
+% 常见误区：以为删除姓名就一定匿名；把公平理解成每人得到完全相同的结果。
+% 过渡语：除了隐私，数据本身也可能让系统只看见世界的一部分。
+\begin{frame}[t]{隐私、偏差与公平：数据会带着“视角”}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.31\textwidth}
+      \tealbox{隐私}{\centering 不上传姓名、住址、联系方式、密码或未经同意的脸部照片。}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \tealbox{偏差}{\centering 训练照片全是清澈浅水，模型可能看不懂浑浊深水。}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \askbox{公平}{\centering 少数类别样本太少时，整体准确率可能掩盖它的糟糕表现。}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{center}\term{项目问题：}哪些地方、哪些类别、哪些光线没有出现在训练数据里？\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：找到图片不等于有权使用；记录作者、网址、许可证和使用位置。
+% 互动：给三种素材：公共领域、CC BY、来源不明，学生说项目如何处理。
+% 常见误区：把“网上公开”当成“可以随便下载”；忘记代码和数据也有许可。
+% 过渡语：最后一个责任问题是，AI 可以协助判断，但不能替人承担后果。
+\begin{frame}[t]{版权与人类责任：谁对结果负责？}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \tealbox{使用素材前}{%
+        \begin{itemize}
+          \item 记录作者或机构。
+          \item 保存原始链接和许可证。
+          \item 说明是否裁剪、改编。
+          \item 图注写清来源。
+        \end{itemize}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \askbox{重要决定}{%
+        \begin{itemize}
+          \item 救援、执法、医疗、政策不能只交给 AI。
+          \item 人要检查事实、影响、权限和可行性。
+          \item 学生对自己的作品和引用负责。
+        \end{itemize}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：四个情境全部讨论“能不能直接交给 AI”；区分“可协助”与“可独自决定”。
+% 互动：全班投票后，请一位学生为自己的判断补上“谁来检查”。
+% 常见误区：把“有老师在场”当成任何隐私都能输入；忽略工具使用权限。
+% 过渡语：现在把安全原则放回真实项目，看看每一步需要什么 AI 能力和什么人类判断。
+\begin{frame}[t]{问答练习：AI 能做、要检查，还是不能独自决定？}
+  \small
+  \begin{tabularx}{\textwidth}{B{5.0cm}Y}
+    \toprule
+    情境 & 先说你的判断，再说检查动作\\
+    \midrule
+    根据照片给垃圾类别建议 & 可以协助；抽查模糊图片与标签\\
+    把同学脸部照片上传到陌生网站 & 先停下；确认同意、隐私和工具规则\\
+    根据一段 AI 文字宣布“所有海龟都濒危” & 不能直接采用；查物种、地区和权威来源\\
+    让 AI 写一段代码并运行测试 & 可以协助；阅读代码、测试输入和错误处理\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：把前面的能力和术语映射到项目流水线；强调每个 AI 结果都带有检查点。
+% 互动：学生任选一列补充一个“可能失败的地方”。
+% 常见误区：以为项目只需要一个大模型；忽略数据标签、统计和可视化。
+% 过渡语：一个完整作品不是一句 Prompt，而是多个小能力的组合。
+\begin{frame}[t]{把 AI 放回海龟项目：一条可检查的流水线}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.53cm,box/.style={rounded corners,draw=DeepBlue,fill=DeepBlue!6,align=center,minimum width=2.15cm,minimum height=0.82cm}]
+      \node[box] (photo) {图片输入};
+      \node[box,right=of photo] (vision) {视觉识别};
+      \node[box,right=of vision] (count) {统计数量};
+      \node[box,right=of count] (chart) {图表展示};
+      \node[box,right=of chart] (advice) {建议草稿};
+      \draw[-{Latex},very thick,Teal] (photo)--(vision)--(count)--(chart)--(advice);
+      \node[below=0.75cm of vision,align=center,font=\small] {光线、遮挡、\\相似背景};
+      \node[below=0.75cm of count,align=center,font=\small] {样本是否\\代表全部？};
+      \node[below=0.75cm of advice,align=center,font=\small] {来源、语气、\\可行性};
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.28cm}
+  \begin{center}\Large\color{Accent}每一步都要问：输入是什么？输出是什么？谁来检查？\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：4 分钟。
+% 讲解重点：让学生看到本节知识不是一堆名词，而是项目中的连续决策。
+% 互动：请学生任选一个词，用“项目中的位置 + 一个限制”解释。
+% 常见误区：只记住英语缩写；不能把词放回具体任务。
+% 过渡语：最后用一张地图复述今天的路线，再用离场卡把理解写下来。
+\begin{frame}[t]{本节知识地图：从看见 AI 到负责任地使用 AI}
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.55cm]
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.25cm,minimum height=0.72cm,align=center] (life) {生活案例};
+      \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.25cm,minimum height=0.72cm,align=center,right=of life] (map) {AI 地图};
+      \node[rounded corners,draw=Accent,fill=Accent!8,minimum width=2.25cm,minimum height=0.72cm,align=center,right=of map] (terms) {术语实验};
+      \node[rounded corners,draw=Teal,fill=Teal!8,minimum width=2.25cm,minimum height=0.72cm,align=center,right=of terms] (check) {核查与责任};
+      \node[rounded corners,draw=DeepBlue,fill=DeepBlue!7,minimum width=2.25cm,minimum height=0.72cm,align=center,right=of check] (project) {海龟项目};
+      \draw[-{Latex},very thick,DeepBlue] (life)--(map)--(terms)--(check)--(project);
+    \end{tikzpicture}
+  \end{center}
+  \vspace{0.32cm}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}\term{最重要的习惯：}先问任务和证据，再问工具有多强。\end{column}
+    \begin{column}{0.46\textwidth}\term{下一步：}第三课学习机器学习、强化学习和环境配置。\end{column}
+  \end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：5 分钟。
+% 讲解重点：逐题给学生安静书写时间；强调答案可以短，但必须具体。
+% 互动：收集离场卡，用于第三课开场复习，不在课堂上逐一评价。
+% 常见误区：学生只写“AI 很厉害”；提醒回答一个差别、一个方法、一个责任。
+% 过渡语：感谢大家今天成为 AI 侦探；下一节把“学习”这件事拆得更清楚。
+\begin{frame}[t]{Exit Ticket：带走四个问题}
+  \begin{enumerate}
+    \item AI 与固定规则程序有什么不同？
+    \item 你会怎样把一个模糊 Prompt 改得更清楚？
+    \item 如果 AI 给出一个海洋垃圾数字，你会怎样核查？
+    \item AI 不能替你承担的一个责任是什么？
+  \end{enumerate}
+  \vspace{0.35cm}
+  \askbox{下一节预告}{机器学习如何从样本中寻找规律？训练、测试、准确率和强化学习又有什么不同？}
+  \vspace{0.15cm}
+  \begin{center}\color{Accent}\Large 先理解，再使用；先验证，再相信。\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：1 分钟。
+% 讲解重点：说明参考文献按主题分组，Slide 上只保留短引用，完整链接在报告和 BibTeX 中。
+% 互动：如时间允许，请学生挑一条最想课后打开的资料。
+% 常见误区：把参考文献页当成需要背诵的内容。
+% 过渡语：下一页继续列出技术与教育资料。
+\begin{frame}[t]{参考资料 I：历史、学习与模型}
+  \begin{enumerate}\small
+    \item Turing, A. M. (1950). \emph{Computing Machinery and Intelligence}. Mind, 59(236), 433--460.
+    \item McCarthy, J. et al. (1955/2006). \emph{A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence}. AI Magazine, 27(4), 12--14.
+    \item LeCun, Y., Bengio, Y., \& Hinton, G. (2015). Deep learning. \emph{Nature}, 521, 436--444.
+    \item Silver, D. et al. (2016). Mastering the game of Go with deep neural networks and tree search. \emph{Nature}, 529, 484--489.
+    \item Vaswani, A. et al. (2017). \emph{Attention Is All You Need}. arXiv:1706.03762.
+    \item Brown, T. et al. (2020). Language models are few-shot learners. \emph{NeurIPS}, 33.
+    \item Google for Developers. \emph{Machine Learning Glossary} and \emph{LLMs: What's a large language model?}
+  \end{enumerate}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议时间：1 分钟。
+% 讲解重点：强调安全和教育资料不是附加内容，而是使用 AI 的一部分。
+% 互动：提醒教师课前阅读来源报告中的版权和链接说明。
+% 常见误区：把所有观点都归给一个工具或一个模型；忽略框架和教育资源。
+% 过渡语：课件到这里结束，教师可根据班级情况回到任意互动页。
+\begin{frame}[t]{参考资料 II：检索、Agent、安全与儿童 AI 教育}
+  \begin{enumerate}\small
+    \item Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. \emph{NeurIPS}, 33.
+    \item Anthropic. (2024). \emph{Building Effective AI Agents}.
+    \item OpenAI. (2025). \emph{Why language models hallucinate}.
+    \item NIST. (2023). \emph{Artificial Intelligence Risk Management Framework (AI RMF 1.0)}.
+    \item UNESCO. (2023). \emph{Guidance for generative AI in education and research}.
+    \item AI4K12. (2019). \emph{Five Big Ideas in AI Poster}, CC BY-NC-SA 4.0.
+    \item MIT RAISE. \emph{Day of AI: Teacher resources}.
+    \item Code.org. \emph{AI Discoveries}, grades 6--8, beginner curriculum.
+    \item Google Creative Lab. \emph{Teachable Machine}.
+  \end{enumerate}
+\end{frame}
+
+\end{document}

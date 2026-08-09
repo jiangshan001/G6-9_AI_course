@@ -1,0 +1,177 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\input{../../../../06_教师公共资源/教学模板/report_zh_preamble.tex}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+\title{\Huge\color{OceanBlue}数据分析与统计\\[0.3em]\Large 用 Notebook 玩海洋垃圾数据}
+\author{课程研发教学报告 · 第 4 节课}
+\date{2026 年版 · 五级数据实验与模拟教学数据}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}先问数据代表什么，再让图表说话
+\end{center}
+
+\begin{learningbox}
+本节课把数据分析变成一段可以重复运行的小实验。学生先用 5 个数字理解平均数、中位数、众数和极差，再比较方差与标准差，随后第一次读取项目内 CSV，认识 row、column、head 和 shape。接着用条形图、饼图、直方图、箱线图和散点图回答不同问题，最后用分组统计、时间趋势、缺失值和相关关系完成“哪个海滩最需要优先清理”的小型数据挑战。
+
+本课唯一主 Notebook 是 `05_Notebook/lesson04_data_analysis.ipynb`。教师和学生使用同一个文件，从上到下运行；每一个主要段落都遵循“问题 - 预测 - 运行 - 观察 - 解释 - 项目连接”。
+\end{learningbox}
+
+\section*{课堂路线与 Notebook 对应}
+\begin{tabularx}{0.94\textwidth}{L{1.2cm}L{6.0cm}Z}
+\toprule
+Level & Notebook 实验 & 学生要带走的问题 \\
+\midrule
+1 & 数字、Mean、Median、Mode、Range、Variance、Standard Deviation & 一个数字集合的中心、跨度和分散程度分别怎么描述？\\
+2 & 读取 CSV、DataFrame、row、column、head、shape、Missing Value & 一行数据代表什么？空白是不是 0？\\
+3 & Bar Chart、Pie Chart、Histogram、Bins、Box Plot、Outlier & 这张图回答什么问题？哪些图不能互相替代？\\
+4 & Scatter Plot、Correlation、Groupby、时间趋势 & 两个数一起变化时，我们能说到哪一步？\\
+5 & Mini Project：优先清理哪个海滩？ & 如何用数字、图表和边界写一个诚实的结论？\\
+\bottomrule
+\end{tabularx}
+
+\section{先认识手里的数据}
+数据分析不是把一张大表交给 Python 就结束。先问“每一行是什么、每一列是什么、单位是什么、数据从哪里来”。本课的 `marine_debris_data.csv` 有 120 行，代表 4 个模拟海滩在 5 个月中的 6 类垃圾记录；它不是每一件垃圾的一张照片。
+
+\begin{evidencebox}
+\textbf{数据身份声明：}本课 CSV 是 \keyterm{Synthetic Teaching Dataset / 模拟教学数据}，由课程团队为了离线课堂构造。它不是真实海滩调查，不是 NOAA 数据子集，不对应真实地点，也不能用于估计现实世界的海洋垃圾数量或海龟风险。数据结构借鉴了 NOAA 海岸线调查中对日期、地点、类别和数量的明确记录方式\cite{noaa_mdmap_guide_2021}。
+\end{evidencebox}
+
+\begin{tabularx}{0.94\textwidth}{L{2.4cm}L{4.0cm}Z}
+\toprule
+字段类型 & 本课例子 & 先问什么 \\
+\midrule
+分类数据 & `beach`、`trash_type`、`survey_note` & 它有哪些类别？类别是否写得一致？\\
+数值数据 & `item_count`、`weight_kg`、`visitor_count` & 单位是什么？最大值和最小值在哪里？\\
+日期数据 & `survey_date` & 能否排序？每个时间段调查次数是否相同？\\
+缺失值 & `S047` 的 `weight_kg` & 是没称、漏填，还是不适用？能不能直接填 0？\\
+\bottomrule
+\end{tabularx}
+
+学生在 Notebook 中先运行 `head()`、查看 `shape` 和 `columns`，再检查 `isna()`。这些动作的作用不是背 Pandas 命令，而是先了解数据身份和形状。Pandas 的 DataFrame 接口、NumPy 的统计函数和 Matplotlib 的基础绘图接口均以官方文档为核对入口\cite{pandas_docs,numpy_docs,matplotlib_docs}。
+
+\section{用最熟悉的统计量描述中心}
+\subsection{Mean：平均分配以后，每次大约是多少？}
+对数字 5、7、8、8、10，平均数是总和除以数字个数。它适合回答“如果把总量平均摊开，每次大约是多少”。学生先手算 `sum / len`，再用 `numpy.mean()` 检查。代码不是魔法，只是在替我们重复刚才的步骤。
+
+\subsection{Median：排序以后，谁站在中间？}
+中位数是排序后位于中间的值。奇数个数据有一个中间值；偶数个数据取中间两个值的平均。它通常比平均数不容易受到单个极端值影响，因此在暴雨后突然出现一次很大的清理记录时很有帮助。
+
+\subsection{Mode：什么最常出现？}
+众数回答“最常见的值或类别是什么”。如果一组记录中 `plastic_bottle` 出现得最多，众数可以帮助我们找到最常见类别，但它不告诉我们总件数，也不告诉我们危险性。
+
+\begin{activitybox}
+\textbf{纸笔预测。}先不运行 Notebook：数据 `3, 4, 4, 5, 5` 的 Mean、Median、Mode 哪些接近？加入一次暴雨后的 `30` 后，谁变化最大？请学生用“平均数被拉高，中位数较稳，众数看出现次数”说出理由。
+\end{activitybox}
+
+\section{范围、方差和标准差：数据有多分散}
+\keyterm{极差（Range）}是最大值减最小值。它容易计算，也容易解释，但只使用两个端点，不能告诉我们中间的数据如何分布。
+
+比较两组平均数相近的数据：
+
+\begin{center}
+\begin{tabular}{lccccc|c}
+\toprule
+数据集 & 1 & 2 & 3 & 4 & 5 & 平均数 \\
+\midrule
+A & 9 & 10 & 10 & 10 & 11 & 10 \\
+B & 1 & 5 & 10 & 15 & 19 & 10 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A 的数字聚在 10 附近，B 的数字分布得更开。\keyterm{方差（Variance）}把每个数字离平均数的距离进行平方，再求一个平均；\keyterm{标准差（Standard Deviation）}是方差开平方，单位回到原来的单位。小学阶段不要求学生手算复杂公式，重点是读懂：标准差小表示更集中，标准差大表示更分散。
+
+\begin{teacherbox}
+Notebook 先打印两组的平均数、方差和标准差，再用语言解释差别。提醒学生：不要只比较平均数；两个平均数一样的海滩，垃圾分布也可能完全不同。
+\end{teacherbox}
+
+\section{选择能回答问题的图表}
+\begin{tabularx}{0.94\textwidth}{L{3.2cm}L{5.0cm}Z}
+\toprule
+图表 & 适合回答 & 本课问题例子 \\
+\midrule
+Bar Chart 条形图 & 比较离散类别的大小 & 哪类垃圾的记录最多？哪个海滩总件数更高？\\
+Pie Chart 饼图 & 查看少量类别组成一个整体的比例 & 这份教学表中不同类别占多少记录？\\
+Histogram 直方图 & 查看连续数值的分布和集中区间 & 一条记录的 `item_count` 大多落在哪个区间？\\
+Box Plot 箱线图 & 比较中位数、数据范围和可能离群值 & 哪个海滩的记录分布更分散？\\
+Scatter Plot 散点图 & 查看两个数值是否一起变化 & 游客人数和垃圾件数是否有趋势？\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Bar Chart 和 Histogram 不是一回事}
+条形图的横轴是类别，类别之间没有“连续距离”；直方图的横轴是数值区间，相邻柱子表示相邻的数字范围。把条形图换成直方图，不是换一个颜色，而是换了问题。Notebook 让学生把 `bins` 改成 5、10、20，观察区间宽窄如何改变我们看到的分布。
+
+\subsection{Pie Chart 适合少量类别}
+饼图能帮助初学者感受“部分占整体多少”，但类别一多就难以比较。更重要的是先说清分母：按记录数算比例，和按垃圾件数算比例，回答的是不同问题。
+
+\section{分布、箱线图和离群值}
+\keyterm{分布（Distribution）}告诉我们数字集中在哪里、是否偏向一边、跨度有多大。箱线图把中间一半数据画成箱体，中间线是中位数，线和点提示范围与可能的异常记录。Q1、Q3 和 IQR 可以作为稍进阶的阅读词，但本课不要求先手算它们。
+
+\keyterm{离群值（Outlier）}是和大多数观察明显不同的值。`marine_debris_data.csv` 中 `turtle_point` 的 5 月记录带有 `after_storm` 标记，部分件数很高。正确的第一步是回到来源：是不是暴雨、节日、游客激增、调查面积变了，或者录入错误？“看起来特别”不是自动删除的理由。
+
+\keyterm{缺失值（Missing Value）}不是 0。`S047` 没有重量记录，Notebook 用 `isna()` 找到它，再讨论删除、补测、保留并标注，或回到原始记录确认。真实数据清洗的目标是让处理理由可追溯，而不是把表格强行填满。
+
+\begin{activitybox}
+\textbf{缺失值侦探。}给学生三个空白：没有称、称坏了、这类垃圾不适合称重。它们都显示为空，但处理理由不同。请写：“我不会把空白自动当成 0，因为……”。
+\end{activitybox}
+
+\section{散点图、相关和时间趋势}
+散点图把两个数值变量放在同一张图上。学生先观察 `visitor_count` 和 `item_count` 的点云，再读一个简单的相关系数。只用三种语言就够了：可能是正相关、可能是负相关、没有清楚关系。
+
+\begin{evidencebox}
+\textbf{Correlation does not mean causation。}如果游客人数和垃圾件数一起变多，这只说明在这份数据中它们有一起变化的迹象；它不能单独证明游客造成垃圾增加。天气、潮汐、海流、垃圾类型、调查时间和调查方法都可能是第三个因素。要讨论因果，至少需要明确时间顺序、记录努力量并设计更合适的调查。
+\end{evidencebox}
+
+按日期画折线图可以显示趋势，但趋势也不自动等于原因。5 月的高点可能与暴雨有关，也可能只是这份教学数据的设计。Notebook 让学生同时看图、看 `survey_note`，再写“观察到什么”和“还需要什么证据”。
+
+\section{Groupby：在课程后半段进行比较}
+分组的基本想法是“先把相同海滩的行放在一起，再计算每组的一个数字”。代码拆成三步：
+
+\begin{enumerate}
+\item `grouped = df.groupby('beach')`：按海滩分组；
+\item `average = grouped['item_count'].mean()`：计算每组平均件数；
+\item 另看总件数、调查次数和调查条件。
+\end{enumerate}
+
+不要一开始就把很多 `agg`、函数和图表压在一个长表达式里。学生需要知道每一步发生了什么，也要学会问：四个海滩的调查次数、面积和观察努力量真的一样吗？如果不一样，直接比较总量可能不公平。
+
+\section{从数据到 Mini Project：哪个海滩最需要优先清理？}
+最后的挑战不是寻找一个“神奇答案”，而是练习证据链：
+
+\begin{tabularx}{0.94\textwidth}{L{3.0cm}Z}
+\toprule
+步骤 & 学生动作 \\
+\midrule
+查看 & 读取表格，查看总件数、平均件数、缺失值和特殊备注。\\
+选择 & 选一张最能回答问题的图，并写清横轴、纵轴和单位。\\
+解释 & 写出观察到的模式，不能只写“我觉得”。\\
+限定 & 说明结论只适用于 120 行模拟教学数据。\\
+下一步 & 说明还想收集天气、调查面积、重复次数或真实来源中的哪一列。\\
+\bottomrule
+\end{tabularx}
+
+一个合格的结论可以这样组织：\textit{“在这份模拟教学数据中，某海滩的总件数较高；这个结果只描述本 CSV，不能代表真实海滩污染程度。下一步需要用相同调查面积、重复日期和有来源的数据复核。”} 图表的价值不只是好看，而是让证据、范围和下一步一起出现。
+
+\section{课堂收束与教师核对}
+\begin{enumerate}
+\item 平均数、中位数和众数分别回答什么问题？
+\item 为什么极端值会拉高平均数？
+\item 标准差小或大分别表示什么？
+\item Bar Chart 和 Histogram 的横轴差别是什么？`bins` 为什么会改变观察？
+\item Box Plot 如何帮助我们找中位数、分布和异常点？
+\item 缺失值为什么不能自动填成 0？
+\item 为什么相关关系不能单独证明因果？
+\end{enumerate}
+
+\begin{teacherbox}
+完成课堂后，教师应在 Notebook 文件夹中选择 Restart Kernel and Run All，确认 51 个单元从头到尾成功运行；确认 `marine_debris_data.csv` 使用相对路径；确认图表有标题、坐标轴和单位；确认学生没有把模拟数据写成真实新闻结论。Jupyter 的安装与 Notebook 运行方式可参考官方安装说明\cite{jupyter_docs}。
+\end{teacherbox}
+
+\section*{参考文献与数据说明}
+本课数据身份、字段、特殊记录与限制见 `06_数据/data_dictionary.md`。海洋垃圾调查结构参考 NOAA MDMAP；具体图表和统计计算使用 Pandas、NumPy、Matplotlib 的基础接口。BIOE70037 Workshop 只作为课程研发时的组织结构参考：本课不采用其统计检验、回归、PCA、聚类、MANOVA、贝叶斯分析或大学级假设检验。
+
+\bibliographystyle{plain}
+\bibliography{lesson04_references}
+\end{document}

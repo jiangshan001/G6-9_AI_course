@@ -1,0 +1,8 @@
+asset_id,kind,path_or_source,used_on,license_or_note
+l04-diagrams,diagram,inline TikZ in lesson04_slides_zh.tex,remaining visual slides,original course diagram; no external image
+l04-data,data,../../06_数据/marine_debris_data.csv,slides 9-23,synthetic teaching dataset; see data_dictionary.md
+l04-notebook,teaching_material,../../05_Notebook/lesson04_data_analysis.ipynb,slides 2-23,course-owned executable Notebook
+l04-noaa,reference,https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project,slides 2 and 24,method inspiration only; no external image copied
+l04-bar-chart,diagram,inline TikZ in lesson04_slides_zh.tex,slide 12,visual warm-up uses deliberately unequal bar heights; Notebook output remains authoritative
+l04-pie-chart,image,assets/l4_pie_chart.png,slide 13,downloaded from https://commons.wikimedia.org/wiki/File:Pie_Chart.PNG; public domain; cropped to remove unrelated legend; downloaded 2026-08-08
+l04-box-plot,image,assets/l4_box_plot.png,slide 15,downloaded from https://commons.wikimedia.org/wiki/File:Simple-boxplot.svg; CC BY-SA 4.0; author ARAKI Satoru; downloaded 2026-08-08

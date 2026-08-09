@@ -1,0 +1,71 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor,booktabs,tabularx,enumitem,hyperref,verbatim,underscore}
+\definecolor{OceanBlue}{HTML}{006D77}
+\definecolor{Coral}{HTML}{E76F51}
+\definecolor{SeaFoam}{HTML}{E6F4F1}
+\hypersetup{colorlinks=true,linkcolor=OceanBlue,urlcolor=OceanBlue}
+\setlist{itemsep=3pt,topsep=4pt}
+\newcommand{\tip}[1]{\par\noindent\colorbox{SeaFoam}{\parbox{0.94\linewidth}{\textbf{提示：}#1}}\par}
+\title{Jupyter Notebook 使用指南\\\large 第 4 节课：数据分析与统计}
+\author{拯救海龟：海洋垃圾智能监测 AI 项目}
+\date{2026 年 8 月 2 日}
+\begin{document}
+\maketitle
+\begin{tip}{本指南假设已完成第 3 节课环境配置。学生版、教师答案版和演示版均不依赖运行时联网；CSV 在项目文件夹中。}
+\end{tip}
+\section{从零开始}
+\begin{enumerate}
+\item 打开 Anaconda Prompt，激活环境：\texttt{conda activate turtle\_ai\_course}。
+\item 进入 `05_Notebook` 文件夹。建议从课程 4 的 Notebook 文件夹启动 JupyterLab，这样 `Path("..") / "06_数据"` 能指向数据文件夹。
+\item 输入 \texttt{jupyter lab}，在浏览器中打开三个文件之一。
+\item 选择菜单 \textbf{Kernel > Restart Kernel and Run All Cells}，确认所有单元按顺序成功。
+\end{enumerate}
+
+\section{三个 Notebook 怎么选}
+\begin{tabularx}{\linewidth}{p{4.5cm}p{3cm}X}
+\toprule
+文件 & 建议时间 & 用途\\
+\midrule
+\texttt{lesson04\_statistics\_student.ipynb} & 45--60 分钟 & 学生练习版；每个概念后有 TODO，适合课堂独立完成。\\
+\texttt{lesson04\_statistics\_teacher\_solution.ipynb} & 20--30 分钟 & 教师答案版；结构与学生版一致，先运行以确认示范结果。\\
+\texttt{lesson04\_statistics\_demo.ipynb} & 10--15 分钟 & 快速演示版；适合投影或网络不稳定时展示基本流程。\\
+\bottomrule
+\end{tabularx}
+
+\section{Notebook 的固定顺序}
+\begin{enumerate}
+\item 导入 Pandas、NumPy 和 Matplotlib。
+\item 用相对路径读取 `../06_数据/marine_debris_sample.csv`；不要改成个人电脑绝对路径。
+\item 先查看 `head()`、行列数和缺失值，再开始计算。
+\item 依次练习平均数、中位数、众数、比例、分组统计、条形图、折线图、直方图、箱线图和散点图。
+\item 在最后一个 Markdown 单元写“图表 + 数字 + 边界”的结论。
+\end{enumerate}
+
+\begin{verbatim}
+from pathlib import Path
+import pandas as pd
+
+data_path = Path("..") / "06_数据" / "marine_debris_sample.csv"
+df = pd.read_csv(data_path)
+df.head()
+\end{verbatim}
+
+\section{常见报错与排查}
+\begin{tabularx}{\linewidth}{p{4.2cm}X}
+\toprule
+现象 & 先做什么\\
+\midrule
+找不到文件 & 确认 Jupyter 从 `05_Notebook` 启动；检查 `../06_数据` 和文件名。\\
+没有 Python 内核 & 在 Anaconda Prompt 中激活环境，再重启 JupyterLab。\\
+图表不显示 & 确认已经运行导入单元和绘图单元；不要只运行最后一格。\\
+中文标签显示方框 & 第一次运行可使用英文标签；教师再按本机字体情况设置 Matplotlib 字体。\\
+`NaN` 出现在重量列 & 这是数据中的缺失值练习，不要直接填成 0；按数据字典说明处理。\\
+\bottomrule
+\end{tabularx}
+
+\section{教师检查与学生交付}
+教师课前至少运行教师版一次，确认 Restart Kernel and Run All 无错误；检查图表标题、坐标轴、图例和单位。学生应保存 Notebook，并导出一张自己解释过的图表或截图，再提交四句反思：我看到什么、数据范围是什么、我不能确定什么、下一步要收集什么。
+
+\tip{CSV 中的 `data_kind` 明确写着“simulated_teaching_data”。所有结论都必须保留这个边界；练习数据不是现实海滩的统计报告。}
+\end{document}

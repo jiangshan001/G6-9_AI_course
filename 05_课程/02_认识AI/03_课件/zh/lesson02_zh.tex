@@ -1,0 +1,185 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\input{../../../../06_教师公共资源/教学模板/report_zh_preamble.tex}
+\title{\Huge\color{OceanBlue}认识人工智能\\[0.3em]\Large 从规则程序到多模态智能工具}
+\author{课程研发教学报告 · 第 2 节课}
+\date{2026 年版 · 适合小学六年级毕业生}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}先理解，再使用；先验证，再相信
+\end{center}
+
+\begin{learningbox}
+本节课不要求数学推导或编写复杂模型。学生会用生活案例建立一张“AI 地图”：普通程序、符号主义、专家系统、机器学习、神经网络、深度学习、计算机视觉、自然语言处理、生成式 AI、大语言模型和多模态模型如何相互关联；然后用一组轻量 Prompt 活动理解 context、token、hallucination、RAG、Agent 和 tool calling；最后把 AI 安全、隐私、偏差、公平性、版权与验证习惯放回海洋垃圾项目。
+\end{learningbox}
+
+\section*{课堂路线与节奏}
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.5cm}Y}
+\toprule
+时间 & 段落 & 课堂问题\\
+\midrule
+0--12 min & 生活中的 AI & 手机解锁、导航、推荐分别在做什么？\\
+12--30 min & 一条历史线 & “像人一样思考”与“从数据学习”有什么不同？\\
+30--50 min & AI 地图 & 规则、学习、视觉、语言、生成如何连接？\\
+50--68 min & Prompt 实验 & 同一个问题换写法，结果会怎样变化？\\
+68--88 min & 模型会犯错 & 找出一段回答的证据缺口与幻觉风险。\\
+88--105 min & Agent 与工具 & 把海滩巡查拆成观察、调用工具、复核和汇报。\\
+105--115 min & 安全与责任 & 哪些信息不能输入？谁承担检查责任？\\
+115--120 min & 离场卡 & AI 能做什么、不能做什么、我会怎样验证？\\
+\bottomrule
+\end{tabularx}
+
+\section{人工智能是什么}
+“人工智能（Artificial Intelligence, AI）”不是一个单一机器，而是一类让计算系统完成感知、预测、决策、语言处理或生成内容任务的方法。一个手机人脸解锁系统会把摄像头输入转换为特征，再与已登记信息比较；地图导航会结合位置、道路和交通数据给出路线；推荐系统会根据行为和内容特征预测“可能喜欢什么”。这些系统的共同点不是“像人”，而是能在一个明确任务中处理输入并产生输出。
+
+\subsection{AI 与普通程序的区别}
+普通程序也可以很聪明。比如“如果温度超过 30 度就打开风扇”是清晰的规则程序；它不会因为看了 10 万张天气照片而自动改写规则。机器学习系统则通常从样本中调整参数，学习输入与输出之间的模式。两者在真实软件里经常结合：工程师写程序控制流程，模型负责某一段预测或识别。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=4.1cm,minimum height=0.9cm},arrow/.style={-{Latex},very thick,draw=Coral}]
+\node[box] (rulein) {输入：温度};
+\node[box,right=of rulein] (rule) {人工写好的\\规则};
+\node[box,right=of rule] (ruleout) {输出：开/关};
+\draw[arrow] (rulein)--(rule)--(ruleout);
+\node[box,below=1.2cm of rulein] (datain) {输入：许多\\标注图片};
+\node[box,right=of datain] (learn) {训练：从样本中\\调整模式};
+\node[box,right=of learn] (pred) {输出：预测类别\\与可信度};
+\draw[arrow] (datain)--(learn)--(pred);
+\end{tikzpicture}
+\end{center}
+
+\begin{activitybox}
+\textbf{哪些是 AI？（8 分钟）}小组给“计算器、垃圾分类相机、红绿灯定时器、手机人脸解锁、搜索框、自动驾驶辅助、洗衣机定时程序”贴上“固定规则 / 可能使用 AI / 需要更多信息”三类标签。重点不是猜品牌，而是问：系统有没有从数据学习或对复杂输入做预测？
+\end{activitybox}
+
+\section{从早期思想到今天的 AI}
+\begin{tabularx}{\textwidth}{p{2.4cm}p{4.1cm}Y}
+\toprule
+时期/事件 & 关键想法 & 与本项目的连接\\
+\midrule
+1950 & 图灵提出用对话表现来讨论“机器能否思考”，把问题转成可观察的测试\cite{turing1950computing} & 我们也要设计可观察的测试，而不是凭感觉说“模型很聪明”。\\
+1956 & Dartmouth 研究计划使“人工智能”成为明确的研究议题\cite{mccarthy2006dartmouth} & AI 是多种方法的集合，不是一个魔法按钮。\\
+符号主义时期 & 用符号、逻辑和规则表达知识 & “如果看到网状结构就提示可能是渔网”是可解释但可能脆弱的规则。\\
+专家系统 & 把专家知识写成规则库与推理机制 & 规则可审查，却难覆盖浑浊水下的所有情况。\\
+机器学习 & 从带标签或不带标签的数据中学习模式 & 海洋垃圾图片需要类别、质量和代表性。\\
+2010s 深度学习 & 多层神经网络在视觉、语音和语言任务中表现提升\cite{lecun2015deep} & 视觉识别能处理更复杂图案，但仍可能受数据偏差影响。\\
+2017 Transformer & 用注意力机制处理序列关系\cite{vaswani2017attention} & 现代语言和多模态系统的重要基础。\\
+近年生成式 AI & 根据上下文生成文字、图像、代码等 & 生成内容像样不等于内容正确。\\
+\bottomrule
+\end{tabularx}
+
+\section{AI 的“地图”}
+\subsection{从机器学习到深度学习}
+机器学习是一个大伞：监督学习用带标签样本学习，例如图片和“塑料瓶”标签；无监督学习寻找分组或结构，例如把相似垃圾图片聚在一起；强化学习通过行动和奖励改进策略，将在第三节课详细学习。\keyterm{神经网络}可以把很多简单的计算单元连接起来，\keyterm{深度学习}通常指层数较多的神经网络方法。深度学习是机器学习的一部分，而不是所有 AI 的同义词。
+
+\subsection{计算机视觉与自然语言处理}
+\keyterm{计算机视觉（Computer Vision）}处理图像或视频：分类回答“这张图主要是什么”，目标检测回答“哪里有几个什么”，分割回答“哪些像素属于目标”。本项目最终更接近“检测 + 统计 + 可视化”。\keyterm{自然语言处理（Natural Language Processing, NLP）}处理文字和语音：翻译、摘要、问答、分类和对话都属于常见任务。
+
+\subsection{Transformer、生成式 AI、LLM 与多模态}
+Transformer 是一种用注意力机制在上下文中计算关系的神经网络架构\cite{vaswani2017attention}。\keyterm{生成式 AI（Generative AI）}会生成新的文字、图像、音频或代码；\keyterm{大语言模型（Large Language Model, LLM）}主要处理大量文字 token，学习语言中的统计规律。多模态模型把文字、图片、声音或视频放在同一个任务中，例如根据图片写描述或回答关于图像的问题。
+
+一个简单但重要的提醒：模型会“生成看起来合理的下一步”，并不等于它像人一样拥有经验、意图或事实记忆。对于海龟保护数字、疾病、法律、账号和个人信息，必须回到可靠来源和人工判断。
+
+\section{热门术语：把一大串词拆开}
+\begin{tabularx}{\textwidth}{p{3.0cm}Y}
+\toprule
+术语 & 给初学者的解释与海洋项目例子\\
+\midrule
+Prompt & 给模型的任务说明、问题、格式和限制。例如“请把这 20 张照片按类别整理，并标出不确定项”。\\
+Prompt engineering & 通过明确角色、背景、任务、输出格式、例子和检查要求，让输入更可执行；不是“用神奇咒语骗模型”。\\
+Context & 模型当前能看到并据此回应的信息范围，包括问题、对话、文件或检索结果。\\
+Token & 文本被模型处理的片段单位，未必等于一个汉字、单词或一个字节。\\
+Hallucination & 模型生成流畅但无事实依据、引用不存在或把不确定内容说得过于确定。OpenAI 将其视为需要系统性测量和减少的可靠性问题\cite{openai_hallucinations_2025}。\\
+RAG & Retrieval-Augmented Generation：先从指定资料中检索，再让模型基于检索结果生成，并保留出处\cite{lewis2020rag}。\\
+Agent & 围绕目标进行观察、规划、选择行动、调用工具并检查结果的系统；它不等于所有聊天机器人。\\
+Tool use / tool calling & 模型请求一个外部工具执行搜索、计算、读文件或调用 API；工具结果仍要验证。\\
+Vibe coding & 用自然语言与 AI 协作快速生成代码的非正式说法；速度快，但需要运行、阅读、测试和保护隐私。\\
+AI-assisted programming & AI 帮助解释报错、生成样例或补充测试，人仍负责需求、审查、版权和安全。\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{Prompt 对比（12 分钟）。}先用模糊 Prompt：“帮我做海洋垃圾项目。”再用清晰 Prompt：“你是小学科学课助教。请为一个海滩照片分类活动生成 5 个观察问题，每题不超过 20 字；不要编造统计数字；最后列出需要人工确认的地方。”学生比较目标、格式、边界和可检查性。
+\end{activitybox}
+
+\section{为什么 AI 会犯错}
+\subsection{三个常见原因}
+\begin{enumerate}
+\item 训练数据或当前 context 中没有足够信息，模型仍然需要给出一个语言上连贯的答案。
+\item 问题定义不清，模型在多个合理解释之间选择了一个；这不是电脑崩溃，而是任务层面的错误。
+\item 数据、提示、检索资料或工具结果带有偏差、过期内容、噪声或权限限制。
+\end{enumerate}
+
+\begin{evidencebox}
+\textbf{验证四问：}这句话的来源是什么？来源是否支持这句具体表述？日期和地区是否适用？另一个独立可靠来源是否能交叉检查？如果答案涉及海龟保护等级，必须回到 IUCN 的物种和种群页面，而不是只看一段生成文字。
+\end{evidencebox}
+
+\begin{activitybox}
+\textbf{错误侦探（10 分钟）。}教师给一段“很像真的”AI 回答，其中混入一个不存在的论文、一个把全球等级说成所有地区等级的句子、一个没有单位的数字和一个无法由图片判断的结论。小组用三色笔标记“有来源 / 需要查证 / 不应这样说”，再把一句话改写成带边界的版本。
+\end{activitybox}
+
+\section{Agent：把大任务拆成小步骤}
+一个海滩巡查 Agent 可以被描述为：
+\begin{center}
+\begin{tikzpicture}[node distance=0.9cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=2.9cm,minimum height=0.7cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (observe) {观察：读取图片\\与时间地点};
+\node[box,right=of observe] (plan) {规划：决定\\先做什么};
+\node[box,right=of plan] (tool) {工具：调用分类器\\或统计程序};
+\node[box,right=of tool] (check) {复核：抽查图片\\和异常结果};
+\node[box,below=of check] (report) {汇报：输出图表、\\不确定性和建议};
+\draw[arrow] (observe)--(plan)--(tool)--(check)--(report);
+\draw[arrow] (check.south) to[bend left=45] (observe.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{activitybox}
+\textbf{设计一个小 Agent（12 分钟）。}每组为“海滩垃圾观察员”写一张卡：目标、可观察输入、可调用工具、工具返回什么、哪一步必须人工确认、失败时怎么办。禁止把“自动做完一切”写成工具；工具必须有具体输入和输出。
+\end{activitybox}
+
+\section{AI 安全、隐私、公平与版权}
+\begin{itemize}
+\item \keyterm{隐私与个人信息：}不把姓名、住址、联系方式、面部照片、学校内部记录或账号密码粘贴到陌生工具。NIST AI RMF 将风险管理与可信、可解释、隐私增强和公平等目标放在一起讨论\cite{nist_ai_rmf_2023}。
+\item \keyterm{偏差与公平：}如果训练图片只来自清澈浅水，系统在浑浊深水中可能漏检；如果样本类别不平衡，整体准确率可能掩盖少数类别的糟糕表现。
+\item \keyterm{版权与许可：}找到图片不等于可以复制。记录作者、网址、许可证和使用方式；优先使用公共领域、开放许可或官方明确允许使用的材料。
+\item \keyterm{安全边界：}AI 可以帮助产生想法和草稿，但不应单独决定救援、执法、医疗或环境政策。人要检查事实、影响和权限。
+\end{itemize}
+
+\section{把 AI 放回海龟项目}
+学生完成下表，把抽象术语变成项目决策：
+\begin{tabularx}{\textwidth}{p{3.2cm}p{4.2cm}Y}
+\toprule
+项目问题 & AI 可能帮助的地方 & 必须人工检查的地方\\
+照片里有没有垃圾？ & 目标检测或图像分类 & 浑浊、遮挡、相似背景造成的漏检与误检\\
+哪一类最多？ & 统计预测和图表 & 样本是否代表全部海滩、标签是否一致\\
+哪里值得优先清理？ & 地图、热点和风险排序 & 清理成本、动物通行、当地社区和安全\\
+如何给公众建议？ & 生成多个表达版本 & 数字来源、语气、版权和行动是否可行\\
+\bottomrule
+\end{tabularx}
+
+\section*{本节课离场卡}
+请学生用不超过 80 字回答：
+\begin{enumerate}
+\item AI 与固定规则程序的一个差别是什么？
+\item 一个 Prompt 怎样变得更清晰？
+\item 你会用什么方法检查 AI 给出的海洋垃圾数字？
+\item AI 不能替你承担的一个责任是什么？
+\end{enumerate}
+
+\begin{teacherbox}
+本节课的目标是形成“有用但不盲信”的关系。不要用“AI 很危险”结束课堂，也不要用“AI 什么都能做”激励学生。让学生亲自看到：明确任务、提供 context、调用合适工具和人工复核，四者缺一不可。
+\end{teacherbox}
+
+\section*{教师核对表}
+\begin{itemize}
+\item 学生能区分规则程序、机器学习、深度学习、生成式 AI 和 Agent。
+\item 学生能用自己的话解释 Prompt、context、token、hallucination、RAG 和 tool calling。
+\item 学生能找出生成回答中的来源缺口、过度确定表达或不适用范围。
+\item 学生能写出一个有输入、工具、复核步骤的海滩巡查 Agent。
+\item 学生知道隐私、偏差、公平和版权不是“课外话题”，而是项目质量的一部分。
+\end{itemize}
+
+\section*{参考文献}
+\bibliographystyle{plain}
+\bibliography{lesson02_references}
+\end{document}

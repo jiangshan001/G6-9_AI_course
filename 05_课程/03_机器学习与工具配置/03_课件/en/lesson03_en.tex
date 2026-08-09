@@ -1,0 +1,205 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\input{../../../../06_教师公共资源/教学模板/report_en_preamble.tex}
+\title{\Huge\color{OceanBlue}Machine Learning, Reinforcement Learning, and Setup\\[0.3em]\Large From Data to a Runnable Experiment Environment}
+\author{Detailed teaching report · Lesson 3}
+\date{2026 edition · Windows main path without a VPN}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}Make the data and environment checkable before making the model clever.
+\end{center}
+
+\begin{learningbox}
+This lesson turns machine learning into observable roles: samples, features, labels, training, testing, prediction, and errors. Students use a paper classifier, a confusion matrix, and a maze trace to distinguish supervised, unsupervised, and reinforcement learning. They then install Python, JupyterLab, and a small data-science stack on Windows using one main path. The aim is a stable Notebook that runs and reports its checks, not a huge deep-learning framework.
+\end{learningbox}
+
+\section*{Lesson route and rhythm}
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.6cm}Y}
+\toprule
+Time & Segment & Guiding question\\
+\midrule
+0--12 min & Machine-learning guess & How can a computer learn from examples rather than rules?\\
+12--35 min & Parts of learning & Sample, feature, label, dataset, training, and prediction\\
+35--55 min & Evaluation and error & Train/validation/test, overfitting, accuracy, confusion matrix\\
+55--70 min & Data quality & “Garbage in, garbage out”; bias and representativeness\\
+70--90 min & Reinforcement learning & Agent, environment, state, action, reward, policy\\
+90--103 min & Main setup path & Miniconda, environment file, JupyterLab, and mirrors\\
+103--115 min & First Notebook & Open, run, check, and save\\
+115--120 min & Exit ticket & One concept and one debugging action\\
+\bottomrule
+\end{tabularx}
+
+\section{Machine learning: finding patterns in examples}
+Imagine showing a computer many marine-debris images. Each image is a \keyterm{sample}; color, shape, texture, and position can be \keyterm{features}; “plastic bag, bottle, fishing net, or other” is a \keyterm{label}. A collection of examples is a \keyterm{dataset}. \keyterm{Training} lets a model adjust internal parameters from examples. \keyterm{Prediction} gives a new image to the trained model and receives a class or number.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.15cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=3.1cm,minimum height=0.8cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (samples) {Samples: images + labels};
+\node[box,right=of samples] (train) {Training: find\\patterns};
+\node[box,right=of train] (model) {Model: store\\patterns};
+\node[box,below=of model] (new) {New image:\\no answer};
+\node[box,left=of new] (predict) {Prediction:\\class or number};
+\draw[arrow] (samples)--(train)--(model);
+\draw[arrow] (model)--(new);
+\draw[arrow] (new)--(predict);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Three common learning settings}
+\begin{tabularx}{\textwidth}{p{3.2cm}p{4.2cm}Y}
+\toprule
+Setting & What is available during learning & Marine-debris example\\
+Supervised learning & A correct answer is provided; the model learns input-to-label relationships. & Images are labeled “net,” “bottle,” and so on.\\
+Unsupervised learning & No human answer is provided; the system looks for groups or anomalies. & Group visually similar beach images, then let people interpret the groups.\\
+Reinforcement learning & An Agent acts in an environment and improves from rewards. & Learn a short clean-up route in a simulation; it is not all AI.\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{Paper classifier (10 minutes).} Each group receives 12 description cards. Write three rules without a model, then find edge cases the rules cannot handle. Ask: if training images are all sunny beaches, what happens on cloudy, underwater, or seaweed-covered images?
+\end{activitybox}
+
+\section{Classification, regression, clustering, and splits}
+\begin{itemize}
+\item \keyterm{Classification} outputs a class, such as “bottle/net/other.”
+\item \keyterm{Regression} outputs a continuous number, such as estimated debris mass along a coast.
+\item \keyterm{Clustering} groups by similarity without naming the groups in advance.
+\item \keyterm{Training, validation, and test sets} support learning, model-choice adjustments, and a final fair check. The test set should not be repeatedly peeked at during training.
+\end{itemize}
+
+\subsection{Overfitting and underfitting}
+\keyterm{Overfitting} is like memorizing a workbook: the model is accurate on training images but fails on a new background. \keyterm{Underfitting} is like saying “everything is litter”: the model cannot distinguish even the training images. Representative data, a simpler task, model choices, and an independent test can help identify the cause.
+
+\begin{evidencebox}
+\textbf{A model error is not a program crash.} A crash usually stops execution and shows an error or missing dependency. A model can run normally and output a wrong class. Debug code and environment first; then inspect labels, data, thresholds, and evaluation.
+\end{evidencebox}
+
+\subsection{Accuracy and confusion matrices}
+\keyterm{Accuracy} is the rough proportion of correct predictions. If 90 of 100 images are correct, accuracy is 90\%. But if “net” is rare, a model that calls everything “other” may look good. A \keyterm{confusion matrix} crosses true classes with predicted classes: the diagonal is correct; off-diagonal cells show which classes are confused.
+
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+ & Predicted: debris & Predicted: background\\
+\midrule
+True: debris & found (correct) & missed\\
+True: background & false alarm & correct\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{activitybox}
+\textbf{Human confusion matrix (8 minutes).} Read ten predictions aloud. Students place each in found, missed, false alarm, or correct background. If the goal is turtle protection, are missing a fishing net and over-reporting foam equally costly? Is accuracy alone enough?
+\end{activitybox}
+
+\section{Data quality: garbage in, garbage out}
+Data quality is not clerical work; it is the basis of fair learning. Ask five questions:
+\begin{enumerate}
+\item Does each image or row have a clear source and identifier?
+\item Are labels consistent? If one group calls foam plastic, will another group do the same?
+\item Are classes extremely unbalanced, or are only easy large objects photographed?
+\item Do place, weather, tide, or equipment make the data represent only one scene?
+\item Which values are missing, unusual, or duplicated? A missing value is not automatically zero.
+\end{enumerate}
+
+\keyterm{Bias} can come from sampling, labels, devices, historical records, or metrics. If all data are from clear water, a model may learn “blue background plus outline,” not debris itself. The aim is not to promise no bias; it is to detect, document, compare, and improve it.
+
+\section{Reinforcement learning: learning through action and reward}
+Use a maze. The \keyterm{Agent} acts; the \keyterm{Environment} is the world; a \keyterm{State} describes the current situation; an \keyterm{Action} is a choice; a \keyterm{Reward} is feedback; a \keyterm{Policy} chooses actions in states; an \keyterm{Episode} is one attempt from start to finish. \keyterm{Exploration} tries unknown actions; \keyterm{Exploitation} uses a currently good action.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=3.2cm,minimum height=0.8cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (agent) {Agent\\chooses action};
+\node[box,right=of agent] (env) {Environment\\changes state};
+\node[box,below=of env] (reward) {Reward\\positive or negative};
+\draw[arrow] (agent)--node[above]{Action}(env);
+\draw[arrow] (env)--node[right]{State}(reward);
+\draw[arrow] (reward)--(agent);
+\end{tikzpicture}
+\end{center}
+
+In an autonomous vehicle or clean-up robot, reinforcement learning might help simulate route choice, obstacle avoidance, or energy management. Real systems also need safety rules, sensors, supervision, and extensive tests. Reinforcement learning is not “advanced supervised learning,” and it is not the name for all AI.
+
+\begin{activitybox}
+\textbf{Maze trace (10 minutes).} Use the paper record in `06_数据/rl_maze_trace.csv`. Circle the state, action, reward, and episode fields; identify exploration and exploitation. If reward is given only for speed, could the Agent hit an obstacle?
+\end{activitybox}
+
+\section{Windows main setup path}
+\subsection{Why this path}
+This course uses one main path: Miniconda + Python 3.12 + JupyterLab + lightweight packages. Miniconda isolates environments; Python 3.12 balances current compatibility and stability; JupyterLab lets students run Notebooks in a browser. Exact versions are written in `04_环境配置/requirements.txt` and `environment.yml`. The install script uses official PyPI by default and gives a Tsinghua mirror command if a home network is unstable. Official Python, conda, and Jupyter pages are the version-check entry points\cite{python_windows_2026,conda_windows_2026,jupyter_install_2026}.
+
+\begin{evidencebox}
+\textbf{Access boundary:} This package was checked against official documentation and mirror connectivity on 2026-08-02. The current workstation did not have conda, so the exact requirements were installed in an isolated Python 3.12.13 environment and all Notebooks were executed. A teacher should still run the batch script once on a Windows computer with Miniconda before class.
+\end{evidencebox}
+
+\subsection{Install in four actions}
+\begin{enumerate}
+\item Install the Windows Miniconda release from its official page and keep the default choices.
+\item Open Anaconda Prompt and enter this project's `04_环境配置` folder. Do not hard-code a user-specific absolute path; in File Explorer, type `cmd` in the address bar to open a command window there.
+\item Run `install_windows.bat`. It reads `environment.yml`, completes exact versions from `requirements.txt`, and runs `verify_environment.py`.
+\item After every package shows `OK`, run `conda activate turtle_ai_course`, then `jupyter lab`.
+\end{enumerate}
+
+\begin{verbatim}
+cd 04_环境配置
+install_windows.bat
+conda activate turtle_ai_course
+jupyter lab
+\end{verbatim}
+
+The four commands enter the folder, run setup, activate the isolated environment, and start the Notebook interface. The batch file uses its own folder rather than embedding a user name.
+
+\subsection{Mirrors and offline preparation}
+Official PyPI is the default. If a download times out, the package README and batch file provide a Tsinghua PyPI mirror command. Tsinghua University Open Source Mirror also documents PyPI and Anaconda mirrors\cite{tuna_pypi_2026,tuna_anaconda_2026}. If the classroom has no network, a teacher can pre-download Windows 64-bit wheels compatible with Python 3.12 and run `pip install --no-index --find-links=relative-folder -r requirements.txt`; versions, licenses, and hashes must be checked in advance.
+
+\section{First Notebook and debugging order}
+\begin{enumerate}
+\item Open `05_Notebook/hello_ai.ipynb`, choose the `turtle_ai_course` kernel, and run cells in order.
+\item Open `environment_check.ipynb` and confirm imports for Python, Jupyter, NumPy, Pandas, Matplotlib, scikit-learn, Pillow, and OpenCV.
+\item If a cell fails, read the last three lines; check the kernel, current folder, package name, and file name before copying a large command.
+\end{enumerate}
+
+\begin{tabularx}{\textwidth}{p{4cm}Y}
+\toprule
+Symptom & Action\\
+`conda` is not a command & Open Anaconda Prompt rather than ordinary PowerShell; confirm Miniconda is installed.\\
+Download timeout & Switch to the Tsinghua PyPI mirror or use teacher-prepared offline wheels.\\
+No kernel listed & Run `python -m ipykernel install --user --name turtle_ai_course` inside the environment, then restart JupyterLab.\\
+CSV not found & Launch Jupyter from the Notebook folder and keep project-relative paths; do not paste an absolute path.\\
+Chinese chart labels missing & Keep labels in English for the first run or use an installed font; do not upload unlicensed fonts.\\
+Predictions are inaccurate & Check data, labels, test scenes, and metrics; this may not be an installation problem.\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{Debugging role-play (8 minutes).} One student is the environment engineer, one the data engineer, and one the questioner. The questioner gives only the last error line. Engineers must ask three clarifying questions: where was it run, which kernel, and does the input file exist?
+\end{activitybox}
+
+\section*{Exit ticket}
+\begin{enumerate}
+\item What are one feature, one label, and one sample?
+\item Why should a test set not be repeatedly inspected?
+\item What does an Agent receive as a reward?
+\item What is your first debugging step?
+\end{enumerate}
+
+\begin{teacherbox}
+Installation is not the finish line. Have students open a Notebook, run a cell, change a number, and save the result. If a student is blocked by network or permissions, use the low-network backup activity and record the issue rather than letting the student conclude that AI is “not for them.”
+\end{teacherbox}
+
+\section*{Teacher checklist}
+\begin{itemize}
+\item Students distinguish feature, label, sample, train set, test set, and prediction.
+\item Students explain overfitting, underfitting, accuracy, and confusion matrices intuitively.
+\item Students use state, action, reward, and policy to describe a maze episode.
+\item The batch script, verifier, and two light Notebooks run on the teacher's computer.
+\item Students know model errors and program crashes require different debugging.
+\end{itemize}
+
+\section*{References}
+\bibliographystyle{plain}
+\bibliography{lesson03_references}
+\end{document}

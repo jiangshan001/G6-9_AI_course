@@ -1,0 +1,71 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setCJKmonofont{SimSun}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor,booktabs,tabularx,enumitem,hyperref}
+\definecolor{DeepNavy}{HTML}{123D64}
+\definecolor{OceanBlue}{HTML}{157EB5}
+\hypersetup{colorlinks=true,linkcolor=DeepNavy,urlcolor=OceanBlue}
+\setlist{itemsep=2pt,topsep=3pt}
+\title{Windows Environment Guide\\AI\_Save the Sea Turtles}
+\author{Teacher edition}
+\date{2 August 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{The short version}
+This course uses one reproducible workspace: Miniconda, Python 3.12, JupyterLab, and the pinned packages in this folder. It supports NumPy, Pandas, Matplotlib, scikit-learn, Pillow, and optional OpenCV for the later marine-debris project.
+
+The workflow does not require a VPN. If the official PyPI route is slow, use the documented Tsinghua mirror or prepare a local wheel cache before class.
+
+\section{Installation}
+\begin{enumerate}
+  \item Download the Miniconda Windows x86\_64 installer from the official Conda Windows guide.
+  \item Select ``Just Me'' and accept a user-writable install location. Do not add conda to the system PATH manually.
+  \item Open Anaconda Prompt from the Start menu and change to this folder.
+  \item Run \texttt{install\_windows.bat}.
+  \item After the message \texttt{All required packages imported successfully}, run \texttt{conda activate turtle\_ai\_course} and \texttt{jupyter lab}.
+\end{enumerate}
+
+\section{What each command does}
+\begin{tabularx}{\linewidth}{>{\ttfamily}lX}
+\toprule
+Command & Purpose\\
+\midrule
+conda activate turtle\_ai\_course & Enter the isolated course environment\\
+jupyter lab & Start the local Notebook workbench\\
+python verify\_environment.py & Import and report every required dependency\\
+python -m pip install -r requirements.txt & Install pinned packages with the active Python\\
+\bottomrule
+\end{tabularx}
+
+\section{Mainland China network option}
+The batch file first uses PyPI. If downloads time out after the environment exists, run:
+\begin{verbatim}
+conda run --name turtle_ai_course python -m pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+\end{verbatim}
+Read the mirror's current instructions at \url{https://mirror.tuna.tsinghua.edu.cn/help/pypi/}. Mirror synchronization can change, so record the date and final versions in the QA report.
+
+\section{Verification and troubleshooting}
+\begin{itemize}
+  \item \texttt{conda is not recognized}: open Anaconda Prompt from the Start menu instead of a generic terminal.
+  \item \texttt{jupyter is not recognized}: activate the environment, or run \texttt{python -m jupyter lab}.
+  \item A Notebook cannot find data: launch Jupyter from the lesson 04 \texttt{05\_Notebook} directory; use \texttt{../06\_数据/marine\_debris\_sample.csv}.
+  \item OpenCV fails to install: lesson 04 statistics does not require it; finish the data lesson and repair \texttt{cv2} separately.
+  \item Boxes appear in a TeX PDF: install CJK font support for the TeX distribution. Browser Notebook fonts and TeX fonts are separate issues.
+\end{itemize}
+
+\section{Offline preparation}
+When the network is reliable, prepare a local wheel cache:
+\begin{verbatim}
+python -m pip download -r requirements.txt --dest offline_wheels
+python -m pip install --no-index --find-links offline_wheels -r requirements.txt
+\end{verbatim}
+Do not put student photographs, personal information, or account tokens into the offline bundle. Download and verify the Miniconda installer separately.
+
+\section{Teacher check}
+Before class, open a fresh Anaconda Prompt, activate the environment, run the verification script and both lesson 03 notebooks. Check that the Chinese character ``珺'' renders in the XeLaTeX PDF, charts display readable labels, and the student computer can read and write the relative project folders.
+
+\end{document}

@@ -1,0 +1,8 @@
+episode,state,action,reward,next_state,comment
+1,start,right,0,cell_2,explore
+1,cell_2,right,-1,wall,hit wall and turn
+1,cell_2,down,0,cell_6,try another route
+1,cell_6,right,1,goal,reached goal
+2,start,down,0,cell_5,exploit known safe route
+2,cell_5,right,0,cell_6,continue
+2,cell_6,right,1,goal,reached goal

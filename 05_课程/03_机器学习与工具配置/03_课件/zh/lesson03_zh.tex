@@ -1,0 +1,206 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\input{../../../../06_教师公共资源/教学模板/report_zh_preamble.tex}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+\title{\Huge\color{OceanBlue}机器学习、强化学习与工具配置\\[0.3em]\Large 从数据到可运行的实验环境}
+\author{课程研发教学报告 · 第 3 节课}
+\date{2026 年版 · Windows 无 VPN 主方案}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}先让数据和环境可检查，再让模型变聪明
+\end{center}
+
+\begin{learningbox}
+本节课把“机器学习”拆成学生能观察的角色：样本、特征、标签、训练、测试、预测和错误。学生通过纸上分类器、混淆矩阵和迷宫轨迹理解监督学习、无监督学习与强化学习的不同；随后按照一个主方案在 Windows 上安装 Python、JupyterLab 和轻量数据科学包。课程不要求安装庞大的深度学习框架，目标是让每台电脑都能稳定打开 Notebook、运行代码并看到明确的检查结果。
+\end{learningbox}
+
+\section*{课堂路线与节奏}
+\begin{tabularx}{0.94\textwidth}{L{2.0cm}L{3.0cm}Z}
+\toprule
+时间 & 段落 & 课堂问题\\
+\midrule
+0--12 min & 机器学习猜想 & 电脑如何从例子而不是规则学习？\\
+12--35 min & 学习的零件 & 样本、特征、标签、数据集、训练与预测\\
+35--55 min & 评价与犯错 & 训练/验证/测试、过拟合、准确率和混淆矩阵\\
+55--70 min & 数据质量 & “垃圾进，垃圾出”；偏差和代表性\\
+70--90 min & 强化学习 & Agent、环境、状态、动作、奖励和策略\\
+90--103 min & 安装主方案 & Miniconda、环境文件、JupyterLab 与镜像\\
+103--115 min & 第一个 Notebook & 打开、运行、检查和保存\\
+115--120 min & 离场卡 & 一个机器学习概念和一个排错动作\\
+\bottomrule
+\end{tabularx}
+
+\section{机器学习：从例子中寻找规律}
+设想给电脑看很多海洋垃圾图片。每张图片是一个\keyterm{样本（sample）}；颜色、形状、纹理和位置可以成为\keyterm{特征（feature）}；“塑料袋、瓶子、渔网或其他”是\keyterm{标签（label）}。把样本放在一起形成\keyterm{数据集（dataset）}。\keyterm{训练（training）}是让模型根据样本调整内部参数；\keyterm{预测（prediction）}是把新图片交给已训练的模型，让它输出类别或数值。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.15cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=3.1cm,minimum height=0.8cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (samples) {样本：图片 + 标签};
+\node[box,right=of samples] (train) {训练：寻找\\模式};
+\node[box,right=of train] (model) {模型：保存\\模式};
+\node[box,below=of model] (new) {新图片：\\没有答案};
+\node[box,left=of new] (predict) {预测：\\类别/数值};
+\draw[arrow] (samples)--(train)--(model);
+\draw[arrow] (model)--(new);
+\draw[arrow] (new)--(predict);
+\end{tikzpicture}
+\end{center}
+
+\subsection{三种常见学习方式}
+\begin{tabularx}{0.94\textwidth}{L{3.0cm}L{4.0cm}Z}
+\toprule
+方式 & 学习时有什么 & 海洋垃圾例子\\
+监督学习（Supervised Learning） & 输入有正确答案；模型学习输入到标签的关系。 & 图片旁边有“渔网”“瓶子”等标签，模型学习分类。\\
+无监督学习（Unsupervised Learning） & 没有人工答案，先寻找相似或异常结构。 & 把外观相似的海滩照片分组，再由人解释这些组。\\
+强化学习（Reinforcement Learning） & Agent 在环境中行动，依据奖励改进策略。 & 在模拟清理路线中学习怎样少走弯路；它不是所有 AI。\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{纸上分类器（10 分钟）。}每组得到 12 张“垃圾图片描述卡”。先不用模型，自己写 3 条分类规则；再找出规则处理不了的边界案例。教师追问：如果训练图片都在晴天海滩拍的，阴天、水下或被海草遮挡的图片会怎样？
+\end{activitybox}
+
+\section{分类、回归、聚类与数据分割}
+\begin{itemize}
+\item \keyterm{分类（classification）}输出类别，例如“瓶子/渔网/其他”。
+\item \keyterm{回归（regression）}输出一个连续数值，例如估计一段海岸的垃圾重量。
+\item \keyterm{聚类（clustering）}按相似性形成群组，不事先指定每组名字。
+\item \keyterm{训练集、验证集、测试集}分别用于学习、调整选择和最后的公平检查。测试集不应在训练期间反复偷看。
+\end{itemize}
+
+\subsection{过拟合与欠拟合}
+\keyterm{过拟合（overfitting）}像学生把练习册答案背下来：训练图片上很准，换一张不同背景就不会了。\keyterm{欠拟合（underfitting）}像只记住“所有东西都是垃圾”，连训练图片也分不清。增加代表性数据、简化任务、调整模型和独立测试，都可能帮助判断问题在哪里。
+
+\begin{evidencebox}
+\textbf{模型犯错不等于程序崩溃。}程序崩溃通常有错误信息、停止运行或依赖缺失；模型犯错可能正常运行并输出一个错误类别。两者需要不同的排查：先检查代码/环境，再检查标签、数据、阈值和评价结果。
+\end{evidencebox}
+
+\subsection{准确率与混淆矩阵}
+\keyterm{准确率（accuracy）}可以粗略理解为“预测正确的比例”。如果 100 张图片中预测对 90 张，准确率是 90\%。但当“渔网”很少时，模型把所有图片都说成“其他”也可能得到看似不错的准确率。\keyterm{混淆矩阵（confusion matrix）}把真实类别和预测类别交叉排列：主对角线表示预测正确，其他格表示把哪一类误认为哪一类。
+
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+ & 预测：垃圾 & 预测：背景\\
+\midrule
+真实：垃圾 & 找到了（正确） & 漏掉了（漏检）\\
+真实：背景 & 误报 & 找对了（正确）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{activitybox}
+\textbf{人类混淆矩阵（8 分钟）。}教师读出 10 次预测，学生在四格表中记“找到了、漏掉、误报、找对”。讨论：如果目标是保护海龟，漏掉一张渔网和多报一张泡沫，后果是否一样？因此只看准确率够不够？
+\end{activitybox}
+
+\section{数据质量：垃圾进，垃圾出}
+数据质量不是“整理文件的小事”，而是模型能否公平学习的基础。学生可以用五个问题检查数据：
+\begin{enumerate}
+\item 每张图片或每行记录有没有清晰的来源和编号？
+\item 标签规则是否一致？一组人把泡沫算塑料，另一组人是否也会这样做？
+\item 类别是否极度不平衡？有没有只拍容易看到的大件？
+\item 地点、天气、潮汐和设备是否让数据只代表一种场景？
+\item 哪些值缺失、异常或重复？缺失是否有意义，不能随便填成 0。
+\end{enumerate}
+
+\keyterm{偏差（bias）}可以来自采样、标签、设备、历史记录或评价指标。例如，若数据只来自清澈海水，模型学到的可能是“蓝色背景中的轮廓”，而不是垃圾本身。解决偏差不是保证“没有偏差”，而是发现、记录、比较和改进。
+
+\section{强化学习：通过行动和奖励学习}
+强化学习可以用迷宫解释。\keyterm{Agent} 是行动者；\keyterm{Environment} 是它所在的世界；\keyterm{State} 是当前状态；\keyterm{Action} 是可以做的动作；\keyterm{Reward} 是动作后得到的分数或反馈；\keyterm{Policy} 是在不同状态下选择动作的策略；\keyterm{Episode} 是从开始到结束的一轮尝试。\keyterm{Exploration} 是试试未知动作；\keyterm{Exploitation} 是利用目前已知的好动作。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=3.2cm,minimum height=0.8cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (agent) {Agent\\选择动作};
+\node[box,right=of agent] (env) {Environment\\改变状态};
+\node[box,below=of env] (reward) {Reward\\奖励或惩罚};
+\draw[arrow] (agent)--node[above]{Action}(env);
+\draw[arrow] (env)--node[right]{State}(reward);
+\draw[arrow] (reward)--(agent);
+\end{tikzpicture}
+\end{center}
+
+在自动驾驶或机器人清理中，强化学习可能帮助模拟路线、避障或能量管理，但现实系统还需要安全规则、传感器、监督和大量测试。强化学习不是“更高级的监督学习”，也不是所有 AI 的总称。
+
+\begin{activitybox}
+\textbf{迷宫轨迹（10 分钟）。}使用 `06_数据/rl_maze_trace.csv` 的纸面记录。小组圈出每一步的 state、action、reward 和 episode；再指出哪一步是 exploration，哪一步是在利用已有经验。问：如果奖励只给“走得快”，Agent 会不会撞上障碍？
+\end{activitybox}
+
+\section{Windows 环境主方案}
+\subsection{为什么选择这一套}
+本课程采用“Miniconda + Python 3.12 + JupyterLab + 轻量包”的单一主方案：Miniconda 负责环境隔离，Python 3.12 兼顾当前包兼容性与稳定性，JupyterLab 让学生在浏览器中运行 Notebook。固定版本写在 `04_环境配置/requirements.txt` 与 `environment.yml`；安装脚本默认官方 PyPI，同时在普通家庭网络不稳定时提供清华镜像命令。官方 Python、conda 和 Jupyter 安装文档是版本核对入口\cite{python_windows_2026,conda_windows_2026,jupyter_install_2026}。
+
+\begin{evidencebox}
+\textbf{访问边界：}本方案按 2026-08-02 的官方文档和镜像连通性检查整理。当前工作机没有 Conda，因此已在同版本 Python 3.12.13 的隔离测试环境中实装 requirements 并运行 Notebook；教师课前仍需在一台安装了 Miniconda 的 Windows 电脑上走完批处理脚本。
+\end{evidencebox}
+
+\subsection{安装动作的顺序}
+\begin{enumerate}
+\item 从官方 Miniconda 页面安装 Windows 版本，安装时保持默认设置即可。
+\item 打开“Anaconda Prompt”，进入本课程的 `04_环境配置` 文件夹。不要手动改成某个绝对路径；可以在文件夹地址栏输入 `cmd` 后回车打开命令窗口，再复制相对命令。
+\item 运行 `install_windows.bat`。脚本会读取 `environment.yml`，再用 `requirements.txt` 补齐精确版本，最后执行 `verify_environment.py`。
+\item 看到每个包显示 `OK` 后，运行 `conda activate turtle_ai_course`，再输入 `jupyter lab`。
+\end{enumerate}
+
+\begin{verbatim}
+cd 04_环境配置
+install_windows.bat
+conda activate turtle_ai_course
+jupyter lab
+\end{verbatim}
+
+上面四行的作用分别是：进入配置文件夹、执行安装、进入独立环境、启动 Notebook。Windows 的 `.bat` 脚本会自动使用它所在文件夹的路径，不把本机用户名写进项目。
+
+\subsection{镜像与无网络备选}
+官方 PyPI 是默认源；若连接超时，安装脚本中提供清华 PyPI 镜像的复制粘贴命令。清华大学开源软件镜像站的文档页也提供 PyPI 与 Anaconda 镜像说明\cite{tuna_pypi_2026,tuna_anaconda_2026}。如果课堂网络完全不可用，教师可以提前下载与 Python 3.12、Windows 64 位匹配的 wheel 放到一个本地文件夹，再运行 `pip install --no-index --find-links=相对文件夹 -r requirements.txt`；下载包的完整性、许可证和版本必须由教师事先核对。
+
+\section{第一个 Notebook 与排错顺序}
+\begin{enumerate}
+\item 打开 `05_Notebook/hello_ai.ipynb`，选择 `turtle_ai_course` 内核，按顺序运行所有单元。
+\item 打开 `environment_check.ipynb`，确认 Python、Jupyter、NumPy、Pandas、Matplotlib、scikit-learn、Pillow 和 OpenCV 的导入结果。
+\item 如果一个单元报错，先读最后三行；再确认内核、当前文件夹、包名和文件名；不要先复制一大段无法理解的命令。
+\end{enumerate}
+
+\begin{tabularx}{0.94\textwidth}{L{3.8cm}Z}
+\toprule
+现象 & 处理动作\\
+`conda` 不是命令 & 关闭普通 PowerShell，打开安装后的 Anaconda Prompt；确认 Miniconda 已安装。\\
+下载超时 & 换清华 PyPI 镜像；若仍失败，使用教师准备的离线 wheel 文件夹。\\
+内核列表为空 & 在环境中运行 `python -m ipykernel install --user --name turtle_ai_course`，重启 JupyterLab。\\
+找不到 CSV & 从 Notebook 所在文件夹启动 Jupyter，并使用项目内的相对路径；不要改成绝对路径。\\
+图表中文乱码 & 先保留英文标签或使用系统已安装字体；不要把字体文件上传到未授权位置。\\
+模型预测不准 & 先检查数据、标签、测试场景和指标；这不一定是安装错误。\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{排错角色扮演（8 分钟）。}一名学生是“环境工程师”，一名是“数据工程师”，一名是“提问者”。提问者只给出最后一行错误；工程师必须先问三个澄清问题：在哪里运行、哪个内核、输入文件是否存在。
+\end{activitybox}
+
+\section*{本节课离场卡}
+请学生写下：
+\begin{enumerate}
+\item 一个特征、一个标签和一个样本分别是什么？
+\item 为什么测试集不能被反复偷看？
+\item 强化学习的 Agent 收到的 reward 是什么？
+\item 你的电脑出现错误时，第一步排查什么？
+\end{enumerate}
+
+\begin{teacherbox}
+教师不要把“安装成功”当成课程终点。让学生打开 Notebook、运行一个单元、修改一个数字并保存结果，才能证明环境真的可用。若有学生因网络或权限受阻，使用低网络备用活动，并把电脑问题记录到 `DECISIONS.md` 或课后清单，不让学生把失败归因于“自己不适合学 AI”。
+\end{teacherbox}
+
+\section*{教师核对表}
+\begin{itemize}
+\item 学生能区分特征、标签、样本、训练集、测试集和预测。
+\item 学生能解释过拟合、欠拟合、准确率和混淆矩阵的直观含义。
+\item 学生能用 state、action、reward、policy 描述一轮迷宫行动。
+\item 安装脚本、验证脚本和两个轻量 Notebook 在教师电脑上成功运行。
+\item 学生知道模型错误与程序崩溃的排查方式不同。
+\end{itemize}
+
+\section*{参考文献}
+\bibliographystyle{plain}
+\bibliography{lesson03_references}
+\end{document}

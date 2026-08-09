@@ -1,0 +1,692 @@
+\PassOptionsToClass{fontset=fandol}{ctexbeamer}
+\documentclass[aspectratio=169,10pt]{ctexbeamer}
+
+% Lesson 3 classroom slides.  Compile with XeLaTeX.
+% The visual system follows Lesson 2: white canvas, DeepBlue title rule,
+% restrained Teal/Accent highlights, top-aligned flexible tables and page numbers.
+\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular,BoldItalicFont=FandolSong-Bold]
+\setCJKsansfont{FandolHei-Regular}[BoldFont=FandolHei-Bold,ItalicFont=FandolHei-Regular,BoldItalicFont=FandolHei-Bold]
+\setCJKmonofont{FandolFang-Regular}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{Teal}{RGB}{0,125,137}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+\definecolor{WarmGray}{RGB}{90,90,90}
+\definecolor{PaleTeal}{RGB}{232,246,244}
+\definecolor{PaleAccent}{RGB}{252,238,233}
+
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{frametitle}{fg=DeepBlue}
+\setbeamerfont{frametitle}{size=\fontsize{26}{30}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{18}{23}\selectfont}
+\setbeamerfont{title}{size=\fontsize{32}{38}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcolumntype{Y}{>{\vspace{0pt}\raggedright\arraybackslash}X}
+\newcolumntype{B}[1]{>{\vspace{0pt}\bfseries\color{DeepBlue}\raggedright\arraybackslash}p{#1}}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.28cm}\insertframetitle\par\vspace{0.10cm}%
+  {\color{DeepBlue}\rule{\linewidth}{0.55pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{0.85cm}\vspace{0.18cm}}%
+}
+\setbeamertemplate{itemize item}{\color{DeepBlue}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{Teal}\scriptsize$\blacktriangleright$}
+
+\newcommand{\term}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\citepage}[1]{{\scriptsize\color{gray}（#1）}}
+\newcommand{\source}[1]{\vfill\par\scriptsize\color{gray}\raggedleft #1\par}
+\newcommand{\askbox}[2]{%
+  \begin{tcolorbox}[colback=PaleAccent,colframe=Accent,colbacktitle=Accent,coltitle=DeepBlue,
+    boxrule=0.8pt,arc=1.5mm,left=4mm,right=4mm,top=1.5mm,bottom=1.5mm,
+    title={#1},fonttitle=\bfseries]
+    #2
+  \end{tcolorbox}}
+\newcommand{\tealbox}[2]{%
+  \begin{tcolorbox}[colback=PaleTeal,colframe=Teal!70!black,colbacktitle=Teal!70!black,coltitle=white,
+    boxrule=0.7pt,arc=1.5mm,left=4mm,right=4mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries]
+    #2
+  \end{tcolorbox}}
+\tikzset{
+  flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,minimum width=2.7cm,minimum height=0.85cm},
+  flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,minimum width=2.7cm,minimum height=0.85cm},
+  flowaccent/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,minimum width=2.7cm,minimum height=0.85cm},
+  arrow/.style={-{Latex[length=3mm]},thick,draw=DeepBlue},
+  reward/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,minimum width=2.1cm,minimum height=0.65cm}
+}
+
+\begin{document}
+
+% TEACHER NOTE: 建议 2 分钟；先让学生读副标题，再告诉他们今天会用故事和小游戏理解模型。
+\begin{frame}[plain]
+  \vspace{0.65cm}
+  \begin{center}
+    {\color{DeepBlue}\usebeamerfont{title}机器学习与强化学习\par}
+    \vspace{0.25cm}
+    {\color{black!75}\usebeamerfont{subtitle}从海洋垃圾例子到可运行的 AI 工具\par}
+    \vspace{0.85cm}
+    {\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
+    \vspace{0.55cm}
+    {\Large 第 3 课：先学会提问，再让模型学习\par}
+    \vspace{0.50cm}
+    {\large “海洋垃圾智能监测 AI 项目”\par}
+  \end{center}
+\end{frame}
+
+% TEACHER NOTE: 建议 3 分钟；学生先说自己最想让 AI 帮忙的任务。
+\begin{frame}[t]{今天的任务：把“AI 会学习”拆成可观察的小步骤}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.57\textwidth}
+\begin{enumerate}
+  \item 从生活问题开始，区分普通程序和机器学习。
+  \item 认识数据、样本、特征、标签、训练和预测。
+  \item 用“没见过的题”理解验证、测试、过拟合和准确率。
+  \item 用一台海龟清洁机器人玩强化学习迷宫。
+\end{enumerate}
+\end{column}
+\begin{column}{0.37\textwidth}
+\begin{tikzpicture}[node distance=0.25cm]
+\node[flow] (a) {例子};
+\node[flowteal,below=of a] (b) {找规律};
+\node[flowaccent,below=of b] (c) {做预测};
+\node[flow,below=of c] (d) {检查错误};
+\draw[arrow] (a)--(b)--(c)--(d);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.06cm}
+\textbf{记住：}机器学习用例子找规律；数据不好，规律也会学错。
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；只展示问题，让学生先按直觉分类。
+\begin{frame}[t]{开场小游戏：你会怎样把垃圾分成几类？}
+\begin{columns}[T,totalwidth=0.84\textwidth]
+\begin{column}{0.42\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\y/\fillc/\label in {0/1.7/PaleTeal/塑料瓶,2.1/1.7/PaleAccent/塑料袋,0/0/PaleAccent/渔网,2.1/0/PaleTeal/易拉罐}{%
+  \node[rounded corners,draw=DeepBlue,fill=\fillc,minimum width=1.8cm,minimum height=1.0cm,align=center] at (\x,\y) {\label};}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.42\textwidth}
+\askbox{先不要说术语}{你看了什么线索？颜色、形状、大小、纹理，还是物体的名字？}
+\vspace{0.18cm}
+\textbf{小组任务：}写出 2 条“如果……那么……”的分类规则，再找一个规则处理不了的例子。
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；学生说完后再揭示 feature/label。
+\begin{frame}[t]{同一个物体，可以有很多特征；标签是我们想预测的答案}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=0.48cm]
+\node[flowaccent] (sample) {一个样本\\一张垃圾照片};
+\node[flowteal,right=of sample] (features) {特征\\颜色、形状、纹理};
+\node[flow,right=of features] (label) {标签\\塑料瓶};
+\draw[arrow] (sample)--(features)--(label);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.03cm}
+\footnotesize
+\begin{tabularx}{\textwidth}{B{3.0cm}Y}
+\toprule
+概念 & 生活化理解 \\
+\midrule
+Sample / 样本 & 一张图片，或表格中的一行记录。\\
+Feature / 特征 & 描述这个样本的线索，例如颜色、形状、大小。\\
+Label / 标签 & 我们希望模型最后给出的答案，例如“塑料瓶”。\\
+Dataset / 数据集 & 很多样本放在一起，形成练习材料。\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；让学生比较“食谱”和“看例子学做饭”。
+\begin{frame}[t]{普通程序和机器学习：答案藏在哪里？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\tealbox{普通程序}{人把步骤写得很清楚。\\[1mm]
+输入温度 → 如果超过 30 度 → 打开风扇。\\[1mm]
+规则变了，通常要人来修改规则。}
+\end{column}
+\begin{column}{0.47\textwidth}
+\askbox{机器学习}{人给许多“图片 + 答案”的例子。\\[1mm]
+模型从例子中寻找模式，再对新图片做预测。\\[1mm]
+例子和标签不好，模型也会学歪。}
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\textbf{关键区别：}普通程序的规则主要由人直接写出；机器学习的规则主要从数据中学出，但目标、数据和检查仍由人设计。
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；用项目例子逐个指向四个框。
+\begin{frame}[t]{训练不是背诵：模型在例子中寻找规律}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=0.52cm]
+\node[flowaccent] (data) {训练数据\\图片 + 标签};
+\node[flowteal,right=of data] (train) {Training\\训练};
+\node[flow,right=of train] (model) {Model\\模型};
+\node[flowaccent,below=of model] (new) {新图片\\没有答案};
+\node[flowteal,left=of new] (pred) {Prediction\\预测};
+\draw[arrow] (data)--(train)--(model);
+\draw[arrow] (model)--(new);
+\draw[arrow] (new)--(pred);
+\end{tikzpicture}
+\end{center}
+\vspace{0.25cm}
+\askbox{想一想}{如果训练图片里的瓶子总是在蓝色海水背景中，模型可能学到的是“蓝色背景”，而不是真正的瓶子形状。}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；邀请学生给一张照片说出输入和输出。
+\begin{frame}[t]{Classification：模型回答“它属于哪一类？”}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.40\textwidth}
+\centering
+\includegraphics[width=0.97\linewidth,height=2.60cm,keepaspectratio]{assets/l3_classification_cat_dog.jpg}
+\par\vspace{0.04cm}
+\scriptsize 一张照片里可以同时出现多个类别。
+\end{column}
+\begin{column}{0.56\textwidth}
+\begin{center}
+\begin{tikzpicture}[node distance=0.24cm]
+\node[flowaccent,minimum width=2.0cm,minimum height=0.68cm] (photo) {照片\\输入};
+\node[flowteal,right=of photo,minimum width=2.0cm,minimum height=0.68cm] (model) {模型\\找线索};
+\node[flow,right=of model,minimum width=2.0cm,minimum height=0.68cm] (class) {类别\\输出};
+\draw[arrow] (photo.east)--(model.west);
+\draw[arrow] (model.east)--(class.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.00cm}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item 猫 / 狗
+\item 垃圾 / 非垃圾
+\item 塑料瓶 / 塑料袋 / 渔网 / 易拉罐
+\end{itemize}
+\vspace{-0.30cm}
+\tealbox{一句话}{\footnotesize Classification 的答案是类别名称；它回答“是哪一类”，不是“有多少”。}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；先让学生判断二分类还是多分类。
+\begin{frame}[t]{二分类和多分类：答案有几个选项？}
+\small
+\footnotesize
+\begin{tabularx}{\textwidth}{B{3.2cm}Y Y}
+\toprule
+任务 & 可能的答案 & 海洋垃圾例子 \\
+\midrule
+Binary Classification\\二分类 & 只有两类 & 垃圾 / 非垃圾；有渔网 / 没有渔网。\\
+Multi-class Classification\\多分类 & 三类或更多 & 塑料瓶 / 塑料袋 / 渔网 / 易拉罐 / 其他。\\
+\bottomrule
+\end{tabularx}
+\vspace{0.08cm}
+\askbox{互动题}{“是不是塑料瓶？”是二分类；“属于哪一类？”是多分类。你还能举一个例子吗？}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；强调 confidence 是模型的程度，不是事实保证。
+\begin{frame}[t]{Confidence：82\% 不是答案}
+\small
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.30\textwidth}
+\centering
+\includegraphics[width=0.82\linewidth,height=2.85cm,keepaspectratio]{assets/l3_confidence_gauge.png}
+\par\vspace{0.02cm}
+\scriptsize 把握程度的视觉比喻
+\end{column}
+\begin{column}{0.63\textwidth}
+\begin{tikzpicture}[x=0.90cm,y=0.75cm]
+\foreach \y/\lab/\val/\col in {2.4/Plastic bottle/82/Teal,1.35/Plastic bag/10/DeepBlue,0.3/Fishing net/8/Accent}{%
+  \node[anchor=east] at (0,\y) {\lab};
+  \fill[\col!20] (0.2,\y-0.18) rectangle (5.0,\y+0.18);
+  \fill[\col] (0.2,\y-0.18) rectangle ({0.2+4.8*\val/100},\y+0.18);
+  \node[anchor=west] at (5.2,\y) {\val\%};
+}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{0.03cm}
+\askbox{正确理解}{模型当前的把握程度；光线、角度、遮挡和数据都会影响它。}
+\vspace{0.05cm}
+\footnotesize\textbf{项目提醒：}先看图片质量，再看置信度。\\[-1mm]
+危险渔网不能只靠一个百分比；还要人工复核。
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；让学生把连续数值和类别分开。
+\begin{frame}[t]{Regression：模型回答“一个连续数字可能是多少？”}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.42\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=3.65cm,keepaspectratio]{assets/l3_linear_regression.png}
+\par\vspace{0.02cm}
+\scriptsize 点 = 历史观察；线 = 数据中的大致趋势。
+\end{column}
+\begin{column}{0.54\textwidth}
+\begin{center}
+\begin{tikzpicture}[node distance=0.28cm]
+\node[flowaccent,minimum width=1.85cm,minimum height=0.68cm,font=\footnotesize] (input) {输入\\历史观察};
+\node[flowteal,right=of input,minimum width=1.85cm,minimum height=0.68cm,font=\footnotesize] (pattern) {寻找大致规律};
+\node[flow,right=of pattern,minimum width=1.85cm,minimum height=0.68cm,font=\footnotesize] (number) {输出\\一个数字};
+\draw[arrow] (input.east)--(pattern.west);
+\draw[arrow] (pattern.east)--(number.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.16cm}
+\begin{itemize}
+\item 明天海滩可能有多少公斤垃圾？
+\item 某区域垃圾重量可能是多少？
+\item 海水温度可能是多少？
+\item 植物高度或房价可能是多少？
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；请学生先举手分类，再揭示答案。
+\begin{frame}[t]{互动判断：Classification 还是 Regression？}
+\small
+\footnotesize
+\begin{tabularx}{\textwidth}{B{6.2cm}Y}
+\toprule
+问题 & 答案 \\
+预测照片是不是塑料瓶 & Classification：两个类别。\\
+预测一片海滩今天有多少公斤垃圾 & Regression：一个连续数值。\\
+预测垃圾属于哪一类 & Classification：类别名称。\\
+预测海水温度 & Regression：一个数字。\\
+\bottomrule
+\end{tabularx}
+\vspace{0.01cm}
+\footnotesize\textbf{记忆钩子：}类别 = Classification；连续数值 = Regression。
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；让学生把 20 张卡片物理分成三叠。
+\begin{frame}[t]{训练集、验证集、测试集：三叠卡片各有工作}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flowaccent] (train) {Training Set\\训练集\\学习规律};
+\node[flowteal,right=of train] (valid) {Validation Set\\验证集\\调整选择};
+\node[flow,right=of valid] (test) {Test Set\\测试集\\最后考试};
+\draw[arrow] (train)--(valid)--(test);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+\item 训练集：模型可以反复看。
+\item 验证集：帮助我们选择设置，但也不要无限偷看。
+\item 测试集：最后才打开，用来检查“没见过的新题”。
+\end{itemize}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；用考试类比解释为什么测试集要保密。
+\begin{frame}[t]{为什么一定要用“没见过的数据”考试？}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\tealbox{像背答案}{如果学生只背练习册原题，练习分数很高；换一种问法，可能不会。}
+\end{column}
+\begin{column}{0.47\textwidth}
+\askbox{模型也一样}{如果模型反复看测试图片，最后的准确率就不再是公平考试。}
+\end{column}
+\end{columns}
+\vspace{0.4cm}
+\textbf{项目问题：}我们想知道的是模型能不能处理一张新的海滩照片，而不是它能不能记住训练照片。
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；用“蓝色背景瓶子”故事让学生说出过拟合线索。
+\begin{frame}[t]{Overfitting：练习题满分，新题却不会}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+\node[flowaccent] (train) {训练照片\\晴天、蓝水、瓶子};
+\node[flowteal,right=of train] (model) {模型记住\\背景和细节};
+\node[flow,right=of model] (new) {新照片\\阴天、被海草遮挡};
+\draw[arrow] (train)--(model)--(new);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\askbox{解决思路}{收集更多样的角度、天气、地点和遮挡；保留独立测试集；检查错误例子，而不只看一个总分。}
+\end{frame}
+
+% TEACHER NOTE: 建议 3 分钟；强调欠拟合是连练习题也抓不住。
+\begin{frame}[t]{Underfitting：规律太简单，连练习题也分不清}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\begin{tikzpicture}
+\node[flowaccent,minimum width=4.5cm] (rule) {“所有东西都叫垃圾”};
+\node[flow,below=0.55cm of rule,minimum width=4.5cm] {瓶子、塑料袋、渔网都分不出来};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\textbf{可能原因：}
+\begin{itemize}
+\item 任务太难但方法太简单；
+\item 特征不够有用；
+\item 数据或标签没有说清楚。
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；用 10 张卡片让学生手算 8/10。
+\begin{frame}[t]{Accuracy：预测正确的比例}
+\begin{center}
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\foreach \i in {0,...,9}{\fill[Teal!70] (\i,0) rectangle +(0.4,0.4);}
+\foreach \i in {0,...,1}{\fill[Accent!70] ({\i+8},0) rectangle +(0.4,0.4);}
+\node[anchor=west] at (0,0.75) {8 个预测正确，2 个预测错误};
+\end{tikzpicture}
+\end{center}
+\vspace{0.25cm}
+\[\text{Accuracy} = \frac{\text{预测正确的数量}}{\text{全部预测数量}}\]
+\askbox{别只看一个数字}{如果渔网非常少，模型把所有图片都说成“其他”，准确率可能看起来不错，但它仍然漏掉了重要垃圾。}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；读表格时先说真实类别，再看预测类别。
+\begin{frame}[t]{模型犯错：错误模式比一句“错了”更有用}
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{B{3.6cm}Y Y}
+\toprule
+ & 预测：垃圾 & 预测：背景 \\
+\midrule
+真实：垃圾 & 找到了（正确） & 漏掉了（漏检）\\
+真实：背景 & 误报 & 找对了（正确）\\
+\bottomrule
+\end{tabularx}
+\vspace{0.08cm}
+\askbox{课堂追问}{保护海龟时，漏掉一张渔网和多报一张泡沫，后果一定一样吗？所以评价模型时要看任务和错误代价。}
+\end{minipage}
+\end{center}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；让学生分别指出数据、标签、场景问题。
+\begin{frame}[t]{Garbage In, Garbage Out：坏输入不会变成好答案}
+\begin{center}
+\begin{tikzpicture}[node distance=0.8cm]
+\node[flowaccent] (in) {数据质量\\缺少渔网、标签不一致};
+\node[flowteal,right=of in] (model) {模型\\学习规律};
+\node[flow,right=of model] (out) {输出\\看起来很自信，但可能错};
+\draw[arrow] (in)--(model)--(out);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+\item 数据里没有的类别，模型不能凭空保证会识别。
+\item 只在晴天拍照，可能把天气当成类别线索。
+\item 标签不一致，模型会学到互相矛盾的答案。
+\item 数据越多不等于越好；代表性和准确标注也重要。
+\end{itemize}
+\end{frame}
+
+% TEACHER NOTE: 建议 3 分钟；用一句话过渡到 RL：这里不再给每张卡片正确答案。
+\begin{frame}[t]{换一个故事：机器人不是在猜类别，而是在做连续选择}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.53\textwidth}
+\textbf{海龟清洁机器人要做什么？}
+\begin{itemize}
+\item 从海滩入口走到垃圾所在位置；
+\item 每一步可以上、下、左、右；
+\item 它不会提前得到“每一步的标准答案”；
+\item 走完后根据奖励或惩罚调整下一次行为。
+\end{itemize}
+\end{column}
+\begin{column}{0.41\textwidth}
+\askbox{这不是分类题}{问题变成了“现在该做哪一个动作？”}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 6 分钟；学生先自己走一遍，再公布分数规则。
+\begin{frame}[t]{强化学习迷宫：先让全班扮演 Agent}
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textcolor{Teal}{入口} &  & \textcolor{WarmGray}{墙} &  \\
+\hline
+ & \textcolor{WarmGray}{墙} &  &  \\
+\hline
+ &  & \textcolor{WarmGray}{危险区} &  \\
+\hline
+ &  &  & \textcolor{Accent}{垃圾 +10} \\
+\hline
+\end{tabular}
+\end{center}
+\vspace{0.12cm}
+\begin{center}\textbf{每次可以选择：上、下、左、右。}\end{center}
+\askbox{奖惩规则}{走对一步 +1；捡到垃圾 +10；撞墙 -5；走进危险区 -10；每多走一步 -0.1。}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；让学生说出每个词，不从术语表直接讲。
+\begin{frame}[t]{从故事中引出六个词}
+\small
+\begin{tabularx}{\textwidth}{B{3.0cm}Y Y}
+\toprule
+故事里的东西 & 术语 & 一句话理解 \\
+机器人 & Agent & 做决定、采取行动的行动者。\\
+迷宫和海滩 & Environment & Agent 所处的世界。\\
+当前位置和障碍 & State & Agent 当前看到的情况。\\
+上下左右 & Action & Agent 可以选择的动作。\\
+加分或扣分 & Reward & 行动之后收到的反馈。\\
+走迷宫的习惯 & Policy & 在不同状态下选择动作的策略。\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；把一轮完整尝试标成 episode。
+\begin{frame}[t]{强化学习的循环：尝试、反馈、调整、再尝试}
+\begin{center}
+\begin{tikzpicture}[node distance=0.65cm]
+\node[flowaccent] (state) {State\\现在在哪里？};
+\node[flowteal,right=of state] (action) {Action\\选哪一步？};
+\node[flow,right=of action] (reward) {Reward\\得到多少分？};
+\draw[arrow] (state)--(action)--(reward);
+\draw[arrow] (reward) to[bend right=35] node[below]{调整策略} (state);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\textbf{Episode} 是从开始到结束的一整轮尝试。很多轮之后，Agent 逐渐发现哪种策略能得到更多总奖励。
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；比较两个动作序列的总分。
+\begin{frame}[t]{同样到达终点，路线也可能有好坏}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\tealbox{路线 A}{↑ ↑ → →\\\smallskip
+撞墙一次：-5\\捡到垃圾：+10\\总奖励较低}
+\end{column}
+\begin{column}{0.47\textwidth}
+\askbox{路线 B}{→ → ↑ ↑\\\smallskip
+没有危险区\\每步 +1，捡垃圾 +10\\总奖励较高}
+\end{column}
+\end{columns}
+\vspace{0.35cm}
+强化学习不只是“到没到终点”，还要把奖励规则看清楚：快、安全、少绕路、少耗电，可能都要放进目标。
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；给出“左边小奖/右边未知”的投票。
+\begin{frame}[t]{Exploration vs Exploitation：继续走熟路，还是试试新路？}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=1.1cm]
+\node[flow] (robot) {机器人\\已经在这里};
+\node[flowteal,above right=0.45cm and 0.95cm of robot] (known) {左边熟路\\已知 +5};
+\node[flowaccent,below right=0.45cm and 0.95cm of robot] (new) {右边新路\\可能 +8 或 0};
+\draw[arrow] (robot)--(known);
+\draw[arrow] (robot)--(new);
+\end{tikzpicture}
+\end{center}
+\vspace{0cm}
+\footnotesize
+\textbf{探索 Exploration：}尝试没走过的动作，寻找更好路线。\\[1mm]
+\textbf{利用 Exploitation：}继续使用已经知道有效的动作。
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；让学生说出二者最大区别。
+\begin{frame}[t]{监督学习 vs 强化学习：答案什么时候出现？}
+\small
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{B{3.2cm}Y Y}
+\toprule
+ & \shortstack[l]{\textbf{Supervised Learning}\\[-1mm]\textbf{监督学习}} & \shortstack[l]{\textbf{Reinforcement Learning}\\[-1mm]\textbf{强化学习}} \\
+\midrule
+学习材料 & 带答案的练习题。 & 状态、动作和奖励。\\
+每一步答案 & 有标签可以对照。 & 不直接告诉每一步答案。\\
+目标 & 预测类别或数值。 & 在连续选择中得到更多奖励。\\
+海龟项目 & 识别塑料瓶照片。 & 规划机器人路线。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{0.03cm}
+\textbf{一句话区分：}监督学习给例题和答案；强化学习给行动后的反馈。
+\end{frame}
+
+% TEACHER NOTE: 建议 3 分钟；明确后续图像识别主要不是 RL。
+\begin{frame}[t]{把强化学习放回正确的位置}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.45\textwidth}
+\textbf{更适合强化学习的任务}
+\begin{itemize}
+\item 机器人控制；
+\item 路径规划；
+\item 自动驾驶中的连续决策；
+\item 在模拟环境中学习行动策略。
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\tealbox{本项目的后续图像识别}{主要使用 Computer Vision + Supervised Learning 或 Pre-trained Models。\\[1mm]
+垃圾照片分类不是“只要有 AI 就是强化学习”。}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；展示课程文件夹而非逐条安装命令。
+\begin{frame}[t]{工具配置：让想法可以真的运行}
+\begin{center}
+\begin{tikzpicture}[node distance=0.48cm]
+\node[flowaccent] (python) {Python};
+\node[flowteal,right=of python] (jupyter) {JupyterLab};
+\node[flow,right=of jupyter] (data) {Pandas\\NumPy\\Matplotlib};
+\node[flowteal,right=of data] (notebook) {Notebook\\逐格实验};
+\draw[arrow] (python)--(jupyter)--(data)--(notebook);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+\item 今天的目标不是安装所有 AI 框架，而是能打开 Notebook、运行一格、看懂输出。
+\item OpenCV 之类的可选包失败时，不应阻塞基础 Python、数据和图表练习。
+\item 遇到错误，先记录 Python 版本、当前文件夹、完整报错和输入文件是否存在。
+\end{itemize}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；全班一起运行一个最小单元。
+\begin{frame}[t]{现在打开 Notebook：先运行最小实验}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}
+\begin{enumerate}
+\item 打开 `05\_Notebook/hello\_ai.ipynb` 或环境检查 Notebook。
+\item 确认选择了课程 Python 内核。
+\item 从第一格顺序运行。
+\item 修改一个简单数字，再运行一次。
+\end{enumerate}
+\end{column}
+\begin{column}{0.39\textwidth}
+\askbox{运行前先预测}{这一格会输出什么？如果把数字 3 改成 8，会发生什么？}
+\end{column}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；用左右两列分清环境错误和模型错误。
+\begin{frame}[t]{两种“出错”不是一回事}
+\begin{tabularx}{\textwidth}{B{3.2cm}Y Y}
+\toprule
+现象 & 先检查什么 & 例子 \\
+程序/环境错误 & 内核、包、文件路径、拼写和完整 Traceback。 & 找不到 CSV；`ModuleNotFoundError`。\\
+模型预测错误 & 图片质量、标签、训练数据、测试场景和评价指标。 & 程序正常运行，却把渔网认成塑料袋。\\
+\bottomrule
+\end{tabularx}
+\vspace{0.35cm}
+\textbf{排错习惯：}不要只说“坏了”，要说“我在哪里运行、哪一格出错、最后三行报错是什么”。
+\end{frame}
+
+% TEACHER NOTE: 建议 4 分钟；让学生用一句话说清这条流水线的检查点。
+\begin{frame}[t]{Lesson 3 与“拯救海龟”项目}
+\small
+\begin{center}
+\begin{tikzpicture}[node distance=0.24cm]
+\node[flowaccent,minimum width=2.3cm,minimum height=0.72cm] (photo) {照片};
+\node[flowteal,right=of photo,minimum width=2.3cm,minimum height=0.72cm] (quality) {检查质量};
+\node[flow,right=of quality,minimum width=2.3cm,minimum height=0.72cm] (model) {视觉模型};
+\node[flowteal,right=of model,minimum width=2.3cm,minimum height=0.72cm] (result) {类别\\位置\\数量};
+\node[flowaccent,right=of result,minimum width=2.3cm,minimum height=0.72cm] (human) {人类复核\\行动};
+\draw[arrow] (photo.east)--(quality.west);
+\draw[arrow] (quality.east)--(model.west);
+\draw[arrow] (model.east)--(result.west);
+\draw[arrow] (result.east)--(human.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{center}
+\begin{minipage}{0.80\textwidth}
+\centering
+{\large\bfseries\color{DeepBlue}核心：}数据决定学习材料；模型输出需要测试。\par
+\vspace{0.16cm}
+{\large 强化学习用于连续决策；行动还要人工检查。}
+\end{minipage}
+\end{center}
+\end{frame}
+
+% TEACHER NOTE: 建议 5 分钟；学生独立写，再两人互相检查。
+\begin{frame}[t]{Exit Ticket：不用背定义，也能说清楚}
+\begin{enumerate}
+\item 用海洋垃圾例子解释 sample、feature、label。
+\item Classification 和 Regression 的答案分别是什么？
+\item 为什么模型需要“没见过的数据”考试？
+\item 用一句话解释 overfitting 或 Garbage In, Garbage Out。
+\item 在迷宫中，Agent、Action、Reward 各是什么？
+\item 后续垃圾照片识别为什么主要不是强化学习？
+\end{enumerate}
+\askbox{带走一句话}{先问清楚任务要输出什么，再问数据是否可靠、模型是否经过公平测试。}
+\end{frame}
+
+% TEACHER NOTE: 建议 2 分钟；告诉学生参考资料可供教师核词，不要求背诵。
+\begin{frame}[t]{参考资料与下一步}
+\small
+\begin{itemize}
+\item Google for Developers. Machine Learning Glossary.
+\item Mitchell, T. M. (1997). \textit{Machine Learning}.
+\item Sutton, R. S. and Barto, A. G. (2018). \textit{Reinforcement Learning: An Introduction}, 2nd ed.
+\item NOAA Marine Debris Monitoring and Assessment Project Shoreline Survey Guide.
+\item 本课项目资料：`01\_资料/ml\_rl\_concept\_cards.md` 与 `04\_课堂活动/lesson03\_activity\_pack.md`。
+\end{itemize}
+\vspace{0.3cm}
+\textbf{下一节：}我们把“数据”真正读进 Notebook，先从平均数和图表开始，再让数字帮助我们提出清理问题。
+\source{详细链接与版本信息见 `lesson03\_slides\_zh\_references.bib`。}
+\end{frame}
+
+\end{document}

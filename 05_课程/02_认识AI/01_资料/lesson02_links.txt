@@ -1,0 +1,166 @@
+第二节课资料链接清单
+研究与访问日期：2026-08-04
+
+------------------------------------------------------------
+资料名称：Day of AI Teacher Resources
+机构：MIT RAISE / Day of AI
+链接：https://dayofai.org/teachers/
+访问日期：2026-08-04
+建议使用位置：Slide 2、3、25、28、31、36、42、45；课堂活动设计参考
+可参考内容：免费、开放的 K–12 AI 课程；动手活动；AI 伦理、偏差、隐私与社会影响
+下载状态：未下载整套课程；保留网页链接
+版权或使用备注：使用课程结构启发，不复制课程正文或图片；使用前查看网站当前许可
+------------------------------------------------------------
+资料名称：AI Discoveries
+机构：Code.org
+链接：https://code.org/en-US/curriculum/artificial-intelligence-discoveries
+访问日期：2026-08-04
+建议使用位置：Slide 2、4、5、14、19、21、28
+可参考内容：适合六至八年级初学者的 AI 素养与实践课程
+下载状态：网页链接
+版权或使用备注：不将网页截图作为核心素材；如需课堂演示，教师课前检查网络和页面授权
+------------------------------------------------------------
+资料名称：Teachable Machine
+机构：Google Creative Lab
+链接：https://teachablemachine.withgoogle.com/
+访问日期：2026-08-04
+建议使用位置：Slide 14 或 Slide 28 可选演示
+可参考内容：无需编程即可用图片、声音或姿势体验“给例子—训练—测试”
+下载状态：网页链接；没有嵌入视频或截图
+版权或使用备注：不作为离线主课依赖；公开演示前确认网页可访问性和当前条款
+------------------------------------------------------------
+资料名称：Five Big Ideas in AI Poster
+机构：AI4K12 Initiative
+链接：https://ai4k12.org/wp-content/uploads/2021/01/AI4K12_Five_Big_Ideas_Poster-1.pdf
+访问日期：2026-08-04
+建议使用位置：Slide 2、13、15、19、32、40
+可参考内容：感知、学习、表示与推理、自然交互、社会影响五大理念
+下载状态：已下载至 01_资料/官方资料/AI4K12_Five_Big_Ideas_Poster.pdf
+版权或使用备注：海报标注 CC BY-NC-SA 4.0；当前课件未直接截取海报图
+------------------------------------------------------------
+资料名称：Machine Learning Glossary
+机构：Google for Developers
+链接：https://developers.google.com/machine-learning/glossary
+访问日期：2026-08-04
+建议使用位置：Slide 6–8、13–14、22–33、37–39
+可参考内容：机器学习、深度学习、token、context、prompt、RAG 等术语核查
+下载状态：网页链接
+版权或使用备注：网页动态更新；课件按访问日期记录，不把访问日期当作发表年份
+------------------------------------------------------------
+资料名称：LLMs / Transformers
+机构：Google for Developers
+链接：https://developers.google.com/machine-learning/crash-course/llm/transformers
+访问日期：2026-08-04
+建议使用位置：Slide 11、22、23、24
+可参考内容：token、context、Transformer 和预测下一个 token 的入门解释
+下载状态：网页链接
+版权或使用备注：只吸收概念，不复制页面插图
+------------------------------------------------------------
+资料名称：Computing Machinery and Intelligence
+机构：Alan M. Turing / Mind
+链接：https://doi.org/10.1093/mind/LIX.236.433
+访问日期：2026-08-04
+建议使用位置：Slide 9
+可参考内容：机器能思考吗？；模仿游戏/图灵测试的历史问题
+下载状态：DOI链接
+版权或使用备注：课件采用短摘要式转述，不复制长段落
+------------------------------------------------------------
+资料名称：File:Alan Turing (1951).jpg
+机构：Wikimedia Commons
+链接：https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg
+访问日期：2026-08-04
+建议使用位置：Slide 9
+可参考内容：Alan Turing 1951 照片
+下载状态：已下载至 02_素材/图片/alan_turing_1951.jpg
+版权或使用备注：Wikimedia 页面标注公共领域；来源和状态已写入 assets_manifest.csv
+------------------------------------------------------------
+资料名称：A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence
+机构：McCarthy, Minsky, Rochester and Shannon / AI Magazine
+链接：https://doi.org/10.1609/aimag.v27i4.1904
+访问日期：2026-08-04
+建议使用位置：Slide 11
+可参考内容：1955 原提案及“artificial intelligence”历史语境
+下载状态：DOI链接
+版权或使用备注：课件区分原提案日期和 2006 重印版本
+------------------------------------------------------------
+资料名称：Deep Learning
+机构：LeCun, Bengio and Hinton / Nature
+链接：https://doi.org/10.1038/nature14539
+访问日期：2026-08-04
+建议使用位置：Slide 11、13、14
+可参考内容：深度学习的历史位置和能力范围
+下载状态：DOI链接
+版权或使用备注：不直接复制论文图表
+------------------------------------------------------------
+资料名称：Mastering the Game of Go with Deep Neural Networks and Tree Search
+机构：Silver et al. / Nature
+链接：https://doi.org/10.1038/nature16961
+访问日期：2026-08-04
+建议使用位置：Slide 11
+可参考内容：AlphaGo 代表性案例
+下载状态：DOI链接
+版权或使用备注：未下载比赛照片；课堂用文字和原创流程图讲解
+------------------------------------------------------------
+资料名称：Attention Is All You Need
+机构：Vaswani et al.
+链接：https://arxiv.org/abs/1706.03762
+访问日期：2026-08-04
+建议使用位置：Slide 11、17、22–24
+可参考内容：Transformer 的历史与注意力概念
+下载状态：arXiv链接
+版权或使用备注：课件使用原创示意，不重绘论文 Figure 1
+------------------------------------------------------------
+资料名称：Language Models are Few-Shot Learners
+机构：Brown et al. / NeurIPS
+链接：https://papers.nips.cc/paper/2020/hash/1457c0d6bfcb4967418bfb8ac142f64a-Abstract.html
+访问日期：2026-08-04
+建议使用位置：Slide 11、22
+可参考内容：大语言模型时代的代表性研究
+下载状态：网页链接
+版权或使用备注：只用于历史和概念定位
+------------------------------------------------------------
+资料名称：Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks
+机构：Lewis et al. / NeurIPS
+链接：https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html
+访问日期：2026-08-04
+建议使用位置：Slide 33
+可参考内容：RAG 的“先检索、再生成”直观结构
+下载状态：网页链接
+版权或使用备注：不复制论文图表；课件强调 RAG 仍需要来源核查
+------------------------------------------------------------
+资料名称：Building Effective AI Agents
+机构：Anthropic
+链接：https://www.anthropic.com/engineering/building-effective-agents
+访问日期：2026-08-04
+建议使用位置：Slide 34–36
+可参考内容：workflow 与 agent、工具和连续步骤
+下载状态：网页链接
+版权或使用备注：用自己的海龟项目流程重新表达；不复制网页图片
+------------------------------------------------------------
+资料名称：Why Language Models Hallucinate
+机构：OpenAI
+链接：https://openai.com/index/why-language-models-hallucinate/
+访问日期：2026-08-04
+建议使用位置：Slide 30–32、39
+可参考内容：流畅语言模型可能生成似是而非的内容；验证比“听起来像”重要
+下载状态：网页链接
+版权或使用备注：使用概念性转述，不复制长文
+------------------------------------------------------------
+资料名称：Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+机构：National Institute of Standards and Technology
+链接：https://doi.org/10.6028/NIST.AI.100-1
+访问日期：2026-08-04
+建议使用位置：Slide 32、39–41
+可参考内容：风险识别、评估、管理、人类监督
+下载状态：已下载至 01_资料/官方资料/NIST_AI_RMF_1.0.pdf
+版权或使用备注：官方报告；课件仅作教学性概括
+------------------------------------------------------------
+资料名称：Guidance for Generative AI in Education and Research
+机构：UNESCO
+链接：https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research
+访问日期：2026-08-04
+建议使用位置：Slide 39–42
+可参考内容：隐私、年龄适宜性、安全、公平、有意义使用和人类责任
+下载状态：网页链接
+版权或使用备注：教师课前检查网页当前版本
+------------------------------------------------------------

@@ -1,0 +1,186 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\input{../../../../06_教师公共资源/教学模板/report_en_preamble.tex}
+\title{\Huge\color{OceanBlue}Understanding Artificial Intelligence\\[0.3em]\Large From Rule-Based Programs to Multimodal Tools}
+\author{Detailed teaching report · Lesson 2}
+\date{2026 edition · for students finishing primary school}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}Understand first; use second. Verify first; trust second.
+\end{center}
+
+\begin{learningbox}
+No mathematical derivation or complex model building is required. Students build an AI map from familiar examples: ordinary programs, symbolic AI, expert systems, machine learning, neural networks, deep learning, computer vision, natural-language processing, generative AI, large language models, and multimodal models. They then use light prompt activities to understand context, tokens, hallucinations, RAG, agents, and tool calling, and connect safety, privacy, bias, fairness, copyright, and verification back to the marine-debris project.
+\end{learningbox}
+
+\section*{Lesson route and rhythm}
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.5cm}Y}
+\toprule
+Time & Segment & Guiding question\\
+\midrule
+0--12 min & AI in daily life & What are phone unlock, navigation, and recommendations doing?\\
+12--30 min & A short history & What differs between “thinking like a person” and learning from data?\\
+30--50 min & The AI map & How do rules, learning, vision, language, and generation connect?\\
+50--68 min & Prompt lab & What changes when we rewrite the same question?\\
+68--88 min & Model errors & Where are the evidence gaps and hallucination risks?\\
+88--105 min & Agents and tools & How can a beach survey become small observable steps?\\
+105--115 min & Safety and responsibility & What should never be entered, and who checks?\\
+115--120 min & Exit ticket & What can AI do, not do, and how will I verify it?\\
+\bottomrule
+\end{tabularx}
+
+\section{What is artificial intelligence?}
+“Artificial intelligence” is not one machine. It is a family of methods that lets computing systems perform tasks such as perception, prediction, decision-making, language processing, or content generation. A face-unlock system turns camera input into features and compares them with an enrolled identity. Navigation combines location, roads, and traffic data to suggest a route. A recommender predicts what a person may enjoy. The common feature is not that these systems are “human”; it is that they transform inputs into outputs for a defined task.
+
+\subsection{AI and ordinary programs}
+An ordinary program can still be useful and clever. “If the temperature is above 30 degrees, turn on the fan” is a fixed rule. It does not rewrite the rule simply because it saw 100,000 weather photographs. A machine-learning system generally adjusts parameters from examples to learn a pattern between inputs and outputs. Real products often combine both: engineers control the workflow with code, while a model handles a prediction or recognition step.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.2cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=4.1cm,minimum height=0.9cm},arrow/.style={-{Latex},very thick,draw=Coral}]
+\node[box] (rulein) {Input: temperature};
+\node[box,right=of rulein] (rule) {Human-written\\rules};
+\node[box,right=of rule] (ruleout) {Output: on/off};
+\draw[arrow] (rulein)--(rule)--(ruleout);
+\node[box,below=1.2cm of rulein] (datain) {Input: many\\labeled images};
+\node[box,right=of datain] (learn) {Training: adjust\\patterns from examples};
+\node[box,right=of learn] (pred) {Output: predicted class\\and confidence};
+\draw[arrow] (datain)--(learn)--(pred);
+\end{tikzpicture}
+\end{center}
+
+\begin{activitybox}
+\textbf{Is it AI? (8 minutes).} Label “calculator, litter camera, timed traffic light, face unlock, search box, driver-assistance system, washing-machine timer” as “fixed rule,” “may use AI,” or “need more information.” The aim is not to guess a brand; ask whether the system learns from data or predicts from complex input.
+\end{activitybox}
+
+\section{From early ideas to current AI}
+\begin{tabularx}{\textwidth}{p{2.4cm}p{4.1cm}Y}
+\toprule
+Period/event & Key idea & Link to this project\\
+\midrule
+1950 & Turing discussed machine intelligence through an observable conversation test\cite{turing1950computing}. & We also need observable tests, not a feeling that a model is clever.\\
+1956 & The Dartmouth proposal made artificial intelligence a clear research program\cite{mccarthy2006dartmouth}. & AI is a collection of methods, not a magic button.\\
+Symbolic period & Represent knowledge with symbols, logic, and rules. & “If a net-like pattern appears, flag possible fishing gear” is inspectable but brittle.\\
+Expert systems & Store expert rules and use an inference engine. & Rules can be audited but cannot cover every murky underwater scene.\\
+Machine learning & Learn patterns from labeled or unlabeled data. & Marine-debris images need useful labels and representative quality.\\
+Deep learning & Multi-layer neural networks improved vision, speech, and language tasks\cite{lecun2015deep}. & More complex patterns become possible, but data bias remains.\\
+2017 Transformer & Attention mechanisms model relationships in sequences\cite{vaswani2017attention}. & A foundation for modern language and multimodal systems.\\
+Recent generative AI & Generate text, images, audio, or code from context. & Fluent output is not the same as correct output.\\
+\bottomrule
+\end{tabularx}
+
+\section{The AI map}
+\subsection{From machine learning to deep learning}
+Machine learning is a large umbrella. Supervised learning uses labeled examples, such as an image paired with “plastic bottle.” Unsupervised learning looks for groups or structure, such as clusters of visually similar debris. Reinforcement learning improves a policy through actions and rewards; it will be explored in Lesson 3. A \keyterm{neural network} connects many simple computational units. \keyterm{Deep learning} usually refers to neural-network methods with many layers. Deep learning is part of machine learning; neither term is a synonym for all AI.
+
+\subsection{Computer vision and natural-language processing}
+\keyterm{Computer vision} processes images or video. Classification asks what is in an image; object detection asks where several objects are; segmentation asks which pixels belong to a target. The final project is closest to detection, counting, and visualization. \keyterm{Natural-language processing (NLP)} works with text and speech, including translation, summarization, question answering, classification, and dialogue.
+
+\subsection{Transformers, generative AI, LLMs, and multimodality}
+A Transformer is a neural architecture that uses attention to calculate relationships in context\cite{vaswani2017attention}. \keyterm{Generative AI} produces new text, images, sound, or code. A \keyterm{large language model (LLM)} mainly processes text tokens and learns statistical regularities in language. A multimodal model combines text, images, audio, or video in one task, such as answering a question about a photograph.
+
+One essential caution: a model generates a plausible continuation; that does not mean it has human experience, intent, or guaranteed factual memory. For conservation status, health, law, accounts, and personal data, return to reliable sources and human judgment.
+
+\section{Hot terms, unpacked}
+\begin{tabularx}{\textwidth}{p{3.0cm}Y}
+\toprule
+Term & Beginner-friendly explanation and marine-project example\\
+\midrule
+Prompt & An instruction containing a task, question, format, and limits. Example: “Sort these 20 images, list the class, and mark uncertain cases.”\\
+Prompt engineering & Make prompts executable with role, context, task, format, examples, and checks; it is not a magic spell.\\
+Context & Information currently visible to the model: the question, dialogue, files, or retrieved passages.\\
+Token & A unit used by a model to process text; it is not always one character, word, or byte.\\
+Hallucination & Fluent output without factual support, invented citations, or overly certain language. OpenAI describes this as a reliability problem that needs measurement and reduction\cite{openai_hallucinations_2025}.\\
+RAG & Retrieval-Augmented Generation: retrieve from specified sources, generate from the results, and keep the citations\cite{lewis2020rag}.\\
+Agent & A goal-oriented system that observes, plans, chooses actions, calls tools, and checks results; it is not every chatbot.\\
+Tool use/tool calling & The model requests an external tool to search, calculate, read a file, or call an API; tool output still needs checking.\\
+Vibe coding & An informal term for rapidly generating code with natural-language AI collaboration; run, read, test, and protect data.\\
+AI-assisted programming & AI helps explain errors, draft examples, or add tests; humans own requirements, review, copyright, and safety.\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{Prompt comparison (12 minutes).} Start with “Help me make a marine-debris project.” Then try: “You are a primary-school science assistant. Create five observation questions for a beach-photo classification activity, each under 20 words. Do not invent statistics; finish with a list of items a teacher must verify.” Compare goal, format, boundaries, and checkability.
+\end{activitybox}
+
+\section{Why AI can be wrong}
+\subsection{Three common causes}
+\begin{enumerate}
+\item The training data or current context does not contain enough information, yet the model still needs to produce a coherent response.
+\item The task is ambiguous, so the model chooses one of several reasonable interpretations. This is a task-level error, not a computer crash.
+\item Data, prompts, retrieved sources, or tool results contain bias, old content, noise, or permission limits.
+\end{enumerate}
+
+\begin{evidencebox}
+\textbf{Four verification questions:} What is the source? Does it support this exact sentence? Do the date and region apply? Can an independent reliable source cross-check it? For turtle status, return to IUCN species and population pages rather than trusting a generated paragraph.
+\end{evidencebox}
+
+\begin{activitybox}
+\textbf{Error detective (10 minutes).} Give groups a plausible AI answer containing an invented paper, a sentence that turns a global status into every regional status, a number without a unit, and a conclusion that cannot be inferred from a photograph. Mark “supported,” “needs checking,” or “should not be claimed,” then rewrite one sentence with a proper boundary.
+\end{activitybox}
+
+\section{Agents: decompose the large task}
+A beach-survey Agent can be described as:
+\begin{center}
+\begin{tikzpicture}[node distance=0.9cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=2.9cm,minimum height=0.7cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (observe) {Observe: read image,\\time, and place};
+\node[box,right=of observe] (plan) {Plan: choose\\the next action};
+\node[box,right=of plan] (tool) {Tool: call classifier\\or statistics code};
+\node[box,right=of tool] (check) {Check: sample images\\and anomalies};
+\node[box,below=of check] (report) {Report: chart,\\uncertainty, advice};
+\draw[arrow] (observe)--(plan)--(tool)--(check)--(report);
+\draw[arrow] (check.south) to[bend left=45] (observe.south);
+\end{tikzpicture}
+\end{center}
+
+\begin{activitybox}
+\textbf{Design a small Agent (12 minutes).} Write a card for a “beach observer”: goal, observable input, callable tool, tool output, a step requiring human confirmation, and a failure response. “Automatically do everything” is not a tool; every tool needs a concrete input and output.
+\end{activitybox}
+
+\section{AI safety, privacy, fairness, and copyright}
+\begin{itemize}
+\item \keyterm{Privacy and personal information:} Do not paste names, addresses, contact details, faces, internal school records, or passwords into an unfamiliar tool. The NIST AI RMF connects risk management with trustworthy, explainable, privacy-enhancing, and fair systems\cite{nist_ai_rmf_2023}.
+\item \keyterm{Bias and fairness:} If training images come only from clear shallow water, a model may miss debris in dark or turbid water. If classes are imbalanced, overall accuracy can hide poor performance on a small class.
+\item \keyterm{Copyright and licenses:} Finding an image does not mean copying is allowed. Record author, URL, license, and intended use; prefer public-domain, open-license, or explicitly permitted materials.
+\item \keyterm{Safety boundaries:} AI can brainstorm and draft, but it should not independently decide rescue, law enforcement, medical, or environmental policy. People check facts, impact, and permission.
+\end{itemize}
+
+\section{Put AI back into the turtle project}
+\begin{tabularx}{\textwidth}{p{3.2cm}p{4.2cm}Y}
+\toprule
+Project question & What AI may help with & What people must check\\
+Is debris in the image? & Detection or image classification & Misses and false alarms from turbidity, occlusion, and similar backgrounds\\
+Which class is common? & Counts, prediction, and charts & Whether the sample represents the whole beach and labels are consistent\\
+Where should we act first? & Maps, hotspots, and risk ranking & Cost, animal passage, local community, and safety\\
+How should we advise the public? & Multiple communication drafts & Source, tone, copyright, and feasibility\\
+\bottomrule
+\end{tabularx}
+
+\section*{Exit ticket}
+Ask students to answer in no more than 80 words:
+\begin{enumerate}
+\item What is one difference between AI and a fixed-rule program?
+\item How can a prompt become clearer?
+\item How would you check an AI-generated marine-debris number?
+\item What responsibility can AI not take from you?
+\end{enumerate}
+
+\begin{teacherbox}
+The aim is a useful-but-not-blind relationship with AI. Do not end with “AI is dangerous,” and do not motivate with “AI can do everything.” Let students see that a clear task, context, suitable tool, and human review are all necessary.
+\end{teacherbox}
+
+\section*{Teacher checklist}
+\begin{itemize}
+\item Students distinguish rule-based programs, machine learning, deep learning, generative AI, and agents.
+\item Students explain prompt, context, token, hallucination, RAG, and tool calling in their own words.
+\item Students identify missing evidence, overconfident language, or an invalid scope in generated text.
+\item Students design a beach-survey Agent with input, tools, and a review step.
+\item Students understand that privacy, bias, fairness, and copyright are project-quality issues.
+\end{itemize}
+
+\section*{References}
+\bibliographystyle{plain}
+\bibliography{lesson02_references}
+\end{document}

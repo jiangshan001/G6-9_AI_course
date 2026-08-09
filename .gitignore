@@ -1,0 +1,67 @@
+# Scope guard for the public course repository.
+# Only the four requested top-level folders and this file are in scope.
+/00_项目总览/
+/01_宣传资料/
+/06_教师公共资源/
+/07_输出/
+/99_原始文件与归档/
+/tmp/
+/_qa/
+/_qa_reference/
+/*.pdf
+/CHANGELOG.md
+/DECISIONS.md
+/DELIVERY_REPORT.md
+/LESSON3_LESSON4_UPDATE_REPORT.md
+/PLAN.md
+/QA_REPORT.md
+/README.md
+
+# Operating-system, Python, Jupyter, and runtime artifacts.
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+**/tmp_render_*/
+**/tmp_render*/
+
+# LaTeX intermediate files; keep .tex and final PDFs.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# Public redistribution is not established for these downloaded PDFs.
+/03_公共文献与资料/官方报告/IUCN_Marine_Turtle_SG_Report_2021.pdf
+/03_公共文献与资料/官方报告/NOAA_Learning_Guide_Marine_Debris.pdf
+
+# Lesson 5 materials copied from BIOE70036 internal teaching resources.
+# The local source paths and redistribution status are not suitable for a
+# public repository; keep the files locally until permission is confirmed.
+/05_课程/05_图像处理与计算机视觉/LESSON5_DEVELOPMENT_REPORT.md
+/05_课程/05_图像处理与计算机视觉/01_资料/source_report.md
+/05_课程/05_图像处理与计算机视觉/01_资料/useful_links.txt
+/05_课程/05_图像处理与计算机视觉/01_资料/参考Notebook/
+/05_课程/05_图像处理与计算机视觉/01_资料/图像处理资料/
+/05_课程/05_图像处理与计算机视觉/02_素材/Peas案例/
+/05_课程/05_图像处理与计算机视觉/02_素材/assets_manifest.csv
+/05_课程/05_图像处理与计算机视觉/02_素材/示意图/ColourMapFigure_Practical1.png
+/05_课程/05_图像处理与计算机视觉/02_素材/示意图/peas_channels.png

@@ -1,0 +1,179 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\input{../../../../06_教师公共资源/教学模板/report_en_preamble.tex}
+\title{\Huge\color{OceanBlue}Data Analysis and Statistics\\[0.3em]\Large Playing with Marine-Debris Data in a Notebook}
+\author{Detailed teaching report · Lesson 4}
+\date{2026 edition · simulated teaching data and relative paths}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}Ask what the data represent before letting a chart speak.
+\end{center}
+
+\begin{learningbox}
+This lesson starts with familiar numbers and moves into tables, frequencies, proportions, mean, median, mode, range, distributions, quartiles, box plots, variance, standard deviation, missing values, outliers, scatter plots, correlation versus causation, and time series. Every Notebook uses a local CSV and clearly marks it as simulated teaching data, not a real beach survey. The student, teacher-solution, and demo versions share a structure; the final student task is to write a bounded chart-based claim.
+\end{learningbox}
+
+\section*{Lesson route and rhythm}
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.6cm}Y}
+\toprule
+Time & Segment & Main student action\\
+\midrule
+0--10 min & Number warm-up & Hand-calculate a mean and compare a median\\
+10--30 min & Tables and categories & Read the CSV, count categories, calculate proportions\\
+30--50 min & Choosing charts & Ask what bar, line, pie, and histogram each express\\
+50--70 min & Distribution and spread & Quartiles, box plots, variance, standard deviation, outliers\\
+70--90 min & Grouped comparisons & Summarize by beach, region, and debris category\\
+90--105 min & Time and relationships & Monthly change, scatter plots, correlation is not causation\\
+105--115 min & Cleaning and interpretation & Handle missing values and write a bounded claim\\
+115--120 min & Exit ticket & Chart, number, and next project step\\
+\bottomrule
+\end{tabularx}
+
+\section{Meet the data first}
+The CSV records a “survey row,” not an individual photograph of every item. Each row contains a survey ID, date, beach, region, category, item count, weight, turtle risk, observation method, and data kind. `item_count` is the number of items in that row; `weight_kg` is a teaching value. A blank weight is not automatically zero kilograms.
+
+\begin{evidencebox}
+\textbf{Data identity statement:} `marine_debris_sample.csv` is \keyterm{simulated teaching data} constructed for Python, statistics, and chart practice. It is not a subset of NOAA data or a real beach survey and must not be used to report real ocean-debris quantities. The data dictionary explains columns, units, generation rules, and limits.
+\end{evidencebox}
+
+\begin{tabularx}{\textwidth}{p{3.1cm}p{3.5cm}Y}
+\toprule
+Data type & Examples & Classroom question\\
+Categorical & beach, region, category, turtle\_risk & Can it be ordered? Can we average it?\\
+Numerical & item\_count, weight\_kg & What is the unit? Is the distribution skewed?\\
+Date/time & survey\_date & Can we compare by month? Are observation counts equal?\\
+Missing value & A row has no weight & Was it not measured, left blank, or not applicable?\\
+\bottomrule
+\end{tabularx}
+
+\section{Start with familiar summaries}
+\subsection{Mean, median, and mode}
+The \keyterm{mean} adds all values and divides by the number of values; it is sensitive to unusually large or small values. The \keyterm{median} is the middle value after sorting and is usually more robust to outliers. The \keyterm{mode} is the most frequent value and is useful for common categories or counts.
+
+For 2, 2, 3, 3, 4, the three summaries are close to 3. Add 30 and the mean rises sharply while the median changes little. Students calculate on paper, then compare `numpy.mean()`, `numpy.median()`, and `pandas.Series.mode()` in the Notebook.
+
+\subsection{Maximum, minimum, range, frequency, and proportion}
+The \keyterm{range} is maximum minus minimum and shows the widest span. \keyterm{Frequency} is how many times a category or number occurs. A \keyterm{proportion} is part divided by whole; multiply by 100\% for a percentage. Before making a chart, confirm the denominator: “net proportion” could mean net items divided by all items, or survey rows containing nets divided by all rows. Those answer different questions.
+
+\begin{activitybox}
+\textbf{Small-number practice (8 minutes).} Give five survey counts: 4, 6, 6, 8, 16. Calculate mean, median, mode, and range. Which summary is most affected by 16? If 16 followed a storm, how should the claim be written?
+\end{activitybox}
+
+\section{Choose a chart that matches the question}
+\begin{tabularx}{\textwidth}{p{3.1cm}p{4.1cm}Y}
+\toprule
+Chart & Best for & Marine-debris example\\
+Bar chart & Compare discrete categories or proportions & Items by debris class\\
+Line chart & Observe change in time order & Total items per month\\
+Pie chart & Show parts of one whole when categories are few & Class proportions in one survey\\
+Histogram & See a numerical distribution and concentration & Distribution of `item_count` per row\\
+Box plot & Compare medians, quartiles, and outliers & Count distributions by beach\\
+Scatter plot & Explore whether two numbers vary together & Item count and weight\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.7cm]
+\draw[->,OceanBlue,thick] (0,0)--(6,0) node[right]{category or time};
+\draw[->,OceanBlue,thick] (0,0)--(0,4) node[above]{count};
+\foreach \x/\h/\lab in {1/2/bag,2/3/bottle,3/1/net,4/2/line,5/3/foam}{\fill[Coral] (\x,0) rectangle +(0.6,\h);\node[below] at (\x+0.3,-0.2){\lab};}
+\end{tikzpicture}
+\end{center}
+\sourcecaption{Bar-chart sketch drawn for this course; Notebook charts are generated from the local simulated dataset.}
+
+\begin{activitybox}
+\textbf{Chart matching (8 minutes).} Give four question cards—monthly change, category comparison, count distribution, and whether count and weight vary together. Students choose a line, bar, histogram, or scatter plot and explain why. No chart proves causation automatically.
+\end{activitybox}
+
+\section{A little further: distributions, spread, and anomalies}
+\subsection{Quartiles and box plots}
+Sort the numbers. The \keyterm{first quartile (Q1)} roughly separates the lower 25\% from the rest; the \keyterm{third quartile (Q3)} roughly separates the upper 25\%. The \keyterm{interquartile range (IQR)} is Q3 minus Q1 and describes the middle half. A box plot shows Q1 to Q3 as the box, the median inside, and whiskers or points for spread and possible outliers.
+
+\subsection{Variance and standard deviation}
+If counts are close to their mean, variation is small. If some are very small and some very large, variation is large. \keyterm{Variance} averages squared distances from the mean; \keyterm{standard deviation} is the square root of variance and has the original units. Primary-school students do not need to memorize the formula. They need the interpretation: the mean describes the center, and standard deviation helps describe spread around it.
+
+\subsection{Outliers and missing values}
+An \keyterm{outlier} is an observation noticeably different from most others. It may be a data-entry mistake or a real storm, festival, or unusual clean-up. Check the source before deleting it. A \keyterm{missing value} has no recorded value; it may mean blank, not measured, or not applicable. The Notebook checks `isna()` and explains why a mean of weight excludes the blank row rather than treating it as zero.
+
+\begin{activitybox}
+\textbf{Missing-value judgment (7 minutes).} Give three blanks: no scale, broken scale, and a debris class for which weight was not appropriate. All appear empty, but the reasons differ. Students write: “I will not automatically turn a blank into 0 because ... .”
+\end{activitybox}
+
+\section{Grouped statistics, time, and relationships}
+\subsection{Groups by category and region}
+`pandas.groupby()` can sum item counts by `category`, then compare `beach` or `region`. Check how many observations are in each group. One beach surveyed ten times and another once cannot be fairly compared by total alone. Show total items, mean per survey, and the number of surveys together.
+
+\subsection{Time-series basics}
+Sort dates before making a line chart. A rise in one month may come from storms, tourist season, a different number of surveys, or a change in recording practice. The Notebook creates month labels; students describe the pattern, then list a possible explanation and the extra data needed.
+
+\subsection{Correlation is not causation}
+If rows with more items also weigh more, the two variables may be positively correlated. Weight is also affected by material, water content, object size, and measurement method. Correlation only says that values vary together; it does not prove that one caused the other. Causal claims need time order, controls, and a better study design.
+
+\begin{activitybox}
+\textbf{Scatter-plot detective (8 minutes).} Look at the scatter plot of `item_count` and `weight_kg`. Write one sentence describing only what is visible and another describing a cause that cannot be established from this chart. Use “may,” “in this simulated data,” and “we would need ... .”
+\end{activitybox}
+
+\section{One data journey in the Notebook}
+Student, teacher-solution, and demo Notebooks follow the same order:
+\begin{enumerate}
+\item Import `pandas`, `numpy`, and `matplotlib`, then set readable chart styles.
+\item Read the file with the relative path `Path("..") / "06_数据" / "marine_debris_sample.csv"`. It is relative to `05_Notebook`, not a username-specific path.
+\item Use `head()`, `shape`, `info()`, and `isna().sum()` to inspect the table.
+\item Complete small-number statistics, then frequencies, proportions, groups, and charts.
+\item Save a “chart + number + boundary” statement: “In this simulated survey, bottles have the largest total item count; this does not describe every beach because the sample is constructed for teaching.”
+\end{enumerate}
+
+\begin{verbatim}
+from pathlib import Path
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data_path = Path("..") / "06_数据" / "marine_debris_sample.csv"
+df = pd.read_csv(data_path)
+category_counts = df.groupby("category")["item_count"].sum()
+category_counts.plot(kind="bar", color="#2A9D8F")
+plt.title("Simulated debris counts by category")
+plt.xlabel("Category")
+plt.ylabel("Item count")
+plt.tight_layout()
+plt.show()
+\end{verbatim}
+
+\section{Write a conclusion that is honest and useful}
+A good class conclusion has three layers: \keyterm{what we see} (a pattern), \keyterm{where it applies} (sample, time, unit, and data identity), and \keyterm{what to do next} (collect more data or test an idea). For example:
+\begin{quote}
+In the simulated January--April 2025 survey rows used in this course, plastic bottles have a higher total count than any other single class. This describes teaching data, not real beach proportions; the next step would be repeated, sourced surveys with effort recorded for cross-checking.
+\end{quote}
+
+\begin{teacherbox}
+If a student treats simulated data as a news statistic, ask them to locate the `data_kind` column and the data dictionary statement, then rewrite the claim. The most important result is not a beautiful chart; it is knowing what a chart can and cannot say.
+\end{teacherbox}
+
+\section*{Exit ticket}
+\begin{enumerate}
+\item What questions suit a mean and a median?
+\item When would you choose a bar chart rather than a line chart?
+\item Why should a missing value not automatically become 0?
+\item What does “correlation is not causation” mean for this project?
+\item What column would you add to the next data collection?
+\end{enumerate}
+
+\section*{Teacher checklist}
+\begin{itemize}
+\item Students distinguish categorical, numerical, and date data.
+\item Students calculate and interpret mean, median, mode, proportion, and range.
+\item Students select a basic chart and add title, axes, and units.
+\item Students explain outliers, missing values, distribution, standard deviation, and correlation.
+\item All three Notebooks run after Restart Kernel and Run All.
+\item Student claims state the simulated-data boundary rather than presenting practice output as a real survey.
+\end{itemize}
+
+\section*{References and data note}
+The CSV is simulated teaching data; its identity and processing note are in `06_数据/data_dictionary.md`. The Notebooks use basic interfaces documented by official Pandas, NumPy, and Matplotlib references. Full public sources are listed in `03_公共文献与资料/source_register.csv` and `references.bib`.
+
+\bibliographystyle{plain}
+\bibliography{lesson04_references}
+\end{document}

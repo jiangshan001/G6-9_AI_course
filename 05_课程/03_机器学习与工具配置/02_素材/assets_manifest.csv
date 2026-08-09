@@ -1,0 +1,5 @@
+asset_id,filename,asset_type,source_url,creator_or_organisation,licence,used_in,notes
+A01,ml_pipeline_tikz,diagram,local course TeX,course author,original in source,lesson03_zh/en,Feature-label-train-test pipeline drawn with TikZ
+A02,confusion_matrix_tikz,diagram,local course TeX,course author,original in source,lesson03_zh/en,Teaching schematic; axis labels are explained in text
+A03,rl_maze_tikz,diagram,local course TeX,course author,original in source,lesson03_zh/en,Simple maze is a classroom abstraction, not a vehicle-control policy
+A04,windows_setup_01-06.png,walkthrough card,local:04_环境配置/中文说明/screenshots,course author,original in source,lesson03_zh/en,Annotated cards rather than machine-specific screenshots; teacher should review locally

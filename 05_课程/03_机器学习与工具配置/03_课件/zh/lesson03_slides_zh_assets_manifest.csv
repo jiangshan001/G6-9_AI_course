@@ -1,0 +1,8 @@
+asset_id,kind,path_or_source,used_on,license_or_note
+l03-diagrams,diagram,inline TikZ in lesson03_slides_zh.tex,remaining visual concept slides,original course diagram; no external image
+l03-activity-cards,teaching_material,../../04_课堂活动/lesson03_activity_pack.md,slides 3 12 14 17 20 24,classroom activity; internal project material
+l03-rl-trace,data,../../06_数据/rl_maze_trace.csv,slides 20-24,internal small trace; use only as teaching example
+l03-noaa,reference,https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project,slides 3 18,reference for debris categories and data quality; no image copied
+l03-classification-photo,image,assets/l3_classification_cat_dog.jpg,slide 7,source: https://commons.wikimedia.org/wiki/File:Cats_and_dog.JPG; public domain; downloaded 2026-08-08
+l03-linear-regression,image,assets/l3_linear_regression.png,slide 10,source: https://commons.wikimedia.org/wiki/File:Linear_regression.svg; public domain; downloaded 2026-08-08
+l03-confidence-gauge,image,assets/l3_confidence_gauge.png,slide 9,source: https://commons.wikimedia.org/wiki/File:Gauge_-_The_Noun_Project.svg; CC0; visual metaphor only; downloaded 2026-08-08

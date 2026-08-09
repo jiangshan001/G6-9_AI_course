@@ -1,0 +1,947 @@
+% lesson01_slides_zh.tex
+% 课堂播放版：拯救海龟 - 海洋垃圾智能监测 AI 项目（第 1 课）
+% 编译：latexmk -xelatex lesson01_slides_zh.tex
+% 若本机 MiKTeX 的 latexmk 缺少 Perl：xelatex -> xelatex 两次，见 README。
+\documentclass[aspectratio=169,10pt,fontset=fandol]{ctexbeamer}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+% Open Noto Sans SC is bundled at a relative project path so extended CJK
+% glyphs remain portable without depending on a private local font.
+\setCJKmainfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKsansfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKfamilyfont{zhhei}[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+% Compile-time check for the extended Chinese glyph requested by the course.
+\AtBeginDocument{\sbox0{珺}}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{DeepBlue}\scriptsize$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{DeepBlue}\tiny$\blacktriangleright$}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=DeepBlue,bg=white}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamerfont{frametitle}{size=\fontsize{26}{30}\selectfont,series=\bfseries}
+\setbeamerfont{title}{size=\fontsize{31}{37}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
+\setbeamerfont{normal text}{size=\fontsize{18}{23}\selectfont}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.28cm}\insertframetitle\par\vspace{0.10cm}%
+  {\color{DeepBlue}\rule{\linewidth}{0.55pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hfill\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{0.85cm}\vspace{0.18cm}%
+}
+
+\newcommand{\source}[1]{\vfill\par\scriptsize\color{gray}\raggedleft #1\par}
+\newcommand{\key}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\inlinecite}[1]{\textcolor{gray}{\scriptsize（#1）}}
+\newtcolorbox{activitybox}{colback=SoftGray,colframe=Accent,boxrule=0.8pt,arc=1.5mm,left=4mm,right=4mm,top=2mm,bottom=2mm}
+\newcommand{\figureplaceholder}[5]{%
+  \begin{tcolorbox}[colback=SoftGray,colframe=LineGray,boxrule=0.8pt,arc=1.5mm]
+  \small\textbf{待插图：#1}\\[1mm]
+  \textbf{来源：}#2\\
+  \textbf{链接：}\href{#3}{\url{#3}}\\
+  \textbf{位置：}#4\\
+  \textbf{插入说明：}#5
+  \end{tcolorbox}%
+}
+\tikzset{flow/.style={draw=DeepBlue,rounded corners=2pt,fill=SoftGray,align=center,text width=2.25cm,minimum height=1.05cm},
+arrow/.style={-{Latex[length=3mm]},thick,draw=DeepBlue},
+thinarrow/.style={-{Latex[length=2.2mm]},semithick,draw=DeepBlue}}
+\graphicspath{{../../02_素材/}}
+
+\title{拯救海龟}
+\subtitle{海洋垃圾智能监测 AI 项目\\第 1 课：问题、证据与目标}
+\author{UCharm AI 项目式学习课程}
+\date{Eric 老师}
+
+\begin{document}
+
+% TEACHER NOTE:
+% 建议讲解时间：2 分钟
+% 互动方式：请学生默读副标题，圈出“看见”“识别”“行动”三个动词。
+% 核心误区：本项目不是“让 AI 单独拯救海龟”。
+% 过渡语：先从一只真实的海龟和一张照片开始。
+\begin{frame}
+\titlepage
+\vfill
+\begin{center}\color{Accent}\large 用证据理解问题，用图像帮助发现问题\end{center}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：5 分钟
+% 互动方式：静看 20 秒，再举手回答“我看见了什么，不是我猜到了什么”。
+% 核心误区：单张照片不能说明所有海龟或所有海域的情况。
+% 过渡语：先练习把观察和推测分开。
+\begin{frame}[t]{开场：这只海龟的海里有什么？}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\includegraphics[width=\linewidth,height=0.67\textheight,keepaspectratio]{green_sea_turtle.jpg}
+\column{0.42\textwidth}
+\vspace{0.45cm}
+\key{只说你看得见的：}
+\begin{itemize}\item 它在哪里？\item 它的身体有什么特点？\item 这张图还不能告诉我们什么？\end{itemize}
+\vspace{0.35cm}
+\textbf{今天的挑战：}怎样从“看见”走到“有证据地判断”？
+\end{columns}
+\source{图片：U.S. Fish and Wildlife Service，经 Wikimedia Commons；许可与链接见素材清单。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：2 分钟
+% 互动方式：让学生预测哪一段最像“侦探工作”。
+% 核心误区：路线图不是需要背诵的目录。
+% 过渡语：先把今天的任务看成一条问题调查路线。
+\begin{frame}[t]{今天的 120 分钟：一条调查路线}
+\begin{center}
+\begin{tikzpicture}[node distance=0.45cm]
+\node[flow] (a) {1. 看见问题\\海洋垃圾是什么？};
+\node[flow,right=of a] (b) {2. 追踪来源\\它从哪里来？};
+\node[flow,right=of b] (c) {3. 理解风险\\为什么海龟脆弱？};
+\node[flow,right=of c] (d) {4. 设计工具\\AI 能帮什么？};
+\draw[arrow] (a)--(b); \draw[arrow] (b)--(c); \draw[arrow] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.55cm}
+\begin{activitybox}\textbf{你已经是项目组成员。}请在纸上写下一个你最想调查的问题；课末回看它有没有变得更具体。\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：齐读项目目标中的四个输出。
+% 核心误区：第一节课不训练模型，先明确“模型要解决什么”。
+% 过渡语：目标来自一个现实问题，而不是来自一项炫酷功能。
+\begin{frame}[t]{我们的项目任务：做一个“小型证据助手”}
+\begin{columns}[T,onlytextwidth]
+\column{0.53\textwidth}
+\key{最终原型可以逐步做到：}
+\begin{itemize}
+\item 读取一张环境图片；
+\item 找出可能的海洋垃圾；
+\item 区分一部分垃圾类别；
+\item 标出位置、统计数量或比例；
+\item 用图和数据提出可验证的建议。
+\end{itemize}
+\column{0.42\textwidth}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,title=项目边界]
+AI 输出是\textbf{线索}，不是最终裁决。\par\smallskip
+人还要检查：图像质量、类别定义、地点、时间、风险和行动方案。
+\end{tcolorbox}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：两人一组完成“证据-推测-待确认”三栏。
+% 核心误区：看到海滩垃圾，不等于知道它从哪里来。
+% 过渡语：先给问题一个可用的定义。
+\begin{frame}[t]{互动 1：把“看到”与“猜到”分开}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{plastic_in_ocean.jpg}
+\column{0.44\textwidth}
+\begin{activitybox}
+\textbf{请小组回答（8 分钟）：}
+\begin{enumerate}
+\item 你在照片中看见了哪 3 条\textbf{可见证据}？
+\item 哪 2 条是基于证据的\textbf{推测}？
+\item 每条推测还需要什么数据确认？
+\end{enumerate}
+\textbf{最后说清楚：}哪一句只是观察，哪一句还不能下结论？
+\end{activitybox}
+\end{columns}
+\source{图片：Equasie，经 Wikimedia Commons，CC BY-SA 4.0；并非全球统计样本。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生用自己的话改写定义。
+% 核心误区：海洋垃圾不只等于塑料，也不只出现在海面。
+% 过渡语：定义之后，再看它的常见形态。
+\begin{frame}[t]{海洋垃圾是什么？}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,boxrule=0.8pt]
+\key{海洋垃圾（marine debris）}是被遗弃、丢失或被随意处置后，进入海洋或五大湖环境的持续性固体材料。
+\end{tcolorbox}
+\vspace{0.45cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{它可能在：}\begin{itemize}\item 海滩、礁石和海草床；\item 海面和水体中；\item 海底沉积物中；\item 河口和沿海社区附近。\end{itemize}
+\column{0.48\textwidth}
+\key{它不一定是：}\begin{itemize}\item 每一块海滩上的自然漂流木；\item 一次性可见的大塑料；\item 只与某一个国家有关的问题。\end{itemize}
+\end{columns}
+\source{定义：NOAA National Ocean Service, “What is Marine Debris?”（访问日期见参考文献）。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：快速点名，让学生举一个“不是塑料”的海洋垃圾例子。
+% 核心误区：按材料分类和按物品分类是两种不同问题。
+% 过渡语：尺寸也会改变我们能否看见、收集和识别它。
+\begin{frame}[t]{海洋垃圾的主要类型：先分“物品”，再分“材料”}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{常见物品}\begin{itemize}\item 塑料袋、瓶子、包装和泡沫；\item 渔网、鱼线、绳索；\item 金属罐、玻璃、橡胶；\item 施工、船舶和日常生活遗留物。\end{itemize}
+\column{0.48\textwidth}
+\key{为什么两种分类都要有？}\begin{itemize}\item “塑料”帮助判断材料和处理方式；\item “渔网”帮助判断缠绕风险；\item “瓶子”帮助学生练习图像标签；\item 同一物品可能由多种材料组成。\end{itemize}
+\end{columns}
+\source{类别示例：NOAA Marine Debris Program；本课程后续会建立自己的标签规则。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：用教室物品比一比 5 mm 大约有多大。
+% 核心误区：微塑料不是“看不见就没有影响”，也不是所有小碎片都同样危险。
+% 过渡语：现在把物品放回它们可能开始的地方。
+\begin{frame}[t]{宏观塑料和微塑料：同样是塑料，观察方法不同}
+\begin{center}
+\begin{tikzpicture}
+\draw[thick,DeepBlue] (0,0) -- (10,0);
+\foreach \x/\lab in {0/0,5/5 mm,10/10 cm}{\draw[thick,DeepBlue] (\x,0.18)--(\x,-0.18);\node[below] at (\x,-0.18) {\lab};}
+\node[align=center] at (2.5,1.15) {\key{微塑料}\\通常小于 5 mm};
+\node[align=center] at (7.6,1.15) {\key{宏观塑料}\\可直接看见和计数};
+\draw[thinarrow] (2.5,0.95)--(2.5,0.25); \draw[thinarrow] (7.6,0.95)--(7.6,0.25);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\begin{itemize}
+\item 宏观塑料适合现场记录、照片标注和清理；
+\item 微塑料往往需要筛网、实验室分析或专门采样；
+\item 因此“垃圾有多少”必须先说清楚\textbf{测的是什么尺寸}。
+\end{itemize}
+\source{微塑料常用定义：小于 5 mm（NOAA Marine Debris Program, “Microplastics”）。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：5 分钟
+% 互动方式：请学生为每个来源补一个“防止进入水体”的动作。
+% 核心误区：陆源和海上来源不是互相排斥的两个盒子。
+% 过渡语：来源之后，垃圾还要经过一段迁移路线。
+\begin{frame}[t]{垃圾从哪里来？陆地和海上都有起点}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,title=陆地来源]
+街道和社区遗弃物、雨水径流、河流、露天堆放、排水系统、旅游活动和不完善的废弃物管理。
+\end{tcolorbox}
+\column{0.48\textwidth}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,title=海上来源]
+渔业和水产养殖装备、船舶垃圾、港口活动、海上施工，以及被丢失或遗弃的渔具。
+\end{tcolorbox}
+\end{columns}
+\vspace{0.45cm}
+\key{关键问题：}同一只塑料瓶在被发现时，怎样知道它来自哪里？\par
+\inlinecite{需要地点、时间、物品类型、天气/水流和调查记录，而不只是一张照片。}
+\source{来源与“源头到海洋”视角：UNEP, 2021；NOAA Marine Debris Program。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生用手势沿箭头追踪一件瓶子可能走的路。
+% 核心误区：所有垃圾都不会沿同一条路线抵达海洋。
+% 过渡语：接下来让小组亲自给来源排顺序。
+\begin{frame}[t]{一件垃圾可能怎样到达海洋？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.45cm]
+\node[flow] (home) {消费与丢弃\\街道、校园、社区};
+\node[flow,right=of home] (rain) {雨水与风\\排水沟、径流};
+\node[flow,right=of rain] (river) {河流与河口\\搬运、停留};
+\node[flow,right=of river] (sea) {海岸与海洋\\漂浮、下沉、破碎};
+\draw[arrow] (home)--(rain); \draw[arrow] (rain)--(river); \draw[arrow] (river)--(sea);
+\node[flow,below=0.7cm of river] (gear) {海上活动\\渔网、鱼线、绳索};
+\draw[arrow] (gear)--(sea);
+\end{tikzpicture}
+\end{center}
+\vspace{0.35cm}
+\textbf{注意：}这是帮助思考的路径图，不是每一件垃圾的真实轨迹。
+\source{路径概念：UNEP, 2021 Figure 5；NOAA Marine Debris Program。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：四人小组排序、画箭头、选一个最有效拦截点。
+% 核心误区：只靠海边清理就能解决上游不断进入的垃圾。
+% 过渡语：排序完成后，我们看全球数字为何必须带着限定词读。
+\begin{frame}[t]{互动 2：垃圾来源排序}
+\begin{activitybox}
+\textbf{情境：}一只塑料瓶和一段废弃渔网，可能经过不同路径进入海洋。请小组回答：\\[1mm]
+\begin{enumerate}
+\item 你认为它们可能经过哪些“来源--河流/海岸--海洋”路径？
+\item 哪一个位置最值得先拦截？为什么？
+\item 你优先减少的是\textbf{垃圾量}、\textbf{风险}，还是\textbf{清理成本}？
+\end{enumerate}
+\textbf{请互相追问：}如果换一个天气或地点，你的答案会改变吗？
+\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：5 分钟
+% 互动方式：先让学生读占位框中的“保留什么”，说明图表不是装饰。
+% 核心误区：模型估计区间不等于实际称重的精确答案。
+% 过渡语：除了总量，还要读清“塑料占比”说的是什么范围。
+\begin{frame}[t]{全球规模：数字要带着“方法标签”读}
+\begin{columns}[T,onlytextwidth]
+\column{0.43\textwidth}
+\figureplaceholder{全球塑料生产、累积与未来趋势}{UNEP / GRID-Arendal, 2021}{https://wedocs.unep.org/handle/20.500.11822/36963}{Synthesis 印刷页 6，Figure 1}{下载原报告 PDF 后截取完整图；保留年份横轴、图例、来源和图号。}
+\column{0.53\textwidth}
+\key{一个常被引用的模型估计：}\\
+Jambeck 等根据 2010 年沿海国家的人口、废物管理和沿海排放等资料，估计\textbf{4.8--12.7 百万吨}陆源塑料废物进入海洋。\\[1mm]
+\textbf{这不是：}海洋里全部塑料的称重结果。\\
+\textbf{它是：}特定年份、特定来源范围和模型假设下的估计区间。
+\end{columns}
+\source{数字：Jambeck et al., 2015, \textit{Science}, DOI: 10.1126/science.1260352。占位素材详见 `manual\_download\_list.md`。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：让学生用“至少”二字改写一句绝对化结论。
+% 核心误区：85% 不是每片海滩、每种调查方法都必然得到的比例。
+% 过渡语：为什么两份可靠报告也会出现不同数字？
+\begin{frame}[t]{“塑料至少占 85\%”到底在说什么？}
+\begin{itemize}
+\item UNEP 的全球评估指出，塑料是海洋垃圾中最大的、最有害且最持久的组成部分，至少占总量的 85\%；
+\item 这是一项\textbf{全球评估中的总体表述}，不是某次校园、海滩或照片识别的固定答案；
+\item 本项目如果统计“塑料比例”，必须说明：\textbf{分母是什么、在哪里、何时、怎样调查}。
+\end{itemize}
+\source{UNEP, 2021, \textit{From Pollution to Solution}。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生选一个问题来质疑一个数字。
+% 核心误区：数字不同必然说明其中一个是假的。
+% 过渡语：现在用三条数据进行一次小侦探训练。
+\begin{frame}[t]{为什么不同报告里的数字会不同？}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{4.0cm}X}
+\toprule
+读到的数字 & 先补上的问题\\ \midrule
+“某地有 1,000 件垃圾” & 调查了多长的海岸？捡了几次？小碎片算不算？\\
+“塑料占 85\%” & 是质量、件数还是体积？地点和年份是什么？\\
+“入海 4.8--12.7 百万吨” & 哪一年？陆源还是全部来源？模型假设是什么？\\
+“微塑料浓度” & 网孔多大？采样深度和实验室方法是什么？\\
+\bottomrule
+\end{tabularx}
+\vspace{0.45cm}
+\key{好科学不是只报一个大数字，而是说明数字的边界。}
+\source{比较原则：Jambeck et al., 2015；UNEP, 2021；NOAA MDP 监测资料。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：每组抽一张卡，给出“可以相信到什么程度”的句子。
+% 核心误区：52% 不是所有海滩中塑料的固定比例。
+% 过渡语：数字之后，回到生态系统里真实发生的影响。
+\begin{frame}[t]{互动 3：数据真假侦探}
+\begin{activitybox}
+\textbf{情境：}你是数据审阅员，看到下面三个说法。请小组回答：
+\begin{enumerate}
+\item “塑料至少占海洋垃圾的 85\%。”
+\item “2010 年陆源塑料入海估计为 4.8--12.7 百万吨。”
+\item “海龟摄食风险研究中出现过最高可达 52\% 的模型结果。”
+\end{enumerate}
+\textbf{请回答：}每个说法的来源、年份、范围、方法和不确定性是什么？\\
+\textbf{最后改写一句：}“在什么条件下，这个说法可以作为线索？”
+\end{activitybox}
+\source{说法来源：UNEP, 2021；Jambeck et al., 2015；Schuyler et al., 2016。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：5 分钟
+% 互动方式：请学生从图中挑一条影响，用自己的话解释。
+% 核心误区：生态影响只发生在海龟身上。
+% 过渡语：先看最直观的两条路径：误食和缠绕。
+\begin{frame}[t]{海洋垃圾怎样影响生态系统？}
+\begin{center}
+\includegraphics[width=0.92\linewidth,height=0.62\textheight,keepaspectratio]{fig_02_unep_direct_impacts.png}
+\end{center}
+\source{图：UNEP / GRID-Arendal, 2021, From Pollution to Solution, Synthesis Figure 2；用户提供的原图裁切，完整来源见素材清单。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：用“像食物”和“真食物”作比较。
+% 核心误区：动物误食一定是因为“笨”。
+% 过渡语：另一个风险不是吃进去，而是被困住。
+\begin{frame}[t]{影响 1：误食不是一个简单的“吃错了”}
+\begin{itemize}
+\item 动物可能把塑料袋、泡沫、碎片或带生物附着物的物体当成食物；
+\item 结果可能包括饱腹感、消化道阻塞、受伤、能量不足或营养下降；
+\item 风险取决于\textbf{物种、年龄、地点、物品形状、暴露时间和食物资源}；
+\item 因此研究中看到的比例不能自动套到每一只动物身上。
+\end{itemize}
+\source{海龟摄食综述与全球分析：Schuyler et al., 2014；Lynch, 2018。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：5 分钟
+% 互动方式：先让学生只描述照片中的线、网和身体位置，再讨论风险。
+% 核心误区：所有缠绕照片都代表同样严重或同样常见的情况。
+% 过渡语：除了直接伤害，垃圾还会改变栖息地和人的生活。
+\begin{frame}[t]{影响 2：缠绕会限制动物移动和呼吸}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{entangled_green_sea_turtle.jpg}
+\column{0.40\textwidth}
+\key{请回答：}网或线在哪里？哪些身体部位可能受限？海龟需要上浮时会增加什么危险？\par\vspace{2mm}
+\textbf{不要从一张图推断全球发生率。}它只是观察案例。
+\end{columns}
+\source{图片：NOAA PIFSC / NOAA Marine Debris Program，2012，经 Wikimedia Commons，CC BY 2.0。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生把四种影响连到“动物-栖息地-人”三个词。
+% 核心误区：清理垃圾只影响动物，不影响沿海社区。
+% 过渡语：为什么要把镜头特别对准海龟？
+\begin{frame}[t]{影响 3：栖息地、食物链与沿海社区}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{栖息地}\begin{itemize}\item 覆盖珊瑚、海草床或沙滩；\item 增加摩擦、遮光或沉积；\item 漂浮物也可能携带附着生物。\end{itemize}
+\column{0.48\textwidth}
+\key{人和社区}\begin{itemize}\item 渔业装备受损与安全风险；\item 旅游体验和清理成本；\item 需要在生计、交通和保护之间做决策。\end{itemize}
+\end{columns}
+\vspace{0.35cm}
+\textbf{提醒：}微塑料及化学物的风险需要结合剂量、暴露时间和方法判断，不能把“发现了”直接说成“已经造成某种确定结果”。
+\source{UNEP, 2021；NOAA Marine Debris Program。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：让学生做一个“上浮呼吸”的手势。
+% 核心误区：所有海龟都只吃水母，或所有海龟状态一样。
+% 过渡语：下一页用“像不像食物”解释误食风险。
+\begin{frame}[t]{海龟专题：为什么特别值得关注？}
+\begin{itemize}
+\item 海龟是需要到水面呼吸的爬行动物；幼体和成体会使用不同海域与食物；
+\item 它们可能经过海岸、开阔海域、珊瑚礁、海草床和洄游路线；
+\item 有些物种以水母等软体猎物为食，有些会吃海草、甲壳类或其他食物；
+\item 所以误食和缠绕风险都必须\textbf{区分物种、地区和生命阶段}。
+\end{itemize}
+\source{物种与保护状态：IUCN SSC Marine Turtle Specialist Group（访问日期见参考文献）。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：让学生说出“像”不是“就是”的区别。
+% 核心误区：塑料袋一定会被每只海龟当成水母。
+% 过渡语：除了视觉相似，漂浮渔具还会带来另一种风险。
+\begin{frame}[t]{为什么塑料袋可能被误认为食物？}
+\begin{center}
+\begin{tikzpicture}[node distance=1.0cm]
+\node[flow] (bag) {半透明、漂浮、\\随水流摆动的袋子};
+\node[flow,right=of bag] (cue) {动物获得的\\视觉或运动线索};
+\node[flow,right=of cue] (food) {可能与某些\\软体猎物相似};
+\draw[arrow] (bag)--(cue); \draw[arrow] (cue)--(food);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+\item “视觉相似”只是研究者讨论的一条可能机制；
+\item 还要考虑气味、附着生物、食物资源、物种和地点；
+\item 好问题是：\textbf{在什么环境和哪类海龟中，这种风险更高？}
+\end{itemize}
+\source{海龟摄食研究：Schuyler et al., 2014；Lynch, 2018。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生在图上指出“限制游动”和“阻止上浮”两个风险点。
+% 核心误区：只有很大的渔网才危险。
+% 过渡语：现在让小组比较不同垃圾的风险，而不是只凭感觉排序。
+\begin{frame}[t]{为什么渔网、鱼线和绳索尤其危险？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.75cm]
+\node[flow] (gear) {废弃或丢失渔具\\网、线、绳索};
+\node[flow,right=of gear] (move) {缠住鳍、颈部\\或身体};
+\node[flow,right=of move] (risk) {受伤、移动受限\\觅食困难、上浮困难};
+\draw[arrow] (gear)--(move); \draw[arrow] (move)--(risk);
+\end{tikzpicture}
+\end{center}
+\vspace{0.2cm}
+\key{特别要记住：}海龟需要定期到水面呼吸。缠绕造成的风险不仅是“看起来不舒服”，还可能影响移动、觅食与上浮。
+\source{缠绕风险：NOAA Marine Debris Program；UNEP, 2021。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：小组使用风险矩阵，必须说出证据和不确定点。
+% 核心误区：风险最高等于最常见，或等于唯一优先事项。
+% 过渡语：判断风险前，还要知道海龟不是一个统一的物种。
+\begin{frame}[t]{互动 4：哪种垃圾对海龟的风险可能更高？}
+\begin{activitybox}
+\textbf{情境：}海岸巡查发现塑料袋、饮料瓶、废弃渔网和细鱼线。请小组回答：\\[1mm]
+\begin{enumerate}
+\item 哪一种更可能造成误食？哪一种更可能造成缠绕？
+\item 哪一种最可能妨碍海龟上浮？你的证据是什么？
+\item 还缺什么地点、物种或数量信息？
+\end{enumerate}
+\textbf{请互相质疑：}“风险更高”是否等于“现场最常见”？
+\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：提示学生数出七种，但不要求背拉丁名。
+% 核心误区：海龟只有一种，或所有种群都一样多。
+% 过渡语：全球等级也不是“每个地区的成绩单”。
+\begin{frame}[t]{“海龟”不是一个统计类别：全球有七种}
+\begin{center}
+\begin{tikzpicture}[node distance=0.28cm]
+\node[flow,text width=2.75cm] (root) {7 种海龟\\全球物种层面};
+\node[flow,right=of root,text width=2.5cm] (a) {绿海龟、蠵龟\\棱皮龟、玳瑁};
+\node[flow,right=of a,text width=2.5cm] (b) {肯普氏丽龟、\\橄榄丽龟、平背龟};
+\draw[arrow] (root)--(a); \draw[arrow] (a)--(b);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\begin{itemize}
+\item 物种不同，食物、栖息地、迁徙路线和威胁组合也可能不同；
+\item 保护状态需要看\textbf{物种层面}，有时还要看\textbf{区域或种群层面}；
+\item 课堂中不能用一句“所有海龟都濒危”代替真实差异。
+\end{itemize}
+\source{IUCN SSC Marine Turtle Specialist Group, Red List Assessments（访问日期见参考文献）。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：让学生读出“全球等级”四个字。
+% 核心误区：全球 Least Concern 就代表所有地区都安全。
+% 过渡语：剩下三种继续看，并记住“数据不足”不是“没有问题”。
+\begin{frame}[t]{七种海龟的全球状态：不要忽略“地区不同” I}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.0cm}p{4.0cm}X}
+\toprule
+物种 & 全球等级（IUCN MTSG 页面，2026-08-02 访问） & 课堂应怎样读？\\ \midrule
+绿海龟 & Least Concern（2025 全球评估） & 一些区域种群仍可能处于更高风险；不能用全球等级替代地方判断。\\
+蠵龟 / 红海龟 & Vulnerable & 区域次种群状态可不同。\\
+棱皮龟 & Vulnerable & 部分区域种群面临很高风险，需要持续关注。\\
+玳瑁 & Critically Endangered & 需要特别谨慎地区分物种与地区。\\
+\bottomrule
+\end{tabularx}
+\source{IUCN SSC Marine Turtle Specialist Group, Red List Assessments；IUCN, 2025。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：请学生解释“Data Deficient”与“安全”有什么区别。
+% 核心误区：数据不足等于没有威胁。
+% 过渡语：研究数据能帮助我们问得更具体，但不会自动替我们下结论。
+\begin{frame}[t]{七种海龟的全球状态：不要忽略“地区不同” II}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.0cm}p{4.0cm}X}
+\toprule
+物种 & 全球等级（IUCN MTSG 页面，2026-08-02 访问） & 课堂应怎样读？\\ \midrule
+肯普氏丽龟 & Critically Endangered & 全球等级高风险，不代表每个威胁因素在每处都相同。\\
+橄榄丽龟 & Vulnerable & 仍需查看具体地区与证据。\\
+平背龟 & Data Deficient & 数据不足不是“没有问题”，而是需要更多可靠资料。\\
+\bottomrule
+\end{tabularx}
+\vspace{0.45cm}
+\key{正确句式：}“某物种的全球评估是……；但在某地区，还需要查该种群的资料。”
+\source{IUCN SSC Marine Turtle Specialist Group, Red List Assessments（动态网页，课前复核）。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：让学生圈出“模型”与“每一只海龟”的区别。
+% 核心误区：研究中的最高估计就是一项全球普查。
+% 过渡语：治理不仅靠清理，还要选择合适的环节。
+\begin{frame}[t]{真实研究：风险模型能告诉我们什么，不能告诉我们什么？}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue]
+Schuyler 等（2016）将可获得的海龟摄食资料与环境信息结合，分析全球海洋垃圾摄食风险热点；研究中出现过\textbf{最高可达 52\%}的模型结果。
+\end{tcolorbox}
+\vspace{0.35cm}
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}\key{它可以帮助：}\begin{itemize}\item 找到值得优先调查的区域；\item 提醒我们风险不是均匀分布；\item 设计下一步采样问题。\end{itemize}
+\column{0.47\textwidth}\key{它不能直接说明：}\begin{itemize}\item 每片海滩都有 52\%；\item 每只海龟都摄食塑料；\item 不需要现场监测和新数据。\end{itemize}
+\end{columns}
+\source{Schuyler et al., 2016, DOI: 10.1111/gcb.13078。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：让学生找出图中至少两个可被标注的物体。
+% 核心误区：AI 看到的是“垃圾”这个抽象词，而不是像素中的模式和标签。
+% 过渡语：要让 AI 学习，先要规定类别之间的关系。
+\begin{frame}[t]{从问题到图像：水下垃圾长什么样？}
+\begin{center}
+\includegraphics[width=0.80\linewidth,height=0.66\textheight,keepaspectratio]{fig_06_seaclear_annotated_examples.png}
+\end{center}
+\source{Đuraš et al., 2024, SeaClear Dataset, Figure 7, PDF p. 10，CC BY 4.0；裁切与许可见素材清单。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：请学生说出“Plastic”和“Debris”在图里分别表示什么层级。
+% 核心误区：标签越多越好；其实类别需要服务于问题和可用数据。
+% 过渡语：类别之外，还要看训练数据里每类数量是否平衡。
+\begin{frame}[t]{计算机视觉需要清楚的标签体系}
+\begin{columns}[T,onlytextwidth]
+\column{0.63\textwidth}
+\includegraphics[width=\linewidth,height=0.65\textheight,keepaspectratio]{fig_05_seaclear_debris_taxonomy.png}
+\column{0.33\textwidth}
+\key{看图回答：}\begin{itemize}\item “debris”下有哪些材料？\item 为什么“网”和“绳”可能要单独标签？\item 植物、动物和机器人部件为什么不能都叫垃圾？\end{itemize}
+\end{columns}
+\source{Đuraš et al., 2024, Figure 2, PDF p. 5，CC BY 4.0。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：提问“哪个柱子最高不重要，重要的是它代表哪份数据”。
+% 核心误区：数据集的类别比例就是全球海洋垃圾比例。
+% 过渡语：我们用一次图像观察，体验标注为什么不容易。
+\begin{frame}[t]{数据集不是世界：类别数量也会影响模型}
+\begin{columns}[T,onlytextwidth]
+\column{0.66\textwidth}
+\includegraphics[width=\linewidth,height=0.63\textheight,keepaspectratio]{fig_04_seaclear_debris_distribution.png}
+\column{0.30\textwidth}
+\key{读图边界：}\begin{itemize}\item 这是一个水下数据集；\item 柱高是该数据集标注实例数；\item 不能当作全球垃圾构成；\item 类别不均衡会影响训练和评价。\end{itemize}
+\end{columns}
+\source{Đuraš et al., 2024, Figure 1, PDF p. 5，CC BY 4.0。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：两人对同一场景设计标签规则，并互相检查。
+% 核心误区：模糊时硬猜一个类别比标注“不确定”更好。
+% 过渡语：除了标签，治理工具本身也各有边界。
+\begin{frame}[t]{互动 5：做一次“标签设计师”}
+\begin{activitybox}
+\textbf{情境：}你们的图片里有塑料袋、鱼线、泡沫和看不清的碎片。\\[1mm]
+\textbf{步骤：}
+\begin{enumerate}
+\item 设计 4--5 个类别；
+\item 写一条边界规则：什么时候标“未知/不确定”？
+\item 让另一组用你的规则给同一张图分类；
+\item 比较：哪里会出现不同答案？为什么？
+\end{enumerate}
+\textbf{最后回答：}你的规则怎样帮助另一组得到更一致的答案？
+\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：学生用手指指出“源头”和“下游”两端。
+% 核心误区：治理只是一种设备或一次海滩清扫。
+% 过渡语：先看离问题最近、最能减少新增垃圾的方式。
+\begin{frame}[t]{治理像一张网：不同环节做不同的事}
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm]
+\node[flow] (reduce) {源头减量\\重复使用、减少不必要包装};
+\node[flow,right=of reduce] (manage) {收集与管理\\回收、分类、处置};
+\node[flow,right=of manage] (intercept) {拦截与清理\\河流、海岸、海面、水下};
+\node[flow,right=of intercept] (monitor) {监测与评估\\哪里、什么、多少、是否改善};
+\draw[arrow] (reduce)--(manage); \draw[arrow] (manage)--(intercept); \draw[arrow] (intercept)--(monitor);
+\end{tikzpicture}
+\end{center}
+\vspace{0.42cm}
+\textbf{本项目最靠近哪一环？}\quad 监测与评估，也为其他环节提供线索。
+\source{治理系统视角：UNEP, 2021；NOAA Marine Debris Program。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：学生完成“我能减少的一件物品”句子。
+% 核心误区：个人行动足以替代系统治理，或个人行动完全没用。
+% 过渡语：减少之外，已经产生的垃圾怎样处理也需要比较。
+\begin{frame}[t]{方法 1：源头减量 -- 不让垃圾先出现}
+\begin{itemize}
+\item 减少不必要的一次性用品；选择可重复使用、可修理或更耐用的物品；
+\item 改善产品设计、回收系统、废弃物收集和社区基础设施；
+\item 优点：可减少后续进入环境的压力；
+\item 难点：需要个人、企业、社区和政策一起改变，效果不一定立刻可见。
+\end{itemize}
+\begin{activitybox}\textbf{一分钟：}选一件你常用的物品，写下“少用、重复用、正确投放”中的一个可执行动作。\end{activitybox}
+\source{系统性减量与废弃物管理：UNEP, 2021。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：让学生区分“回收”与“丢进回收桶”的区别。
+% 核心误区：只要投入回收桶就一定被循环利用。
+% 过渡语：即使处理系统完善，环境中已有垃圾仍需被拦截和清理。
+\begin{frame}[t]{方法 2：收集、回收、焚烧与填埋 -- 不能用一个词概括}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{2.8cm}X X}
+\toprule
+方法 & 可能的作用 & 需要追问的限制\\ \midrule
+回收 & 把适合的材料重新进入使用链 & 分类质量、污染、市场与设施是否匹配？\\
+焚烧 & 减少部分废物体积或回收能量 & 排放控制、成本和当地法规如何保证？\\
+填埋 & 对部分不能回收废物进行集中管理 & 是否防止泄漏、风吹和雨水冲刷？\\
+\bottomrule
+\end{tabularx}
+\vspace{0.35cm}\key{课堂结论：}“正确管理”要看全过程，不是一个万能按钮。
+\source{治理与废弃物管理：UNEP, 2021。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：举手选“更靠近源头”或“更靠近海洋”。
+% 核心误区：清理活动无价值；它能减少暴露，也能提供数据，但不是唯一解。
+% 过渡语：更远的海面和水下，难度又会增加。
+\begin{frame}[t]{方法 3：海岸清理与河流拦截}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{海岸清理}\begin{itemize}\item 直接移除可接近的垃圾；\item 可记录类别、地点和时间；\item 但受潮汐、人员和持续来源影响。\end{itemize}
+\column{0.48\textwidth}
+\key{河流拦截}\begin{itemize}\item 尝试在入海前捕捉一部分漂浮物；\item 需要考虑洪水、航运、野生动物和维护；\item 不能替代上游减量和收集系统。\end{itemize}
+\end{columns}
+\vspace{0.45cm}\textbf{适合本项目的数据问题：}在哪里、什么季节、哪类物品更值得优先调查？
+\source{海岸监测与清理：NOAA Marine Debris Program；UNEP, 2021。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：请学生为“水下机器人”补一条限制。
+% 核心误区：有机器人就不需要人和规则。
+% 过渡语：这些方法为什么需要先知道垃圾在哪里？
+\begin{frame}[t]{方法 4：海面与水下打捞 -- 工具越远，信息越重要}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{海面打捞}\begin{itemize}\item 适合某些漂浮物；\item 受风、浪、潮流和目标形态影响；\item 需避免误捕或干扰生物。\end{itemize}
+\column{0.48\textwidth}
+\key{水下打捞 / 机器人}\begin{itemize}\item 可接近人难到达的位置；\item 光线、能见度、深度与成本更复杂；\item 需要可靠识别和人工安全检查。\end{itemize}
+\end{columns}
+\source{水下监测与自动化背景：Đuraš et al., 2024；UNEP, 2021。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：8 分钟
+% 互动方式：四组各负责一种方案，完成矩阵后交换一张“质疑卡”。
+% 核心误区：一个方案只会有优点或缺点。
+% 过渡语：无论用哪种方法，先发现垃圾在哪里都是难题。
+\begin{frame}[t]{互动 6：如果你是海洋保护工程师}
+\begin{activitybox}
+\textbf{情境：}你要为一个海滩设计第一轮治理方案。请回答：\\[1mm]
+\begin{enumerate}
+\item 源头减量、河流拦截、海岸清理和水下机器人，哪一种先做？为什么？
+\item 它能帮助什么，又可能带来什么限制？
+\item 还需要什么数据，才能把你的选择讲得更可靠？
+\end{enumerate}
+\textbf{请互相追问：}如果预算、天气或能见度改变，你会调整顺序吗？
+\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：请学生列出人工观察员要记录的四件事。
+% 核心误区：人工监测不科学；实际上它很重要，但需标准化。
+% 过渡语：图像识别不是因为人不努力，而是因为场景本身困难。
+\begin{frame}[t]{人工监测很重要，但并不轻松}
+\begin{itemize}
+\item 调查者要记录：地点、时间、海岸长度或面积、物品类别、件数、照片和方法；
+\item 不同人可能给同一物品不同类别；小碎片、被遮挡物和水下物体更难看清；
+\item 结果还受天气、潮汐、能见度、调查次数和取样规则影响；
+\item 标准化记录让不同地点或不同月份的比较更可信。
+\end{itemize}
+\source{监测方法背景：NOAA Marine Debris Monitoring and Assessment Project。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：逐条问“这个困难会让模型漏掉，还是误报？”
+% 核心误区：AI 识别失败一定是“程序坏了”。
+% 过渡语：水下场景会把这些困难叠加在一起。
+\begin{frame}[t]{为什么“发现在哪里、是什么、多少个”本身很难？}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}\item 垃圾会漂浮、下沉、破碎、被遮挡；\item 背景有沙、石头、海草、动物和阴影；\item 同一类别的形状、颜色、大小差异很大。\end{itemize}
+\column{0.48\textwidth}
+\begin{itemize}\item 一张图可能看不出真实尺寸和距离；\item 同一物体可能被重复拍到；\item “数量”要先规定计数单位：件、面积、质量还是比例？\end{itemize}
+\end{columns}
+\vspace{0.45cm}\key{项目问题不是只问“有没有垃圾”，而是问“怎样可靠地记录它”。}
+\source{水下图像数据挑战：Đuraš et al., 2024。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：学生用“光线、颜色、背景、形态”各造一个难题。
+% 核心误区：把照片调亮就一定能识别正确。
+% 过渡语：因此 AI 的角色应当是提供可检查的线索。
+\begin{frame}[t]{水下图像为什么特别难？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[flow] (light) {光线\\深度与散射改变亮度};
+\node[flow,right=of light] (color) {颜色\\水体吸收与偏色};
+\node[flow,right=of color] (scene) {背景\\海草、沙地、岩石、动物};
+\node[flow,right=of scene] (shape) {形态\\破碎、遮挡、模糊、漂浮};
+\end{tikzpicture}
+\end{center}
+\vspace{0.50cm}
+\begin{itemize}
+\item 训练时看过的地点、相机和光线，可能和新地点不同；
+\item 这叫\key{域差异（domain shift）}：模型在新环境里可能表现变差；
+\item 所以需要多样数据、测试集和人工复核。
+\end{itemize}
+\source{Đuraš et al., 2024，关于水下成像变化与跨地点泛化。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：让学生从图上选一个标注，说出“位置”和“类别”两种输出。
+% 核心误区：框或轮廓就是完全正确的事实。
+% 过渡语：把 AI 的帮助和人的责任放到同一条工作流中。
+\begin{frame}[t]{计算机视觉可以提供什么帮助？}
+\begin{center}
+\begin{tikzpicture}[node distance=0.45cm]
+\node[flow] (img) {输入图片\\来自海岸、无人机或水下相机};
+\node[flow,right=of img] (prep) {基础处理\\检查清晰度与方向};
+\node[flow,right=of prep] (model) {识别模型\\类别与位置候选};
+\node[flow,right=of model] (review) {人工复核\\统计、解释与行动};
+\draw[arrow] (img)--(prep); \draw[arrow] (prep)--(model); \draw[arrow] (model)--(review);
+\end{tikzpicture}
+\end{center}
+\vspace{0.42cm}
+\begin{itemize}\item 扩大重复观察的速度；\item 帮助标出候选位置与类别；\item 输出可视化结果；\item \textbf{不能替代}数据质量、现场知识和安全判断。\end{itemize}
+\source{SeaClear 数据集与自动水下识别背景：Đuraš et al., 2024。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：全班用一句话补全问题中的三个空。
+% 核心误区：问题写得越大越好。
+% 过渡语：问题明确后，才能描述我们真正要做的原型。
+\begin{frame}[t]{项目核心研究问题}
+\begin{tcolorbox}[colback=SoftGray,colframe=DeepBlue,boxrule=1pt]
+\begin{center}\fontsize{22}{27}\selectfont
+怎样让一个图像工具帮助我们更可靠地发现\\
+\key{哪里}可能有海洋垃圾、\key{是什么}、\key{大约有多少}？
+\end{center}
+\end{tcolorbox}
+\vspace{0.25cm}
+\begin{itemize}\item 不是“让电脑永远不犯错”；\item 而是设计可测试、可解释、可改进的流程；\item 并把结果连接到具体环保建议。\end{itemize}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：请学生给每一格加一个“人需要检查”的点。
+% 核心误区：最终作品只是一张识别截图。
+% 过渡语：接下来八周，每一课都会补上一块能力拼图。
+\begin{frame}[t]{最终原型：从一张图片到一个可展示的软件作品}
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm]
+\node[flow] (upload) {读取图片};
+\node[flow,right=of upload] (detect) {识别垃圾\\与部分类型};
+\node[flow,right=of detect] (count) {标出位置\\统计数量/比例};
+\node[flow,right=of count] (chart) {可视化结果\\提出建议};
+\draw[arrow] (upload)--(detect); \draw[arrow] (detect)--(count); \draw[arrow] (count)--(chart);
+\end{tikzpicture}
+\end{center}
+\vspace{0.45cm}
+\textbf{展示时要说清楚：}输入是什么、模型输出什么、哪里可能错、建议依据什么数据。
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：4 分钟
+% 互动方式：请学生选一周，说出它解决原型中的哪一个问题。
+% 核心误区：AI 项目只在“训练模型”那一周开始。
+% 过渡语：回到今天的三个关键词，做一次收束。
+\begin{frame}[t]{未来 8 周：每一步都服务于同一个项目主线}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{1.4cm}X >{\bfseries}p{1.4cm}X}
+\toprule
+第 1 周 & 问题、证据与目标 & 第 5 周 & 机器的“眼睛”：图像处理\\
+第 2 周 & 从认识 AI 到使用 AI & 第 6 周 & 训练与评价识别模型\\
+第 3 周 & 机器学习概念与工具配置 & 第 7 周 & 做出可用 MVP\\
+第 4 周 & 数据分析与统计 & 第 8 周 & Demo Day：展示、解释与反思\\
+\bottomrule
+\end{tabularx}
+\vspace{0.45cm}\key{今天的任务：}把问题问清楚，给后面每一步一个可靠起点。
+\source{课程总纲：AI课程规划《拯救海龟计划》。}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：3 分钟
+% 互动方式：展示作品草图，要求学生指出“哪一环可能出错”。
+% 核心误区：可视化比数据边界更重要。
+% 过渡语：课末用一张 Exit Ticket 检查自己的问题有没有升级。
+\begin{frame}[t]{你最终会完成一个怎样的项目？}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\key{可展示的界面}\begin{itemize}\item 上传或读取一张图片；\item 显示类别与位置候选；\item 显示数量、比例或简单图表；\item 写出数据边界与建议。\end{itemize}
+\column{0.48\textwidth}
+\key{可展示的证据}\begin{itemize}\item 标签规则和数据来源；\item 测试结果与模型错误；\item 哪些结论只是模拟或初步线索；\item 项目组下一步要验证什么。\end{itemize}
+\end{columns}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：6 分钟
+% 互动方式：安静完成后两人交换，互相问一个追问。
+% 核心误区：答案必须“正确”；重点是问题是否具体、可验证。
+% 过渡语：最后看参考资料如何支持今天的每一条关键结论。
+\begin{frame}[t]{Exit Ticket：把一个大问题变成可研究的问题}
+\begin{activitybox}
+\textbf{请用 3 分钟回答：}
+\begin{enumerate}
+\item 我今天确认的一条事实（带来源或“需要核对”）；
+\item 我仍不确定的一件事；
+\item 我想让 AI 图像工具帮助回答的一个具体问题；
+\item 我会怎样检查 AI 的结果有没有可能错。
+\end{enumerate}
+\textbf{带到第 2 课：}你的问题是否具体、可验证、能和图像或数据连接？
+\end{activitybox}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：1 分钟
+% 互动方式：无；提示学生参考资料是可追溯的证据。
+% 核心误区：参考文献只是最后才需要的格式。
+% 过渡语：结束。
+\begin{frame}[t]{参考文献 I：官方报告与监测资料}
+\small
+\begin{itemize}
+\item United Nations Environment Programme. 2021. \textit{From Pollution to Solution: A Global Assessment of Marine Litter and Plastic Pollution}. \url{https://wedocs.unep.org/handle/20.500.11822/36963}
+\item NOAA National Ocean Service. 2020. “What is Marine Debris?” \url{https://oceanservice.noaa.gov/facts/marinedebris.html}
+\item NOAA Marine Debris Program. 2023. “Microplastics.” \url{https://marinedebris.noaa.gov/what-marine-debris/microplastics}
+\item NOAA Marine Debris Program. “Marine Debris Monitoring and Assessment Project.” \url{https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project}
+\item IUCN SSC Marine Turtle Specialist Group. “Red List Assessments.” \url{https://www.iucn-mtsg.org/statuses}
+\end{itemize}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：1 分钟
+% 互动方式：无；指出 DOI 是可追溯研究的地址。
+% 核心误区：一篇论文可以代表所有地点和年份。
+% 过渡语：下一页记录图片与图表来源。
+\begin{frame}[t]{参考文献 II：海龟、海洋垃圾与图像识别研究}
+\small
+\begin{itemize}
+\item Jambeck, J. R., et al. 2015. “Plastic Waste Inputs from Land into the Ocean.” \textit{Science} 347(6223): 768--771. DOI: \url{https://doi.org/10.1126/science.1260352}
+\item Schuyler, Q., et al. 2014. “Global Analysis of Anthropogenic Debris Ingestion by Sea Turtles.” \textit{Conservation Biology} 28(1): 129--139. DOI: \url{https://doi.org/10.1111/cobi.12126}
+\item Schuyler, Q. A., et al. 2016. “Risk Analysis Reveals Global Hotspots for Marine Debris Ingestion by Sea Turtles.” \textit{Global Change Biology} 22(2): 567--576. DOI: \url{https://doi.org/10.1111/gcb.13078}
+\item Lynch, J. M. 2018. “Quantities of Marine Debris Ingested by Sea Turtles.” \textit{Environmental Science \& Technology} 52(21): 12026--12038. DOI: \url{https://doi.org/10.1021/acs.est.8b02848}
+\item Đuraš, A., Wolf, B. J., Ilioudi, A., Palunko, I., \& De Schutter, B. 2024. “A Dataset for Detection and Segmentation of Underwater Marine Debris in Shallow Waters.” \textit{Scientific Data} 11. DOI: \url{https://doi.org/10.1038/s41597-024-03759-2}
+\end{itemize}
+\end{frame}
+
+% TEACHER NOTE:
+% 建议讲解时间：1 分钟
+% 互动方式：无；提示教师课前复核动态网页与许可。
+% 核心误区：网页图片默认可以任意使用。
+% 过渡语：课程结束。
+\begin{frame}[t]{参考文献 III：图片、图表与素材说明}
+\small
+\begin{itemize}
+\item Slide 2：U.S. Fish and Wildlife Service，经 Wikimedia Commons，许可见素材清单。
+\item Slide 5：Equasie, “Plastic in the ocean,” 2018，经 Wikimedia Commons，CC BY-SA 4.0。
+\item Slide 18：NOAA PIFSC / NOAA Marine Debris Program, 2012，经 Wikimedia Commons，CC BY 2.0。
+\item Slides 37--39：Đuraš et al., 2024, PDF pp. 5 and 10, Figures 1, 2 and 7, CC BY 4.0；裁切范围见 `assets\_manifest.csv`。
+\item Slides 12 and 16：UNEP 2021 Synthesis Figures 1 and 2 的精确人工下载说明见 `02\_素材/manual\_download\_list.md`。
+\end{itemize}
+\vspace{0.35cm}
+\key{课前复核：}IUCN 状态和网页许可会更新；使用前请打开来源页确认访问日期。
+\end{frame}
+
+\end{document}

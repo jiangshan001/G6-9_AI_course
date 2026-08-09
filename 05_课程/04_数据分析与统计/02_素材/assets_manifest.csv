@@ -1,0 +1,3 @@
+asset_id,filename,asset_type,source_url,creator_or_organisation,licence,used_in,notes
+A01,notebook_generated_charts,charts,local:06_数据/marine_debris_sample.csv,course author,generated from simulated teaching data,lesson04 notebooks,Every chart must retain title labels and say simulated teaching data when exported
+A02,statistics_tikz,diagram,local course TeX,course author,original in source,lesson04_zh/en,Concept diagrams are drawn in TeX; not empirical charts

@@ -1,0 +1,69 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor,booktabs,tabularx,enumitem,hyperref,graphicx}
+\definecolor{DeepNavy}{HTML}{123D64}
+\definecolor{OceanBlue}{HTML}{157EB5}
+\definecolor{OceanCyan}{HTML}{24A6B5}
+\definecolor{Sand}{HTML}{F5F0E5}
+\hypersetup{colorlinks=true,linkcolor=DeepNavy,urlcolor=OceanBlue}
+\setlist{itemsep=2pt,topsep=3pt}
+\title{Windows环境配置说明\\AI\_拯救海龟计划}
+\author{课程教师版}
+\date{2026年8月2日}
+\begin{document}
+\maketitle
+\tableofcontents
+\section{先记住一件事}
+本课程不是让学生背命令，而是让学生拥有一个可以重复使用的“项目工作台”。推荐方案是 Miniconda、Python 3.12、JupyterLab 和本目录中的固定依赖。它支持后续的 NumPy、Pandas、Matplotlib、scikit-learn、Pillow 和可选 OpenCV。
+
+这份说明不要求 VPN。网络不稳定时，教师可以使用清华大学 PyPI/conda 镜像，或提前准备离线 wheel 文件。
+
+\section{安装流程}
+\begin{enumerate}
+  \item 从官方 Conda Windows 页面下载 Miniconda Windows x86\_64 安装器。
+  \item 选择 Just Me 和默认安装位置；不要把 conda 手动加入系统 PATH。
+  \item 从开始菜单打开 Anaconda Prompt，进入本目录。
+  \item 双击或运行 \texttt{install\_windows.bat}。
+  \item 看到 \texttt{All required packages imported successfully} 后，运行 \texttt{conda activate turtle\_ai\_course} 和 \texttt{jupyter lab}。
+\end{enumerate}
+
+\section{命令解释}
+\begin{tabularx}{\linewidth}{>{\ttfamily}lX}
+\toprule
+命令 & 作用\\
+\midrule
+conda activate turtle\_ai\_course & 进入本项目独立环境\\
+jupyter lab & 启动本地 Notebook 工作台\\
+python verify\_environment.py & 检查 Python 和课程依赖\\
+python -m pip install -r requirements.txt & 用当前 Python 安装固定版本包\\
+\bottomrule
+\end{tabularx}
+
+\section{中国大陆网络选项}
+安装脚本先使用 PyPI。若下载超时，在已经创建环境后执行：
+\begin{verbatim}
+conda run --name turtle_ai_course python -m pip install -r requirements.txt -i https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple
+\end{verbatim}
+清华帮助页：\url{https://mirror.tuna.tsinghua.edu.cn/help/pypi/}。镜像的同步状态会变化，教师应把成功安装的日期和版本写入 QA 报告。
+
+\section{验证与故障排查}
+\begin{itemize}
+  \item 看到 \texttt{conda is not recognized}：从开始菜单重新打开 Anaconda Prompt。
+  \item 看到 \texttt{jupyter is not recognized}：先 \texttt{conda activate turtle\_ai\_course}，或执行 \texttt{python -m jupyter lab}。
+  \item Notebook 找不到数据：从课程 4 的 \texttt{05\_Notebook} 目录启动，数据相对路径是 \texttt{../06\_数据/marine\_debris\_sample.csv}。
+  \item OpenCV 安装失败：课程 4 不依赖 OpenCV，可以先完成统计课；教师再单独修复 \texttt{cv2}。
+  \item 中文方框：检查 TeX 的 CJK 字体支持；浏览器 Notebook 与 TeX 字体是两个不同问题。
+\end{itemize}
+
+\section{离线准备}
+网络较好时运行：
+\begin{verbatim}
+python -m pip download -r requirements.txt --dest offline_wheels
+python -m pip install --no-index --find-links offline_wheels -r requirements.txt
+\end{verbatim}
+离线包不要包含个人隐私、学生照片或账号信息。Miniconda 安装器也应提前下载并校验 SHA-256。
+
+\section{教师检查}
+在课堂前重新启动一个 Anaconda Prompt，激活环境，运行验证脚本和两个第 3 课 Notebook。特别检查“珺”字在 XeLaTeX PDF 中是否正常显示、Jupyter 图表是否有中文标签，以及学生电脑的文件夹路径是否可读写。
+
+\end{document}

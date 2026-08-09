@@ -1,0 +1,215 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage[english]{babel}
+\input{../../../../06_教师公共资源/教学模板/report_en_preamble.tex}
+\title{\Huge\color{OceanBlue}Saving Sea Turtles\\[0.3em]\Large Background, Problems, and Goals of an AI Marine Debris Monitoring Project}
+\author{Detailed teaching report · Lesson 1}
+\date{2026 edition · for students finishing primary school}
+
+\begin{document}
+\maketitle
+\begin{center}
+\large\color{Coral}Use AI to see marine debris; use action to protect sea turtles.
+\end{center}
+
+\begin{learningbox}
+This two-hour lesson is a problem-discovery journey. Students begin with familiar litter, distinguish marine debris from marine plastic, trace pathways from land and the sea, and read evidence with its limits. They then connect turtle biology with ingestion and entanglement risks, compare governance and monitoring methods, and turn the broad challenge into a testable image-recognition prototype. The goal is not to memorize alarming numbers; it is to ask where a number came from, where it applies, and how better observations could support action.
+\end{learningbox}
+
+\section*{Teacher overview: where the lesson should lead}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.2cm}Y}
+Starting point & “Why is there litter in the sea?”\tabularnewline
+Evidence & Definitions, pathways, monitoring numbers, turtle cases, and conservation categories\tabularnewline
+Thinking habits & Separate observation, estimate, inference, and opinion; check species, place, and method\tabularnewline
+Destination & Describe the input, output, difficulty, and next test for an intelligent monitoring system\tabularnewline
+\end{tabularx}
+
+\section{Lesson route and rhythm}
+\begin{tabularx}{\textwidth}{p{2.5cm}p{2.4cm}Y}
+\toprule
+Time & Segment & Main student activity\\
+\midrule
+0--10 min & Enter the mission & Look at an image; write one observation and one question\\
+10--30 min & Where does litter come from? & Classify, infer sources, and draw a land-to-ocean pathway\\
+30--50 min & Data detectives & Compare three numbers and identify definitions and limitations\\
+50--70 min & Ecological effects & Ingestion, entanglement, habitat and community impacts\\
+70--90 min & Turtle focus & Biology, species differences, and real evidence\\
+90--105 min & Governance and monitoring & Compare clean-up, interception, recovery, people, and vision systems\\
+105--118 min & Project goal & Draw an image-monitoring pipeline with testable outputs\\
+118--120 min & Exit ticket & One piece of evidence, one limitation, one next step\\
+\bottomrule
+\end{tabularx}
+
+\section{From beach litter to marine debris}
+\subsection{A working definition in everyday language}
+\keyterm{Marine debris} can be introduced as a human-made object that should not be in a marine or coastal environment but has been left there. NOAA's working definition focuses on manufactured items that are lost, discarded, or abandoned, intentionally or accidentally, and end up in the ocean or along the coast\cite{noaa_marine_debris_2020}. This matters for two reasons: marine debris is not only plastic, and the environmental location and history of an object matter as much as its material.
+
+Common categories include bags, bottles, packaging, foam, fishing nets, line, and rope. They also include metal, glass, paper, rubber, wood, and abandoned fishing gear. \keyterm{Marine plastic} is the plastic portion of marine debris; the two terms are therefore not interchangeable.
+
+\begin{activitybox}
+\textbf{Look, then infer (8 minutes).} Show `plastic_in_ocean.jpg` and familiar objects. Each group records: What material do we see? Where might it have come from? Do we know that it has already entered the ocean? Every final sentence must begin “I observe ... therefore I infer ...,” so observation and inference remain separate.
+\end{activitybox}
+
+\subsection{Macroplastics and microplastics}
+\keyterm{Macroplastics} are larger plastic objects or fragments that are easy to see. \keyterm{Microplastics} are commonly defined as plastic particles or fragments smaller than 5 mm\cite{noaa_microplastics_2023}. Size is not a simple danger ranking: a large lost net can entangle an animal, while tiny particles are harder to see and can be ingested by many organisms.
+
+\begin{evidencebox}
+\textbf{Boundary to state aloud:} “Smaller than 5 mm” is a common definition, not a guarantee that all studies used the same mesh size, location, or chemical analysis. A definition makes comparison possible; method differences still affect results.
+\end{evidencebox}
+
+\section{How debris reaches the ocean}
+\subsection{Two major source chains}
+Land-based sources include streets, schools, tourist beaches, storm drains, rivers, and wastewater systems. Sea-based sources include fishing, shipping, aquaculture, and recreational boating, as well as lost or discarded gear. A bottle may travel from a street into a drain, river, and beach; a fishing net may be lost directly at sea.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.15cm and 1.25cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=2.8cm,minimum height=0.8cm},arrow/.style={-{Latex},very thick,draw=Coral}]
+\node[box] (land) {Land litter\\and streets};
+\node[box,right=of land] (river) {Stormwater\\and rivers};
+\node[box,right=of river] (coast) {Coasts\\and ports};
+\node[box,right=of coast] (sea) {Nearshore\\and open sea};
+\draw[arrow] (land)--(river);
+\draw[arrow] (river)--(coast);
+\draw[arrow] (coast)--(sea);
+\node[box,below=1.2cm of coast] (gear) {Sea activities:\\nets, line, rope};
+\draw[arrow] (gear)--(coast);
+\draw[arrow] (gear)--(sea);
+\end{tikzpicture}
+\end{center}
+\sourcecaption{Pathway diagram drawn for this course; framework informed by UNEP's source-to-sea approach\cite{unep_source_sea_2025} and NOAA's marine debris definition\cite{noaa_marine_debris_2020}.}
+
+\lessonquestion{If the same bottle is collected on a street, washed into a beach, or observed offshore, how would the monitoring record differ?}
+
+\subsection{Why numbers do not always match}
+Using population, waste-management, and coastal-discharge models, Jambeck and colleagues estimated that about 4.8--12.7 million metric tonnes of land-based plastic waste entered the ocean in 2010\cite{jambeck2015plastic}. This is not a weighing of every piece of plastic in the sea. It is a model estimate for a year and a defined source scope. UNEP's global assessment treats plastic as a major part of marine litter and emphasizes the full source-to-sea chain\cite{unep_pollution_solution_2021,unep_source_sea_2025}.
+
+\begin{tabularx}{\textwidth}{p{3.4cm}Y}
+\toprule
+Number or claim & Questions to add before interpreting it\\
+\midrule
+Global model estimate & Which year? Land-based or all sources? Mass or item count?\\
+Beach-survey item count & How much coastline, how many visits, and could small pieces be seen?\\
+Floating observation & What did wind, tide, current, visibility, and buoyancy change?\\
+Microplastic concentration & What mesh and laboratory method, depth, and location were used?\\
+\bottomrule
+\end{tabularx}
+
+\begin{activitybox}
+\textbf{Data detective (10 minutes).} Give groups three cards: “plastics are at least 85\% of marine litter,” “the 2010 land-based estimate is 4.8--12.7 million tonnes,” and “52\% of a beach is plastic.” Students may not answer only true or false; they must add at least two of source, year, scope, and method. The 52\% card comes from an upper-bound feeding-risk model, not a universal beach census\cite{schuyler2016risk}.
+\end{activitybox}
+
+\section{How debris affects marine ecosystems}
+\subsection{Four direct pathways}
+\begin{enumerate}
+\item \keyterm{Ingestion}: animals may mistake bags, foam, or fragments for food. Effects can include a blocked digestive tract, wounds, a false feeling of fullness, or reduced energy.
+\item \keyterm{Entanglement}: nets, line, rope, and straps may wrap around flippers, wings, necks, or bodies, limiting swimming and feeding.
+\item \keyterm{Habitat change}: debris can cover coral, seagrass, and beaches, changing light, friction, and sediment conditions. Floating objects may also transport organisms.
+\item \keyterm{Food webs and communities}: microplastic risks require attention to dose, exposure time, species, and environment. Fisheries, tourism, clean-up costs, and coastal communities can also be affected.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.43\textwidth]{plastic_in_ocean.jpg}\hfill
+\includegraphics[width=0.43\textwidth]{entangled_green_sea_turtle.jpg}
+\caption{Observation materials for marine plastic and entanglement. The images are prompts, not universal statistics.}
+\sourcecaption{Left: Equasie/Wikimedia Commons, CC BY-SA 4.0; right: NOAA PIFSC/Wikimedia Commons, CC BY 2.0; full links and permissions are in `02_素材/assets_manifest.csv`.}
+\end{figure}
+
+\subsection{Why people and livelihoods belong in the problem}
+Beach debris can reduce visitor experience and require time and money to remove. Lost gear creates ghost-fishing risk and may affect fishing safety. Coastal communities balance conservation, income, access, and clean-up costs. Avoid labeling one group as “the problem”; ask instead: Which action reduces the source? Who can carry it out? How will we know whether it worked?
+
+\section{Turtle focus: “sea turtle” is not one statistical category}
+\subsection{Biology and risk}
+Sea turtles are reptiles that must surface to breathe. They may dive for long periods, then return to the surface. Diet, migration range, and risk can differ between juveniles and adults. Floating plastic bags can sometimes resemble jellyfish or other soft prey in shape, transparency, or movement. This helps explain a possible ingestion pathway, but it is not accurate to say that every turtle mistakes every bag for a jellyfish. Risk depends on species, age, location, food availability, and plastic type.
+
+Lost nets, line, and rope can restrict swimming or feeding. In severe cases, entanglement can interfere with surfacing. \keyterm{That creates a connection between entanglement and breathing}, but each incident should still be interpreted using rescue records or research evidence; a photograph alone cannot establish a global count.
+
+\subsection{Seven species and conservation status}
+The IUCN Marine Turtle Specialist Group lists seven sea turtle species. The table below is a global overview. Regional populations can have different statuses, so a global category cannot replace local management evidence\cite{iucn_mtsg_statuses_2026,iucn_marine_turtle_2025}.
+
+\begin{tabularx}{\textwidth}{p{3.7cm}p{2.2cm}Y}
+\toprule
+Species & Global overview & Boundary for interpretation\\
+\midrule
+Green turtle \textit{Chelonia mydas} & Least Concern (LC) & The global category does not mean every regional population is safe.\\
+Loggerhead \textit{Caretta caretta} & Vulnerable (VU) & Population trends differ by region; consult local assessments.\\
+Leatherback \textit{Dermochelys coriacea} & Vulnerable (VU) & Some regional units are CR, EN, or DD; Pacific populations need attention.\\
+Hawksbill \textit{Eretmochelys imbricata} & Critically Endangered (CR) & Do not substitute the green turtle category.\\
+Kemp's ridley \textit{Lepidochelys kempii} & Critically Endangered (CR) & Distribution and population history are regional.\\
+Olive ridley \textit{Lepidochelys olivacea} & Vulnerable (VU) & Interpret with nesting beaches and migration routes.\\
+Flatback \textit{Natator depressus} & Data Deficient (DD) & “Data deficient” means evidence is insufficient for a category, not “no risk.”\\
+\bottomrule
+\end{tabularx}
+
+\begin{evidencebox}
+The IUCN 2025 global assessment covered 48 populations of six species. It reported declines in many threats while highlighting continued action for leatherbacks and Pacific populations. Conservation status can change as evidence changes, so teaching materials should show an access date rather than presenting labels as permanent\cite{iucn_marine_turtle_2025}.
+\end{evidencebox}
+
+\subsection{Turtles in ecosystems}
+Different turtle species can influence seagrass beds, coral reefs, beach nutrient cycling, and food relationships. Students do not need to memorize a slogan such as “turtles are important.” Instead, they should build a possible causal chain: if one population changes, which food, habitat, or other organisms might change with it? Write “may” at each step unless a specific study supports a stronger claim.
+
+\section{From source reduction to intelligent monitoring}
+\begin{tabularx}{\textwidth}{p{3cm}p{4cm}Y}
+\toprule
+Method & What it can do & Remaining difficulty\\
+\midrule
+Source reduction and reuse & Prevent some single-use items & Requires design, policy, industry, and consumer choices.\\
+Recycling, incineration, landfill & Manage waste already produced & Sorting, cost, emissions, and final destination matter.\\
+Beach clean-up & Quickly removes visible debris & Does not stop upstream input; microplastics and intertidal debris are hard.\\
+River interception & Captures some floating items before the ocean & Water level, floods, maintenance, and animal passage matter.\\
+Surface or underwater recovery & Removes floating or sunken large objects & Large area, cost, visibility, and ecological disturbance.\\
+Human surveys & Record categories, place, and context & Slow, observer-dependent, and hard at night or underwater.\\
+Drones, robots, computer vision & Expand coverage and support repeated observation & Need good data, validation, and human review.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Why “where, what, and how many” is hard}
+Underwater images may be turbid, reflective, dim, and color-shifted. Sea grass, coral, rock, and debris can have similar shapes. A net may be folded, hidden, or partly visible. A survey also needs time, place, tide, and method. The SeaClear study provides an underwater marine-debris dataset and treats cross-scene robotics, object classes, and instance annotations as practical issues\cite{panetta2024seaclear}. This is the project lesson: AI is not a magic eye. It needs a precise task, suitable data, and a checking process.
+
+\section{Project goal: a prototype that can be tested step by step}
+The final goal is not a global “ocean-debris solver.” It is a \keyterm{prototype that identifies marine debris in images}. It can grow through the following layers:
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.9cm,box/.style={rounded corners,draw=OceanBlue,fill=SeaFoam,align=center,minimum width=3.4cm,minimum height=0.75cm},arrow/.style={-{Latex},thick,draw=Coral}]
+\node[box] (input) {Upload or read\\environment image};
+\node[box,right=of input] (prep) {Basic processing:\\resize and organize};
+\node[box,right=of prep] (detect) {Recognize debris\\and some classes};
+\node[box,below=of detect] (locate) {Mark locations\\and counts};
+\node[box,left=of locate] (visual) {Visualize results\\and proportions};
+\node[box,left=of visual] (action) {Make testable\\conservation advice};
+\draw[arrow] (input)--(prep)--(detect)--(locate)--(visual)--(action);
+\end{tikzpicture}
+\end{center}
+
+\begin{activitybox}
+\textbf{If you were a marine-protection engineer (12 minutes).} Choose one first priority: locate debris, distinguish nets, count hotspots, or reduce false positives. Complete the project-question template with the object, image source, model output, consequence of an error, and a small test set. Each group gives a 60-second rationale.
+\end{activitybox}
+
+\section{Activity guide: let evidence drive discussion}
+\begin{enumerate}
+\item \textbf{Observe before guessing:} record shape, color, and position before naming an object. Ask, “What else could explain this?”
+\item \textbf{Map a source route:} place the same object at land, river, beach, and offshore nodes. Identify an interception point and a possible responsible actor.
+\item \textbf{Rank risk:} compare bag, net, line, foam, and bottle on possible turtle risk and detectability. “Most dangerous” and “most common” are not the same.
+\item \textbf{Compare solutions:} score source reduction, early detection, low ecological disturbance, and affordability. There is no single correct score; reasons and limits matter.
+\item \textbf{Exit ticket:} “One reliable number is ...; its boundary is ...; I want AI to help me detect ... .”
+\end{enumerate}
+
+\begin{teacherbox}
+When a student says “sea turtles are going extinct,” ask: “Which species, which region, and what evidence?” Conservation education should make the problem real while preserving hope and agency. Do not use unverified images as statistical evidence.
+\end{teacherbox}
+
+\section{Closing and bridge to Lesson 2}
+Students should be able to explain that marine debris is broader than plastic; numbers depend on definitions and methods; turtle risk differs by species and region; governance combines source reduction and monitoring; and the first step in an AI prototype is to turn “see the problem” into an observable, labelable, testable task. Lesson 2 asks what AI is, how it differs from a fixed-rule program, and why an AI output must not be copied without checking.
+
+\section*{Teacher checklist}
+\begin{itemize}
+\item Students distinguish marine debris, marine plastic, macroplastics, and microplastics.
+\item Students can name one land-based and one sea-based pathway.
+\item Students can state the year, scope, or method limit of one number.
+\item Students do not collapse the seven turtle species into one conservation category.
+\item Each group proposes a prototype goal with an input, output, and test.
+\end{itemize}
+
+\section*{References}
+\bibliographystyle{plain}
+\bibliography{lesson01_references}
+\end{document}

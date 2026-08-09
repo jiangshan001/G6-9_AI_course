@@ -1,0 +1,468 @@
+\PassOptionsToClass{fontset=fandol}{ctexart}
+\documentclass[11pt,a4paper]{ctexart}
+
+% Lesson 5 handout. Compile with XeLaTeX from this directory.
+\setCJKmainfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKsansfont[Path=../../../../02_公共素材库/字体/,BoldFont=NotoSansSC-VF.ttf,ItalicFont=NotoSansSC-VF.ttf,BoldItalicFont=NotoSansSC-VF.ttf]{NotoSansSC-VF.ttf}
+\setCJKmonofont{FandolFang-Regular}
+
+\usepackage[a4paper,top=2.0cm,bottom=1.9cm,left=2.0cm,right=2.0cm,headheight=24pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{Teal}{RGB}{0,125,137}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+\definecolor{PaleTeal}{RGB}{232,246,244}
+\definecolor{PaleAccent}{RGB}{252,238,233}
+\definecolor{WarmGray}{RGB}{90,90,90}
+
+\hypersetup{colorlinks=true,linkcolor=DeepBlue,urlcolor=DeepBlue}
+\graphicspath{{../../02_素材/示意图/}{../../02_素材/Peas案例/}{../../02_素材/练习图片/}{../../02_素材/海洋垃圾/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.15em,topsep=0.15em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.2em,topsep=0.15em}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{DeepBlue}拯救海龟 · Lesson 5}
+\fancyhead[R]{\color{WarmGray}机器之眼}
+\fancyfoot[C]{\color{WarmGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{DeepBlue}\leaders\hrule height \headrulewidth\hfill}}
+
+\newtcolorbox{keybox}{colback=PaleTeal,colframe=Teal!70!black,boxrule=0.7pt,arc=1.5mm,left=5mm,right=5mm,top=2.5mm,bottom=2.5mm}
+\newtcolorbox{askbox}{colback=PaleAccent,colframe=Accent,boxrule=0.8pt,arc=1.5mm,left=5mm,right=5mm,top=2.5mm,bottom=2.5mm}
+\newtcolorbox{tipbox}{colback=SoftGray,colframe=LineGray,boxrule=0.7pt,arc=1.5mm,left=5mm,right=5mm,top=2.5mm,bottom=2.5mm}
+\newcommand{\term}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\source}[1]{\vspace{0.2em}{\scriptsize\color{WarmGray}来源：#1}}
+\newcommand{\lessonimage}[2]{\begin{center}\includegraphics[width=0.84\linewidth,height=6.5cm,keepaspectratio]{#1}\\[-0.1em]{\small\color{WarmGray}#2}\end{center}}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.5cm}
+\begin{center}
+  {\color{DeepBlue}\fontsize{30}{38}\selectfont\bfseries 机器之眼}\par
+  \vspace{0.25cm}
+  {\color{DeepBlue}\fontsize{21}{28}\selectfont 图像处理与计算机视觉基础}\par
+  \vspace{0.9cm}
+  {\color{Accent}\rule{0.62\linewidth}{1.2pt}}\par
+  \vspace{0.8cm}
+  {\Large 第 5 课：电脑看到的，究竟是什么？}\par
+  \vspace{0.35cm}
+  {\large 海洋垃圾智能监测 AI 项目}\par
+  \vfill
+  {\color{WarmGray}UCharm AI 项目式学习课程}\par
+  \vspace{0.25cm}
+  {\color{WarmGray}建议课堂时长：约 3 小时}\par
+  \vspace{0.25cm}
+  {\color{WarmGray}配套：lesson05\_image\_processing.ipynb}\par
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{先看见问题：电脑不是直接看懂“豌豆”}
+
+人眼看到一张 Peas on Desk 图片时，可能会说：“这里有很多豌豆，下面是一张桌子，还有一些阴影。”电脑没有这样的生活经验。它首先接触到的是一块数字数组。
+
+本课的中心问题是：
+
+\begin{askbox}
+人眼看到的是一张照片，电脑看到的究竟是什么？
+\end{askbox}
+
+我们会把这张照片一步一步变成电脑比较容易处理的形式：
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.22cm,every node/.style={font=\small,align=center}]
+\node[draw=DeepBlue,rounded corners,fill=SoftGray,minimum width=2.4cm,minimum height=0.75cm] (a) {Original\\图片};
+\node[draw=Teal,rounded corners,fill=PaleTeal,minimum width=2.4cm,minimum height=0.75cm,right=of a] (b) {Pixels\\数字小格};
+\node[draw=DeepBlue,rounded corners,fill=SoftGray,minimum width=2.4cm,minimum height=0.75cm,right=of b] (c) {Threshold\\分界规则};
+\node[draw=Accent,rounded corners,fill=PaleAccent,minimum width=2.4cm,minimum height=0.75cm,right=of c] (d) {Objects\\物体};
+\node[draw=Teal,rounded corners,fill=PaleTeal,minimum width=2.4cm,minimum height=0.75cm,right=of d] (e) {Count\\计数};
+\draw[-{Latex},thick,DeepBlue] (a)--(b);
+\draw[-{Latex},thick,DeepBlue] (b)--(c);
+\draw[-{Latex},thick,DeepBlue] (c)--(d);
+\draw[-{Latex},thick,DeepBlue] (d)--(e);
+\end{tikzpicture}
+\end{center}
+
+\section{三小时课堂路线}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\color{DeepBlue}}p{1.9cm}Y>{\raggedleft\arraybackslash}p{2.0cm}}
+\toprule
+Part & 主要问题 & 建议时间\\
+\midrule
+A：Image Basics & Pixel、RGB、Channel、HSV、colour map、Grayscale、Histogram & 35--40 分钟\\
+B：From Image to Objects & Threshold、Binary、Noise、Boundary、Connected Components、Label、Count & 55--65 分钟\\
+C：Measuring Objects & Bounding box、Area、Centroid、Orientation、Skeleton & 40--45 分钟\\
+D：Practice & 新图片、海洋垃圾 Challenge、传统方法为什么失败、Lesson 6 伏笔 & 30--40 分钟\\
+\bottomrule
+\end{tabularx}
+
+\begin{keybox}
+课堂不是连续三个小时讲 Slide。建议节奏是：概念讲解 $→$ 打开 Notebook $→$ 先预测 $→$ 运行 $→$ 观察结果 $→$ 回到 Slide 总结 $→$ 改一个参数再试。
+\end{keybox}
+
+\section{Pixel：图片里的小格子}
+
+\subsection{从图片到数组}
+
+Notebook 中读取图片后，常见的输出是：
+
+\begin{itemize}
+  \item \code{shape = (height, width, channels)}；
+  \item \code{dtype = uint8}，表示很多颜色数字在 0 到 255 之间；
+  \item \code{image[y, x]}，表示取出第 \code{y} 行、第 \code{x} 列的像素。
+\end{itemize}
+
+\lessonimage{pixel_grid.png}{放大后的像素格。每格不是一个“物体”，而是一组颜色数字。}
+
+请注意坐标顺序：数组通常先写行 \code{y}，再写列 \code{x}。如果把行和列弄反，可能会读到另一个位置的像素。
+
+\begin{askbox}
+先问：如果一张 RGB 图片的 shape 是 `(512, 512, 3)`，这三个数字分别可以怎么解释？
+\end{askbox}
+
+\subsection{为什么放大后看见格子？}
+
+屏幕上的连续感来自大量很小的像素。图片越大，像素不一定越多；一张小图片也可能有很多像素，只是每格更小。对电脑来说，重要的是每个位置保存的数值，而不是人眼给它起的名字。
+
+\section{RGB：一个像素的三种颜色信息}
+
+\subsection{三个数字一起决定颜色}
+
+RGB 是最常见的彩色表示方式之一。每个像素有三条 channel：Red、Green、Blue。一个 RGB 像素可以写成：
+
+\[
+  (R,G,B), \qquad 0\le R,G,B\le 255.
+\]
+
+这里不要求学生进行数学推导，只需要会观察“哪个数字变大了”。
+
+\lessonimage{rgb_patches.png}{RGB 色块：改变一个数字，颜色就会变化。}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\color{DeepBlue}}p{3.7cm}Y}
+\toprule
+RGB 示例 & 直观理解\\
+\midrule
+\code{(255,0,0)} & 红色最强，绿色和蓝色为 0，看到红色。\\
+\code{(0,255,0)} & 绿色最强，看到绿色。\\
+\code{(0,0,255)} & 蓝色最强，看到蓝色。\\
+\code{(255,255,255)} & 三种光都很强，接近白色。\\
+\code{(0,0,0)} & 三种光都为 0，接近黑色。\\
+\bottomrule
+\end{tabularx}
+
+\subsection{RGB Detective}
+
+课堂上先给出几个 RGB 三元组，请学生写下猜测，再在 Notebook 中画色块。要强调：预测错了并不是失败，预测让我们知道下一次运行时要观察什么。
+
+\section{RGB Channels：同一张图的三个观察角度}
+
+把彩色图拆成 R、G、B 三张图后，每张图都可以先用灰度显示：亮的地方表示这个 channel 的数值高，暗的地方表示数值低。
+
+\begin{keybox}
+同一个物体在不同 channel 里可能亮度不同。这个差异有时正是我们把 object 和 background 分开的线索。
+\end{keybox}
+
+\lessonimage{peas_channels.png}{Peas 图片的 Original、R、G、B channel。}
+
+课堂提问：为什么绿色豌豆在 G channel 里可能更明显？学生不需要回答“因为算法”，可以从“这个物体反射的颜色比较偏绿”开始说。
+
+\section{Colour Space、HSV 与 Colour Map}
+
+\subsection{RGB 不是唯一方法}
+
+Colour space 是表示颜色的一套坐标方法。RGB 直接记录红、绿、蓝的强弱；HSV 则把颜色拆成更接近日常语言的三个观察角度：
+
+\begin{itemize}
+  \item \term{Hue}：是什么颜色；
+  \item \term{Saturation}：颜色有多浓；
+  \item \term{Value}：有多亮。
+\end{itemize}
+
+\lessonimage{hsv_demo.png}{HSV 的三个直观角度。课堂只观察，不要求记住转换公式。}
+
+\subsection{Palette / Colour Map}
+
+有些图片数组每个像素只保存一个数字。程序可以用 colour map 把数字显示成灰色、紫绿色、红黄色等颜色。这个显示过程像一本查色表：输入数字，查到屏幕颜色。
+
+\lessonimage{colourmap_demo.png}{同一条 0--255 数字梯度的三种显示方式。}
+
+\begin{askbox}
+重要区别：改变 colour map $\ne$ 改变原始数据。换成 `hot` 之后，像素数组里的数字仍然是原来的数字。
+\end{askbox}
+
+\section{Grayscale 与 Histogram}
+
+\subsection{为什么先变灰度？}
+
+很多任务只需要判断“亮或暗”“深或浅”，并不需要完整 RGB。Grayscale 把每个像素压缩成一个主要亮度数值，常见显示范围是 0 到 255。
+
+RGB 的 shape 可能是 `(height,width,3)`；grayscale 的 shape 通常变成 `(height,width)`。空间位置仍然在，但每个位置只保留一个值。
+
+\subsection{Histogram 连接 Lesson 4}
+
+图像 histogram 统计不同亮度范围中有多少像素。它不告诉我们像素在哪里，只告诉我们“某种数字出现得多不多”。
+
+\begin{itemize}
+  \item 左边高：暗像素比较多；
+  \item 右边高：亮像素比较多；
+  \item 两个峰：可能有两类比较不同的区域，例如背景和目标。
+\end{itemize}
+
+这一步自然连接到 Lesson 4：先看数据分布，再选择一个有理由的规则。
+
+\section{Threshold：从照片到 Binary Image}
+
+\subsection{一条分界线}
+
+Threshold 是一个我们选择的数字。例如：
+
+\[
+  \text{pixel value} \geq T \Rightarrow \text{object},
+  \qquad
+  \text{pixel value} < T \Rightarrow \text{background}.
+\]
+
+在代码里常见的写法是：\code{binary = gray > threshold}。结果是布尔数组，只有 True 和 False。
+
+\begin{tabularx}{\textwidth}{>{\bfseries\color{DeepBlue}}p{3.2cm}Y}
+\toprule
+Threshold 太低 & 很多背景也会被选进来，白色区域可能变多。\\
+Threshold 合适 & 目标和背景比较容易分开。\\
+Threshold 太高 & 目标的暗处可能被漏掉，白色区域可能变少。\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Binary 不是真相}
+
+Binary image 只是根据当前规则产生的第一次猜测。后面还会有 noise 清理、connected components 和 area 检查。我们不应该因为一张 binary 图看起来“像答案”就停止检查。
+
+\section{Noise、Boundary 与 Connected Components}
+
+\subsection{Noise}
+
+Threshold 后，纹理、反光和压缩痕迹可能形成小白点或小区域。课程中先使用简单的 area 规则：小于某个面积的区域先忽略。这个规则有用，但也可能误删小目标，所以要观察、调整、解释。
+
+\subsection{Boundary}
+
+Boundary 是物体外边缘。它能帮助我们看见形状、相邻关系和边界是否断开。Boundary 不一定需要知道整个物体内部的所有像素。
+
+\subsection{Connected Components}
+
+如果白色像素互相连接，可以把它们暂时看成一个 component。电脑为每个 component 赋一个 label：0 是 background，1、2、3……是不同的 object。
+
+\begin{keybox}
+Connected Components 的直观问题是：“哪些目标像素连在了一起？”不是“电脑已经知道这是什么东西”。它只根据像素的连接关系编号。
+\end{keybox}
+
+\subsection{Counting}
+
+在背景简单、物体彼此分开时：
+
+\[
+  \text{component count} \approx \text{object count}.
+\]
+
+约等号必须保留，因为两个粘在一起的物体可能只得到一个 component；一个噪声区域也可能被错算成物体。
+
+\section{Peas 完整案例}
+
+PeasOnDesk 是本课主案例。它适合课堂的原因是：背景相对稳定，豌豆和桌面之间有颜色差异，很多物体彼此分开。
+
+\begin{enumerate}
+  \item 读取 Original RGB 图片。
+  \item 观察 grayscale、RGB channels 和 histogram。
+  \item 使用 normalized green 作为每像素的 colour cue。
+  \item 选择 threshold，生成 raw binary mask。
+  \item 去掉很小的噪声区域。
+  \item 用 connected components 给区域编号。
+  \item 用 region properties 过滤、画框、测量和计数。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.18cm,every node/.style={font=\small,align=center}]
+\node[draw=DeepBlue,rounded corners,fill=SoftGray,minimum width=2.3cm,minimum height=0.7cm] (a) {Original};
+\node[draw=Teal,rounded corners,fill=PaleTeal,minimum width=2.3cm,minimum height=0.7cm,right=of a] (b) {Colour cue};
+\node[draw=DeepBlue,rounded corners,fill=SoftGray,minimum width=2.3cm,minimum height=0.7cm,right=of b] (c) {Binary};
+\node[draw=Accent,rounded corners,fill=PaleAccent,minimum width=2.3cm,minimum height=0.7cm,right=of c] (d) {Label};
+\node[draw=Teal,rounded corners,fill=PaleTeal,minimum width=2.3cm,minimum height=0.7cm,right=of d] (e) {Measure / Count};
+\foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[-{Latex},thick,DeepBlue](\u)--(\v);}
+\end{tikzpicture}
+\end{center}
+
+\section{Object Measurement}
+
+\subsection{Bounding Box}
+
+Bounding box 是框住 object 的最小矩形。它提供了 object 的大概位置、宽度和高度，是后面 object detection 中常见的视觉结果。
+
+\begin{tipbox}
+今天的 bbox 来自传统图像处理：我们先 threshold，再从区域几何范围画框。下一节 AI 模型也会输出 bbox，但它找物体的方法不同。
+\end{tipbox}
+
+\subsection{Area}
+
+Area 可以先理解为区域中白色像素的数量。它可以帮助我们：
+
+\begin{itemize}
+  \item 找最大的 object 和最小的 object；
+  \item 发现可能由多个物体粘成的大区域；
+  \item 过滤小 noise。
+\end{itemize}
+
+面积是像素单位，不自动等于厘米、克或现实世界大小。若要把像素换成现实单位，还需要相机距离和标尺等额外信息。
+
+\subsection{Centroid}
+
+Centroid 是 object 的大致中心点。它可以用来画点、追踪物体位置、裁剪一个局部小图。学生只需要记住“中心在哪里”，不需要推导公式。
+
+\subsection{Orientation}
+
+Orientation 描述物体主要长轴的方向。长条垃圾、树枝、吸管和叶片很适合观察它。结果可能接近 horizontal、vertical 或 diagonal。
+
+\section{Skeleton：形状的骨架线}
+
+Skeleton 把一个较粗的二值形状压缩成一条比较细的路线。它保留连接结构、主要方向和大致长度线索，却会丢掉厚度和大部分边界。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.0cm,every node/.style={font=\large,align=center}]
+\node[draw=DeepBlue,rounded corners,fill=SoftGray,minimum width=3.1cm,minimum height=1.0cm] (a) {粗的物体形状};
+\node[draw=Teal,rounded corners,fill=PaleTeal,minimum width=3.1cm,minimum height=1.0cm,right=of a] (b) {Binary mask};
+\node[draw=Accent,rounded corners,fill=PaleAccent,minimum width=3.1cm,minimum height=1.0cm,right=of b] (c) {Skeleton 线};
+\draw[-{Latex},thick,DeepBlue](a)--(b);
+\draw[-{Latex},thick,DeepBlue](b)--(c);
+\end{tikzpicture}
+\end{center}
+
+课堂提问：如果要估计一根树枝的路线，skeleton 可能很有用；如果要知道它有多粗，skeleton 单独就不够了。
+
+\section{新图片练习}
+
+\subsection{Coins / Buttons}
+
+这张图有 9 个相互分开的圆形物体，适合体验：选择一个 channel threshold、生成 binary、label、人工数与 Python 数比较、画 bounding boxes、按 area 排序。
+
+\lessonimage{coins_buttons.png}{Exercise 2--5：干净背景上的圆形物体。}
+
+\subsection{Leaves}
+
+Leaves 图里有 5 片主要叶子，同时加入边框和树枝作为干扰。学生可以先看到所有 components，再思考为什么需要 area 和位置规则来保留主目标。
+
+\lessonimage{leaves.png}{Exercise 6：边界、面积和方向。}
+
+\subsection{Long thin objects}
+
+长条形物体适合观察 orientation 和 skeleton。一个重叠区域也提醒学生：当两个 object 碰在一起时，connected components 可能只给出一个区域。
+
+\lessonimage{long_thin_objects.png}{Exercise 7：形状的方向和骨架。}
+
+\subsection{Simple beach litter}
+
+简单沙滩背景上的 bottle、can 和 lid 是把方法连接回海洋垃圾项目的第一次尝试。它仍然比较规则，所以 channel threshold 还有机会工作。
+
+\lessonimage{simple_beach_litter.png}{Exercise 8：简单海滩背景。}
+
+\section{Final Challenge：规则什么时候失效？}
+
+在复杂海洋场景中，水的颜色、波纹、反光、阴影和垃圾本身的颜色可能非常接近。物体也可能重叠、模糊、变形。此时一个固定 threshold 很难同时做到：
+
+\begin{itemize}
+  \item 不把水面纹理误报为垃圾；
+  \item 不漏掉颜色很接近背景的垃圾；
+  \item 不把重叠物体错算成一个；
+  \item 在不同光线下仍保持稳定。
+\end{itemize}
+
+\lessonimage{marine_debris_hard.png}{Final Challenge：复杂场景不是为了“做对”，而是为了观察失败原因。}
+
+\begin{askbox}
+请回答：找到了什么？漏掉了什么？哪些框错了？如果让 AI 看很多例子，它可以从哪里学习到比一个 threshold 更丰富的变化？
+\end{askbox}
+
+\section{传统图像处理与 AI Vision 的桥}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\color{DeepBlue}}p{5.0cm}Y}
+\toprule
+传统图像处理 & AI Vision Model\\
+\midrule
+我们手动写 rule，例如 `G < 0.72`。 & 从许多有例子的图片中学习模式。\\
+背景简单、光线稳定时很快、透明。 & 对颜色、角度、大小和背景变化可能更有适应性。\\
+规则换环境就可能失效，需要重新调参。 & 也会犯错，需要训练数据、验证和人工检查。\\
+\bottomrule
+\end{tabularx}
+
+\begin{keybox}
+下一节 Lesson 6：让 AI 认出垃圾——Pre-trained Models \& Scene Optimization。今天的 threshold、label、bbox 和 failure analysis，会帮助我们理解 AI 模型输出的视觉结果。
+\end{keybox}
+
+\section{复习清单与 Exit Ticket}
+
+完成本课后，学生应该能用自己的话解释：
+
+\begin{enumerate}
+  \item 图片由 pixels 组成；
+  \item RGB 是三种颜色 channel；
+  \item Grayscale 用一个主要亮度值表示像素；
+  \item Histogram 统计不同亮度范围中的像素数量；
+  \item Threshold 把像素分成 object 和 background；
+  \item Binary image 只有两种状态；
+  \item Connected Components 把相互连接的像素组合成 object；
+  \item Bounding box 是框住 object 的矩形；
+  \item Area、centroid、orientation 是 object 的信息；
+  \item Skeleton 保留形状的大致路线；
+  \item 简单环境适合传统规则，真实海洋环境需要更聪明、更能适应变化的方法。
+\end{enumerate}
+
+\begin{askbox}
+Exit Ticket：今天哪个实验让你第一次感觉“电脑真的在看图”？请用“因为我改变了 \rule{2cm}{0.4pt}，所以我观察到 \rule{2cm}{0.4pt}”写一句话。
+\end{askbox}
+
+\section{教师提示：课堂中反复使用的句式}
+
+\begin{tabularx}{\textwidth}{>{\bfseries\color{DeepBlue}}p{3.2cm}Y}
+\toprule
+LOOK & 你看见了什么？先不要解释原因。\\
+ASK & 我们想让电脑回答什么问题？\\
+PREDICT & 如果改变这个数字，你猜会发生什么？\\
+PROCESS & 这一步把图片变成了什么新的表示？\\
+OBSERVE & 运行结果和预测一样吗？\\
+MEASURE & 有没有数字可以帮助我们比较 object？\\
+EXPLAIN & 结果为什么成功或失败？下一次改什么？\\
+\bottomrule
+\end{tabularx}
+
+\section*{参考资料}
+\addcontentsline{toc}{section}{参考资料}
+
+\begin{enumerate}
+  \item Imperial College London, Department of Bioengineering. \emph{Images and Colourmaps Classroom Practical}. BIOE70036 Practical1 local teaching material, 2026.
+  \item Imperial College London, Department of Bioengineering. \emph{Peas on Desk Classroom Practical}. BIOE70036 Practical2 local teaching material, 2026.
+  \item NumPy Developers. \emph{numpy.histogram documentation}. \href{https://numpy.org/doc/stable/reference/generated/numpy.histogram.html}{NumPy histogram documentation}.
+  \item Matplotlib Developers. \emph{Choosing Colormaps in Matplotlib}. \url{https://matplotlib.org/stable/users/explain/colors/colormaps.html}.
+  \item scikit-image Contributors. \emph{skimage.measure and skimage.morphology API documentation}. \url{https://scikit-image.org/docs/stable/api/skimage.measure.html}.
+\end{enumerate}
+
+\end{document}

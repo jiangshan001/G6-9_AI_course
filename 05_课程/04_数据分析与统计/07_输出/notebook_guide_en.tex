@@ -1,0 +1,75 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{SimSun}
+\setCJKmonofont{SimSun}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{xcolor,booktabs,tabularx,enumitem,hyperref,verbatim,underscore}
+\definecolor{OceanBlue}{HTML}{006D77}
+\definecolor{Coral}{HTML}{E76F51}
+\definecolor{SeaFoam}{HTML}{E6F4F1}
+\hypersetup{colorlinks=true,linkcolor=OceanBlue,urlcolor=OceanBlue}
+\setlist{itemsep=3pt,topsep=4pt}
+\newcommand{\tip}[1]{\par\noindent\colorbox{SeaFoam}{\parbox{0.94\linewidth}{\textbf{Tip:} #1}}\par}
+\title{Jupyter Notebook Guide\\\large Lesson 4: Data Analysis and Statistics}
+\author{Saving Sea Turtles: AI Marine Debris Monitoring Project}
+\date{2 August 2026}
+\begin{document}
+\maketitle
+\begin{tip}{This guide assumes that Lesson 3 setup is complete. The student, teacher-solution, and demo Notebooks run without network access; the CSV is inside the project.}
+\end{tip}
+\section{Start from zero}
+\begin{enumerate}
+\item Open Anaconda Prompt and activate the environment: \texttt{conda activate turtle\_ai\_course}.
+\item Enter the course 4 `05\_Notebook` folder. Start JupyterLab there so `Path("..") / "06_数据"` resolves to the local data folder.
+\item Type \texttt{jupyter lab} and open one of the three files in the browser.
+\item Choose \textbf{Kernel > Restart Kernel and Run All Cells} and confirm that every cell succeeds in order.
+\end{enumerate}
+
+\section{Choosing among the three Notebooks}
+\begin{tabularx}{\linewidth}{p{4.5cm}p{3cm}X}
+\toprule
+File & Suggested time & Use\\
+\midrule
+\texttt{lesson04\_statistics\_student.ipynb} & 45--60 minutes & Student practice; TODOs follow each concept.\\
+\texttt{lesson04\_statistics\_teacher\_solution.ipynb} & 20--30 minutes & Teacher answers with the same structure; run it before demonstrating.\\
+\texttt{lesson04\_statistics\_demo.ipynb} & 10--15 minutes & Short projection path or low-network demonstration.\\
+\bottomrule
+\end{tabularx}
+
+\section{The fixed Notebook order}
+\begin{enumerate}
+\item Import Pandas, NumPy, and Matplotlib.
+\item Read `../06_数据/marine_debris_sample.csv` with a relative path; do not paste a personal absolute path.
+\item Inspect `head()`, shape, and missing values before calculating.
+\item Practice mean, median, mode, proportions, grouped statistics, bar, line, histogram, box, and scatter plots.
+\item Finish with a “chart + number + boundary” statement.
+\end{enumerate}
+
+\begin{verbatim}
+from pathlib import Path
+import pandas as pd
+
+data_path = Path("..") / "06_数据" / "marine_debris_sample.csv"
+df = pd.read_csv(data_path)
+df.head()
+\end{verbatim}
+
+\section{Common errors}
+\begin{tabularx}{\linewidth}{p{4.2cm}X}
+\toprule
+Symptom & First action\\
+\midrule
+File not found & Confirm Jupyter started from `05\_Notebook`; check `../06_数据` and the file name.\\
+No Python kernel & Activate the environment in Anaconda Prompt and restart JupyterLab.\\
+No chart output & Run the import and plotting cells; do not run only the last cell.\\
+Chinese labels show boxes & Use English labels for the first run; teachers can set a local Matplotlib font later.\\
+`NaN` appears in weight & This is a missing-value exercise; do not turn it into zero without a reason.\\
+\bottomrule
+\end{tabularx}
+
+\section{Teacher check and student hand-off}
+Run the teacher version once before class and verify Restart Kernel and Run All. Check chart titles, axes, legends, and units. Students should save the Notebook and one chart or screenshot, then answer: What did I see? What is the data scope? What cannot I conclude? What should be collected next?
+
+\tip{The CSV column `data_kind` says `simulated_teaching_data`. Every claim must retain this boundary; practice data is not a real beach-survey report.}
+\end{document}

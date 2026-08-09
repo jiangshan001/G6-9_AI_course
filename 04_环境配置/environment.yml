@@ -1,0 +1,20 @@
+name: turtle_ai_course
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab=4.6.2
+  - nbconvert=7.17.1
+  - ipykernel=7.3.0
+  - nbformat=5.10.4
+  - numpy=2.5.1
+  - pandas=3.0.5
+  - matplotlib=3.11.1
+  - scikit-learn=1.9.0
+  - pillow=12.3.0
+  - opencv=4.12.*
+
+# If a local conda mirror does not yet carry an exact build, create the
+# environment with this file and then run install_windows.bat. The script
+# uses requirements.txt with pip to complete the exact teaching environment.
