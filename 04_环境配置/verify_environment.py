@@ -12,6 +12,7 @@ REQUIRED_MODULES = {
     "numpy": "numpy",
     "pandas": "pandas",
     "matplotlib": "matplotlib",
+    "SciPy": "scipy",
     "scikit-learn": "sklearn",
     "Pillow": "PIL",
     "OpenCV": "cv2",
@@ -48,7 +49,7 @@ def main() -> int:
         return 1
 
     print("\nAll required packages imported successfully.")
-    print("Next: open the lesson 03 notebooks and run all cells.")
+    print("Next: open the Lesson 4 main Notebook and run all cells.")
     return 0
 
 

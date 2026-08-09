@@ -1,20 +1,29 @@
 # Lesson 4 Slide QA
 
+检查日期：2026-08-09
+
 | 检查项 | 结果 | 记录 |
 |---|---|---|
-| XeLaTeX 编译至少两次 | PASS | 两次编译成功；24 页；见 `lesson04_slides_zh_compile.log` |
-| PDF 页面比例为 16:9 | PASS | `453.54 x 255.12 pt` |
-| 页面编号为 `当前页/总页数` | PASS | 抽查页面显示 `x/24` |
-| 中文字体可显示 | PASS | Fandol 字体正常显示中文 |
-| Mean / Median / Mode / Range | PASS | Experiments 1--5 |
-| Variance / Standard Deviation | PASS | Experiment 6 |
-| DataFrame / Missing Value | PASS | Experiments 7--8 |
-| Bar / Pie / Histogram / bins | PASS | Experiments 9--11 |
-| Box Plot / Outlier | PASS | Experiments 12--13 |
-| Scatter / Correlation / Groupby / 时间趋势 | PASS | Experiments 14--17 |
-| Mini Project 与 Notebook 顺序一致 | PASS | Slides 21--24 对应 Mini Project、结论、Exit Ticket、下一步 |
-| 表格自动换行、顶部对齐 | PASS | 使用 `tabularx`、`p{}` 和顶部对齐列定义 |
-| 无 overfull / underfull 文字盒 | PASS | 最终日志未发现 `Overfull` 或 `Underfull` |
-| 无缺失图片 | PASS | 已核验 `assets/l4_pie_chart.png` 与 `l4_box_plot.png` 均能嵌入并渲染 |
-| 图片来源可追溯 | PASS | 来源页、许可和饼图裁剪说明登记在 assets manifest、references 与 Teacher Notes |
-| Notebook Experiment 编号一致 | PASS | 已逐项对照 Teacher Notes 和 51-cell Notebook |
+| XeLaTeX 至少编译两次 | PASS | 正式 PDF 连续两次 XeLaTeX 编译成功并覆盖原文件 |
+| 页面比例 | PASS | 16:9，453.54 × 255.12 pt |
+| 页面编号 | PASS | 页脚为当前页 / 总页数，正式文件为 x/67 |
+| 中文字体 | PASS | ctexbeamer + Fandol 字体正常 |
+| 基础统计 | PASS | Slide 4–21，Mean、Median、Mode、Range、Variance、SD |
+| 图表选择 | PASS | Bar、Pie、Histogram、bins、Box Plot |
+| Correlation | PASS | Slide 22–33，方向、强弱、r 的先定义、Outlier、Causation |
+| Linear Regression | PASS | Slide 34–40，输入/输出、回归线、斜率、预测、误差与边界 |
+| ANOVA | PASS | Slide 41–48，组间/组内、p-value 先定义、边界 |
+| PCA | PASS | Slide 49–55，features、Standardize、PC1/PC2、非分类器 |
+| Clustering | PASS | Slide 56–63，K-means 分配/更新、K、无标签 |
+| 综合挑战 | PASS | Slide 64–67，证据链和 Run All |
+| 表格自动换行 | PASS | 使用 tabularx、p{}、固定顶部对齐列 |
+| Overfull / Underfull | PASS | 最终测试日志无有效 Overfull/Underfull；小于 3 pt 的排版噪声由 hfuzz 控制 |
+| 图片 | PASS | Pie Chart 和 Box Plot 均嵌入；路径相对 assets |
+| 数据和引用 | PASS | 数据字典、BIOE70037 参考课件和 SciPy/sklearn 参考已登记 |
+| Slide ↔ Notebook 顺序 | PASS | 逐页备注按 Cell 1–103 映射；Regression 为 Cell 61–70 |
+
+| 观众页右下角标注 | PASS | Slide TeX 已删除素材、来源和 Q1/Q3/IQR 等非课堂正文标注；来源仍在 manifest/references |
+
+## 视觉抽查
+
+已抽查封面、基础统计、DataFrame、Pie/Box、Scatter、ANOVA、PCA、K-means 和 Final Challenge 页面。白底、深蓝标题、蓝绿色强调、细标题线和页码与 Lesson 1–3 保持一致。

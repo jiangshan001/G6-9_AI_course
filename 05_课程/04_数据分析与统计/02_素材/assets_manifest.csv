@@ -1,3 +1,7 @@
 asset_id,filename,asset_type,source_url,creator_or_organisation,licence,used_in,notes
 A01,notebook_generated_charts,charts,local:06_数据/marine_debris_sample.csv,course author,generated from simulated teaching data,lesson04 notebooks,Every chart must retain title labels and say simulated teaching data when exported
 A02,statistics_tikz,diagram,local course TeX,course author,original in source,lesson04_zh/en,Concept diagrams are drawn in TeX; not empirical charts
+A03,advanced_statistics_tikz,diagram,local course TeX,course author,original in source,lesson04_slides_zh,Correlation direction/strength, ANOVA group variation, PCA axis intuition, and K-means steps are original classroom diagrams
+A04,pie_chart_wikimedia,downloaded raster,https://commons.wikimedia.org/wiki/File:Pie_Chart.PNG,Carrotkit,Public domain,lesson04_slides_zh,Used as a clean pie chart example; local file assets/l4_pie_chart.png
+A05,boxplot_wikimedia,downloaded vector/raster,https://commons.wikimedia.org/wiki/File:Simple-boxplot.svg,ARAKI Satoru,CC BY-SA 4.0,lesson04_slides_zh,Used as a clean Box Plot example; local file assets/l4_box_plot.png
+A06,bioe70037_reference_logic,local course reference,C:\Users\young\Desktop\Term1\BIOE70037,BIOE70037 course materials,internal teaching reference,LESSON4_ADVANCED_UPDATE_REPORT,Only teaching structure and visual logic were reviewed; original university slide images were not redistributed

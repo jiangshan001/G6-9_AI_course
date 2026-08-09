@@ -1,33 +1,58 @@
 # Lesson 4 Notebook 执行检查
 
-执行日期：2026-08-08
+执行日期：2026-08-09
 
 ## 执行方式
 
-- 工作目录：`05_课程/04_数据分析与统计/05_Notebook`
-- 命令：`py -3.13 -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=120 --ExecutePreprocessor.kernel_name=python3 --output-dir=../07_输出/executed --output=lesson04_data_analysis_executed.ipynb lesson04_data_analysis.ipynb`
-- 目标：等同于 Restart Kernel 后从第一格运行到最后一格。
+工作目录：05_Notebook
+
+命令：
+
+    py -3.13 -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --output=../07_输出/executed/lesson04_data_analysis_executed.ipynb lesson04_data_analysis.ipynb
+
+这相当于 Restart Kernel 后从第一格运行到最后一格。
 
 ## 结果
 
 - 状态：PASS
-- 总单元：51
-- Markdown 单元：30
-- Code 单元：21
-- 执行计数：1–21，连续无跳号
-- 输出对象：26
-- Python 错误：0
-- 绝对路径依赖：0；Notebook 使用相对路径候选读取 `06_数据/marine_debris_data.csv`
-- Cell id：51 个单元均已补齐
-- 执行结果：`07_输出/executed/lesson04_data_analysis_executed.ipynb`
+- 总 Cell：103
+- Markdown Cell：57
+- Code Cell：46
+- Python error output：0
+- 执行顺序：1 → 103，连续完成
+- 执行结果：07_输出/executed/lesson04_data_analysis_executed.ipynb
 
-## 数据核对
+## 路径检查
 
-- CSV 行数：120（不含表头）
-- CSV 列数：10
-- 海滩：4 个
-- 垃圾类别：6 个
-- 缺失重量：1 条，保留为缺失值供课堂讨论
-- 暴雨标记记录：6 条，保留 `after_storm` 备注供 Outlier 讨论
+- Notebook 没有使用 C:\Users\... 绝对数据路径。
+- CSV 通过相对路径候选查找：
+  - ../06_数据/marine_debris_data.csv
+  - 06_数据/marine_debris_data.csv
+  - 05_课程/04_数据分析与统计/06_数据/marine_debris_data.csv
+- 课程主文件仍然只有一个：05_Notebook/lesson04_data_analysis.ipynb。
 
-Windows Anaconda/Jupyter 在控制台产生了 Proactor event-loop 运行时提示，但没有影响执行，也没有生成 Notebook 错误输出。
+## 依赖检查
+
+执行环境为 Python 3.13。实际课堂环境的目标依赖写入 04_环境配置/requirements.txt 和 environment.yml：
+
+- numpy
+- pandas
+- matplotlib
+- scipy
+- scikit-learn
+- jupyter / nbconvert / nbformat / ipykernel
+
+Notebook 在导入 scikit-learn 前固定 OMP_NUM_THREADS=1，并在 PCA 和 K-means 中使用固定 random_state=7，保证课堂结果可重复。
+
+## 数值和图表检查
+
+- Mean、Median、Mode、Range、Variance、Standard Deviation Cell 均有输出。
+- Bar Chart、Pie Chart、Histogram bins=5/10/20、Box Plot 均有输出。
+- Correlation 使用 Scatter Plot 和 pearsonr；Outlier Challenge 计算加入极端点前后的 r。
+- Linear Regression 使用 visitor_count 预测 item_count，分别检查回归线、Slope、Intercept、Prediction 和 Error；预测输入保持在已有调查范围内。
+- ANOVA 使用三个海滩的 f_oneway；输出 F 和 p。
+- PCA 输出 PC1、PC2 的 explained variance ratio，并生成二维 Scatter Plot。
+- K-means 输出 K=3 的标签和中心，并比较 K=2、3、4、5。
+- PCA + K-means 生成最终二维探索图。
+
+PowerShell/Jupyter 可能打印 Windows Proactor event-loop warning；它不是 Notebook error，也没有写入 error output。

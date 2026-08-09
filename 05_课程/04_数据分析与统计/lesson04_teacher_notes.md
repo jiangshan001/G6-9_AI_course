@@ -1,52 +1,53 @@
-# 第 4 课教师说明
+# Lesson 4 教师备注
 
-## 学习目标
+## 课程目标
 
-学生能够：
+本课约 180 分钟，教师和学生使用同一个主 Notebook：
 
-- 解释 Mean、Median、Mode、Range、Variance 和 Standard Deviation 的直观意义；
-- 区分 row、column、head、shape 和缺失值；
-- 区分 Bar Chart、Pie Chart、Histogram、Box Plot 和 Scatter Plot 的问题类型；
-- 观察 Distribution、Outlier、Missing Value 和简单时间趋势；
-- 用简单的 `groupby` 按海滩比较平均件数和总件数；
-- 看到相关关系时主动写出“不能单独证明因果”；
-- 用“观察 + 范围 + 下一步”写出一条不夸大的结论。
+05_Notebook/lesson04_data_analysis.ipynb
 
-## 建议节奏（120 分钟）
+学生需要能够：
 
-| 时间 | Slide / Notebook | 课堂动作 |
-|---:|---|---|
-| 0--8 | Slide 1--2 | 说明 Concept → Code → Observe → Think，打开唯一主 Notebook |
-| 8--28 | Slide 3--8 / Experiment 1--6 | 手算与运行 Mean、Median、Mode、Range、Variance、Standard Deviation |
-| 28--40 | Slide 9--11 / Experiment 7--8 | 读取 CSV，认识 DataFrame，检查 Missing Value |
-| 40--68 | Slide 12--16 / Experiment 9--13 | Bar、Pie、Histogram、bins、Box Plot、Outlier |
-| 68--88 | Slide 17--20 / Experiment 14--17 | Scatter、Correlation、Groupby、时间趋势 |
-| 88--110 | Slide 21--22 / Mini Project | 选证据、画图、写有边界的清理优先级结论 |
-| 110--120 | Slide 23--24 / Exit Ticket | Restart Kernel and Run All，回收五个问题 |
+- 用 Mean、Median、Mode、Range、Variance 和 Standard Deviation 描述一组数据；
+- 根据问题选择 Bar Chart、Pie Chart、Histogram、Box Plot 和 Scatter Plot；
+- 解释 Positive、Negative、No clear、Strong、Weak 和 Correlation coefficient；
+- 说出 Correlation 不等于 Causation，并能举出隐藏变量例子；
+- 用 Linear Regression 解释输入 X、输出 y、回归线、slope、intercept、prediction 和 error，并知道它不能证明因果或支持随意外推；
+- 解释 ANOVA 比较组间差异和组内波动，理解 p-value 的基础直觉；
+- 说出 PCA 是帮助观察高维数据的重新组合方向，不是分类器；
+- 说出 Clustering 没有 Label，K-means 会重复分配点和更新中心；
+- 用 DATA → EVIDENCE → INTERPRETATION → DECISION 写一条有边界的建议。
 
-## 课堂执行规则
+## 分段时间
 
-1. 每个 Experiment 先停在 Markdown 问题处，让学生口头预测；
-2. 运行后先让学生描述“看见了什么”，再补充术语；
-3. 解释必须同时说数据范围、单位和限制；
-4. 空白不自动等于 0，离群值不自动删除，相关不自动等于因果；
-5. 只有在最后的 Mini Project 才使用 `groupby`，避免一开始就把大表格和复杂语法压给学生。
+| 时间 | 内容 | Notebook Cell |
+|---:|---|---:|
+| 0–8 分钟 | 课程节奏与 Notebook 规则 | 1–4 |
+| 8–45 分钟 | 基础统计、图表、缺失值、异常值 | 5–43 |
+| 45–80 分钟 | Scatter、Correlation、r、因果限制、Groupby | 44–60 |
+| 80–105 分钟 | Linear Regression：回归线、斜率、预测和误差 | 61–70 |
+| 105–130 分钟 | ANOVA | 71–78 |
+| 130–155 分钟 | PCA | 79–89 |
+| 155–172 分钟 | K-means 与 PCA + Clustering | 90–100 |
+| 172–180 分钟 | 综合挑战与退出检查 | 101–103 |
 
-## 常见错误
+## 使用细节
 
-- 平均数、中位数和众数混淆；
-- 中位数没有先排序；
-- 把条形图和直方图当成同一种图；
-- bins 改变后以为数据本身改变了；
-- 把箱线图的远点当成错误并删除；
-- 把 `NaN` 当成 0；
-- 把游客数量与垃圾件数的相关写成因果；
-- 把模拟 CSV 的结果写成真实海滩新闻。
+逐页 Slide → Notebook 对应关系、建议提问、预期观察、常见误解和过渡语句见：
 
-## 运行前检查
+03_课件/zh/lesson04_slides_zh_teacher_notes.md
 
-- 先在教师电脑上打开 `05_Notebook/lesson04_data_analysis.ipynb`；
-- 确认 `06_数据/marine_debris_data.csv` 存在；
-- 从第一格执行到最后一格；
-- 确认图表可显示、字体可读、学生能看到相对路径；
-- 保存执行检查结果，不要把执行后的输出当作新的教学源文件。
+教师注意：
+
+1. Cell 1–3 是 Markdown 规则，Cell 4 才是统一导入；
+2. 先让学生预测，再运行代码；不要直接跳到结果；
+3. Linear Regression 只讲趋势估计、范围内预测和误差，不讲最小二乘手算、R²、显著性或多元回归；
+4. ANOVA 只讲整体差异和 p-value 直觉，不讲 Tukey、MANOVA 或 F 分布推导；
+5. PCA 不讲 eigenvalue、eigenvector、covariance matrix 和矩阵分解；
+6. K-means 不讲优化证明和复杂 K 选择，只改变 K 观察结果；
+7. 模拟数据必须始终标注为模拟数据；
+8. 看到缺失值或异常值先问来源，不要自动填 0 或删除。
+
+## 课后检查
+
+执行 Restart Kernel → Run All，确认 103 个 Cell 无 Python 错误；检查输出图表、相对路径、SciPy 和 scikit-learn 依赖，以及随机种子 random_state=7。
