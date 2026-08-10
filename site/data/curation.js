@@ -1,0 +1,367 @@
+(function (global) {
+  global.UCHARM_SITE_CURATION = {
+    repoOverview: {
+      summary:
+        "面向中小学生的项目制 AI / PBL 课程资源库。网站保留原始文件结构，只把老师最常用的课堂资料、备课资料、Notebook、环境配置和公共文献重新组织成更快可读的入口。",
+      links: [
+        {
+          label: "仓库总览 README",
+          summary: "先看课程全貌、五节课入口和文件说明。",
+          path: "README.md",
+        },
+        {
+          label: "中文环境安装指南",
+          summary: "Windows 环境配置、Jupyter 和依赖安装入口。",
+          path: "04_环境配置/中文说明/install_guide_zh.pdf",
+        },
+        {
+          label: "统一来源登记表",
+          summary: "公共文献与课程主张的来源索引。",
+          path: "03_公共文献与资料/source_register.csv",
+        },
+      ],
+    },
+    teacherStart: [
+      {
+        kicker: "先看总览",
+        label: "课程总导航",
+        summary: "从根目录 README 进入整套课程的资料关系。",
+        path: "README.md",
+      },
+      {
+        kicker: "课前配置",
+        label: "中文安装指南",
+        summary: "教师和学生共用的 Windows 配置入口。",
+        path: "04_环境配置/中文说明/install_guide_zh.pdf",
+      },
+      {
+        kicker: "课堂使用",
+        label: "Lesson 4 主 Slide",
+        summary: "数据分析与统计是当前最完整的课堂演示入口之一。",
+        path: "05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf",
+      },
+      {
+        kicker: "实操演示",
+        label: "Lesson 4 主 Notebook",
+        summary: "模拟海洋垃圾数据的教学实操材料。",
+        path: "05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb",
+      },
+    ],
+    resourceZones: [
+      {
+        section: "common-assets",
+        title: "公共素材库",
+        summary: "开放许可图片、字体和授权说明，供多个 Lesson 复用。",
+        links: [
+          {
+            label: "授权与来源说明",
+            path: "02_公共素材库/授权与来源/README.md",
+          },
+          {
+            label: "开放许可图片",
+            path: "02_公共素材库/图片/开放许可/green_sea_turtle.jpg",
+          },
+          {
+            label: "课程字体",
+            path: "02_公共素材库/字体/NotoSansSC-VF.ttf",
+          },
+        ],
+      },
+      {
+        section: "references",
+        title: "公共文献与资料",
+        summary: "统一来源登记表、公共 BibTeX、官方报告与论文。",
+        links: [
+          {
+            label: "公共资料说明",
+            path: "03_公共文献与资料/README.md",
+          },
+          {
+            label: "统一来源登记表",
+            path: "03_公共文献与资料/source_register.csv",
+          },
+          {
+            label: "公共 references.bib",
+            path: "03_公共文献与资料/references.bib",
+          },
+        ],
+      },
+      {
+        section: "environment",
+        title: "环境配置",
+        summary: "Miniconda、Python、Jupyter、安装脚本与环境验证。",
+        links: [
+          {
+            label: "中文安装指南",
+            path: "04_环境配置/中文说明/install_guide_zh.pdf",
+          },
+          {
+            label: "English Guide",
+            path: "04_环境配置/English_Guide/install_guide_en.pdf",
+          },
+          {
+            label: "环境检查脚本",
+            path: "04_环境配置/verify_environment.py",
+          },
+        ],
+      },
+    ],
+    lessons: [
+      {
+        id: "lesson-01",
+        index: 1,
+        folder: "05_课程/01_项目背景与目标",
+        title: "项目背景与目标",
+        subtitle: "从真实海洋垃圾问题进入项目式 AI 学习",
+        summary: "帮助学生观察海洋垃圾与海龟风险，把真实问题转成后续数据、图像与 AI 原型能够逐步回答的项目挑战。",
+        status: "已上传；课前需复核部分素材",
+        statusTone: "neutral",
+        accent: "#0d7a5f",
+        image: "02_公共素材库/图片/开放许可/green_sea_turtle.jpg",
+        focus: ["观察与推测", "项目挑战", "证据与人工复核"],
+        quickLinks: [
+          {
+            label: "课程说明",
+            summary: "本课定位、文件导航与课前建议。",
+            path: "05_课程/01_项目背景与目标/README.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "中文课堂 Slide",
+            summary: "课堂投影使用的中文 Slide PDF。",
+            path: "05_课程/01_项目背景与目标/03_课件/zh/lesson01_slides_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "完整讲义",
+            summary: "中文详细讲义 PDF。",
+            path: "05_课程/01_项目背景与目标/03_课件/zh/lesson01_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "教师说明",
+            summary: "两小时节奏、易错点与人工复核提醒。",
+            path: "05_课程/01_项目背景与目标/lesson01_teacher_notes.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "课堂活动包",
+            summary: "观察、来源猜测与治理优先级活动。",
+            path: "05_课程/01_项目背景与目标/04_课堂活动/lesson01_activity_pack.md",
+            purpose: "课堂使用",
+          },
+          {
+            label: "项目问题模板",
+            summary: "项目问题与证据边界模板。",
+            path: "05_课程/01_项目背景与目标/06_数据/project_question_template.md",
+            purpose: "课堂使用",
+          },
+        ],
+      },
+      {
+        id: "lesson-02",
+        index: 2,
+        folder: "05_课程/02_认识AI",
+        title: "认识 AI",
+        subtitle: "从生活实例到术语边界，理解 AI 与普通程序的差别",
+        summary: "课程围绕手机解锁、推荐系统、聊天机器人和海洋垃圾识别展开，帮助学生区分规则程序、机器学习和生成式 AI，并引入验证、隐私与版权边界。",
+        status: "已上传",
+        statusTone: "success",
+        accent: "#c95f45",
+        image: "02_公共素材库/图片/开放许可/plastic_in_ocean.jpg",
+        focus: ["AI 与普通程序", "核心术语", "安全与边界"],
+        quickLinks: [
+          {
+            label: "课程说明",
+            summary: "本课定位、文件导航与教师起步建议。",
+            path: "05_课程/02_认识AI/README.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "中文课堂 Slide",
+            summary: "可直接播放的中文课堂 Slide。",
+            path: "05_课程/02_认识AI/03_课件/zh/lesson02_slides_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "完整讲义",
+            summary: "中文详细讲义 PDF。",
+            path: "05_课程/02_认识AI/03_课件/zh/lesson02_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "教师说明",
+            summary: "教学节奏、误区提醒与活动组织说明。",
+            path: "05_课程/02_认识AI/lesson02_teacher_notes.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "资料与来源",
+            summary: "术语边界和课堂主张的来源报告。",
+            path: "05_课程/02_认识AI/01_资料/lesson02_source_report.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "轻量练习",
+            summary: "无正式 Notebook 的文本练习入口。",
+            path: "05_课程/02_认识AI/05_Notebook/ai_terms_light_practice.md",
+            purpose: "学生实践",
+          },
+        ],
+      },
+      {
+        id: "lesson-03",
+        index: 3,
+        folder: "05_课程/03_机器学习与工具配置",
+        title: "机器学习与工具配置",
+        subtitle: "概念卡、迷宫示例与 Windows Python 环境搭建",
+        summary: "前半部分用分类与迷宫理解监督学习和强化学习，后半部分完成 Python、Jupyter 及数据分析环境配置，为后续 Notebook 做准备。",
+        status: "已上传",
+        statusTone: "success",
+        accent: "#6f8d2f",
+        image: "02_公共素材库/图片/开放许可/macroplastics_surface_ocean.svg",
+        focus: ["机器学习基础", "强化学习概念", "环境配置"],
+        quickLinks: [
+          {
+            label: "课程说明",
+            summary: "本课导航、运行建议与环境说明。",
+            path: "05_课程/03_机器学习与工具配置/README.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "中文课堂 Slide",
+            summary: "课堂投影使用的中文 Slide。",
+            path: "05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_slides_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "完整讲义",
+            summary: "中文详细讲义 PDF。",
+            path: "05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "教师说明",
+            summary: "备课节奏与环境风险提醒。",
+            path: "05_课程/03_机器学习与工具配置/lesson03_teacher_notes.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "hello_ai Notebook",
+            summary: "第一份课堂 Notebook。",
+            path: "05_课程/03_机器学习与工具配置/05_Notebook/hello_ai.ipynb",
+            purpose: "学生实践",
+          },
+          {
+            label: "environment_check Notebook",
+            summary: "环境检查与依赖验证 Notebook。",
+            path: "05_课程/03_机器学习与工具配置/05_Notebook/environment_check.ipynb",
+            purpose: "学生实践",
+          },
+        ],
+      },
+      {
+        id: "lesson-04",
+        index: 4,
+        folder: "05_课程/04_数据分析与统计",
+        title: "数据分析与统计",
+        subtitle: "从描述统计到“哪个海滩需要优先清理”的 Mini Project",
+        summary: "课程把数据侦探拆成从描述数据、画图看数据到比较数据和做出有边界结论的完整阶梯，是当前最成熟的 Notebook 实操模块。",
+        status: "已上传",
+        statusTone: "success",
+        accent: "#a87312",
+        image: "02_公共素材库/图片/开放许可/entangled_green_sea_turtle.jpg",
+        focus: ["描述统计", "图表与异常值", "Mini Project"],
+        quickLinks: [
+          {
+            label: "课程说明",
+            summary: "本课定位、启动方式与数据边界说明。",
+            path: "05_课程/04_数据分析与统计/README.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "中文课堂 Slide",
+            summary: "与主 Notebook 同步的中文 Slide。",
+            path: "05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "完整讲义",
+            summary: "中文讲义 PDF。",
+            path: "05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "教师说明",
+            summary: "教学节奏、提问与常见错误提醒。",
+            path: "05_课程/04_数据分析与统计/lesson04_teacher_notes.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "主 Notebook",
+            summary: "本课唯一主 Notebook。",
+            path: "05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb",
+            purpose: "学生实践",
+          },
+          {
+            label: "数据字典",
+            summary: "字段含义、限制与课堂解释边界。",
+            path: "05_课程/04_数据分析与统计/06_数据/data_dictionary.md",
+            purpose: "学生实践",
+          },
+        ],
+      },
+      {
+        id: "lesson-05",
+        index: 5,
+        folder: "05_课程/05_图像处理与计算机视觉",
+        title: "图像处理与计算机视觉",
+        subtitle: "从像素、颜色到计数与识别的视觉路线",
+        summary: "课程围绕 Image → Pixels → Colour → Separate objects → Find objects → Count 的路径组织，连接到海洋垃圾识别挑战。",
+        status: "开发中；公开素材许可待确认",
+        statusTone: "warning",
+        accent: "#6e4964",
+        image: "02_公共素材库/图片/开放许可/green_sea_turtle.jpg",
+        focus: ["像素与颜色", "二值化与连通域", "Final Challenge"],
+        quickLinks: [
+          {
+            label: "课程说明",
+            summary: "本课的主要结构与当前边界。",
+            path: "05_课程/05_图像处理与计算机视觉/README.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "中文课堂 Slide",
+            summary: "中文 Slide PDF。",
+            path: "05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "完整讲义",
+            summary: "中文讲义 PDF。",
+            path: "05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf",
+            purpose: "课堂使用",
+          },
+          {
+            label: "Slide 教师备注",
+            summary: "逐页课堂提示与讲解脚本。",
+            path: "05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh_teacher_notes.md",
+            purpose: "教师备课",
+          },
+          {
+            label: "主 Notebook",
+            summary: "图像处理主 Notebook。",
+            path: "05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing.ipynb",
+            purpose: "学生实践",
+          },
+          {
+            label: "课堂活动包",
+            summary: "与视觉概念对应的课堂活动。",
+            path: "05_课程/05_图像处理与计算机视觉/04_课堂活动/lesson05_activity_pack.md",
+            purpose: "课堂使用",
+          },
+        ],
+      },
+    ],
+  };
+})(typeof window !== "undefined" ? window : globalThis);
