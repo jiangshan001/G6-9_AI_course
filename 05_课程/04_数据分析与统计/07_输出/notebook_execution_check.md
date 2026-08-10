@@ -1,5 +1,7 @@
 # Lesson 4 Notebook 执行检查
 
+> 说明：本文件保留的是拆分前单一 Notebook 的历史执行记录；旧文件已移除。Student / Teacher 拆分后的当前 QA 请看 `../lesson04_notebook_QA.md`。
+
 执行日期：2026-08-09
 
 ## 执行方式
@@ -8,7 +10,7 @@
 
 命令：
 
-    py -3.13 -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=180 --output=../07_输出/executed/lesson04_data_analysis_executed.ipynb lesson04_data_analysis.ipynb
+    py -3.13 -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.kernel_name=python3 lesson04_data_analysis_teacher.ipynb
 
 这相当于 Restart Kernel 后从第一格运行到最后一格。
 
@@ -29,7 +31,7 @@
   - ../06_数据/marine_debris_data.csv
   - 06_数据/marine_debris_data.csv
   - 05_课程/04_数据分析与统计/06_数据/marine_debris_data.csv
-- 课程主文件仍然只有一个：05_Notebook/lesson04_data_analysis.ipynb。
+- 当前正式文件为：05_Notebook/lesson04_data_analysis_student.ipynb 与 lesson04_data_analysis_teacher.ipynb。
 
 ## 依赖检查
 

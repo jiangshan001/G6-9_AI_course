@@ -8,6 +8,12 @@
 
 文件共有 120 行：4 个模拟海滩 × 5 个月 × 6 类垃圾。survey_id 只用于课堂定位记录。
 
+## 文件位置与保留范围
+
+- `06_数据/` 是 Lesson 4 的唯一正式数据目录。Student / Teacher Notebook 都从这里用相对路径读取数据。
+- `lesson04_exercise_a_basic_statistics.csv` 至 `lesson04_exercise_e_clustering.csv` 是 Part A–E 的正式 Challenge 数据；目录外 `05_课程/04_数据/` 中曾出现的 B–E 同名 CSV 与这里的文件逐个 SHA-256 完全一致，已作为重复副本移除。
+- `marine_debris_data.csv` 是当前正式 Notebook 的主数据；`marine_debris_sample.csv` 虽不被新的正式 Notebook 读取，但仍被已有 Slide、输出指南和 `99_archive/` 历史材料引用，因此保留在同一个规范数据目录中。
+
 ## 原始字段
 
 | 字段 | 类型 / 单位 | 含义 | 来源与限制 |
@@ -53,6 +59,20 @@ PCA 产生的 PC1 和 PC2 不是原始字段，而是帮助我们观察多列数
 - PCA 和 Clustering 用来探索图形和相似性，不是自动分类器，也不直接产生清理优先级。
 - 真实项目还应记录采样面积、样带长度、天气、潮汐、观察者、称重方法、重复调查和分类版本。
 - 如果未来换成真实数据，必须重新写数据字典、来源、许可和清洗记录。
+
+## Lesson 4 Part Challenge 数据
+
+下面五个文件都是 **Synthetic Teaching Dataset / 模拟教学数据**。它们是为“完整 Part 教学 → 新数据 Challenge”设计的小型课堂数据，不是现场观测，也不支持真实海滩风险结论。
+
+| 文件 | 对应 Part | 主要字段 | 用途 |
+|---|---|---|---|
+| `lesson04_exercise_a_basic_statistics.csv` | Part A | `survey_id`, `survey_date`, `beach_zone`, `plastic_bottle_count`, `survey_note` | Mean、Median、Mode、Range、Variance、Standard Deviation、Histogram / Box Plot |
+| `lesson04_exercise_b_correlation_regression.csv` | Part B | `survey_id`, `survey_date`, `beach_zone`, `visitor_count`, `litter_count`, `wind_speed_kmh`, `survey_note` | Scatter Plot、Pearson correlation、outlier、groupby、Linear Regression |
+| `lesson04_exercise_c_anova.csv` | Part C | `survey_id`, `survey_date`, `beach`, `total_litter_count`, `weather` | 三组均值、Box Plot、one-way ANOVA、p-value |
+| `lesson04_exercise_d_pca.csv` | Part D | `survey_id`, `survey_date`, `plastic_bottle_count`, `plastic_bag_count`, `fishing_net_count`, `aluminum_can_count`, `total_weight_kg`, `visitor_count` | StandardScaler、PCA、PC1 / PC2、loadings |
+| `lesson04_exercise_e_clustering.csv` | Part E | `survey_id`, `survey_date`, `plastic_bottle_count`, `plastic_bag_count`, `fishing_net_count`, `aluminum_can_count`, `total_weight_kg`, `visitor_count` | PCA + K-means，比较 K=2、3、4 |
+
+这些 Challenge 数据的 `survey_id` 和日期只用于课堂定位记录。Part D / E 中没有提供给模型使用的答案标签；学生应根据数值 features 做探索，再回到原始列解释图形。
 
 ## 延伸来源
 

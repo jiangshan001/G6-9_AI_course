@@ -7,4 +7,3 @@
 - `source_report.md`：阅读范围、借鉴关系、简化内容和许可备注。
 - `useful_links.txt`：NumPy、Matplotlib、Pillow、scikit-image 官方文档链接。
 - `build_lesson05_assets.py`：生成本项目原创练习图的可重复脚本。
-- `build_lesson05_notebook.py`：生成课堂主 Notebook 的可重复脚本。

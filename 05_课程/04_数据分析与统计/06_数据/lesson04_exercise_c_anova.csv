@@ -1,0 +1,16 @@
+survey_id,survey_date,beach,total_litter_count,weather
+C01,2026-07-01,beach_north,10,calm
+C02,2026-07-02,beach_north,11,calm
+C03,2026-07-03,beach_north,9,cloudy
+C04,2026-07-04,beach_north,10,calm
+C05,2026-07-05,beach_north,12,windy
+C06,2026-07-01,beach_central,16,calm
+C07,2026-07-02,beach_central,17,cloudy
+C08,2026-07-03,beach_central,15,calm
+C09,2026-07-04,beach_central,16,windy
+C10,2026-07-05,beach_central,18,calm
+C11,2026-07-01,beach_south,20,calm
+C12,2026-07-02,beach_south,21,windy
+C13,2026-07-03,beach_south,19,calm
+C14,2026-07-04,beach_south,22,cloudy
+C15,2026-07-05,beach_south,20,calm

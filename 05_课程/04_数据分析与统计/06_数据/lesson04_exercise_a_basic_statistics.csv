@@ -1,0 +1,12 @@
+survey_id,survey_date,beach_zone,plastic_bottle_count,survey_note
+A01,2026-05-01,north,3,普通工作日
+A02,2026-05-02,north,5,普通工作日
+A03,2026-05-03,north,5,周末
+A04,2026-05-04,north,6,普通工作日
+A05,2026-05-05,north,7,普通工作日
+A06,2026-05-06,north,8,普通工作日
+A07,2026-05-07,north,9,周末
+A08,2026-05-08,north,10,普通工作日
+A09,2026-05-09,north,10,周末
+A10,2026-05-10,north,10,普通工作日
+A11,2026-05-11,north,27,活动日

@@ -1,7 +1,8 @@
 asset_id,kind,path_or_source,used_on,license_or_note
 l04-diagrams,diagram,inline TikZ in lesson04_slides_zh.tex,slides 2-60,original course diagrams for concepts and classroom prompts
 l04-data,data,../../06_数据/marine_debris_data.csv,Notebook-linked slides,synthetic teaching dataset; see data_dictionary.md
-l04-notebook,teaching_material,../../05_Notebook/lesson04_data_analysis.ipynb,slides 3-60,course-owned executable Notebook
+l04-notebook-teacher,teaching_material,../../05_Notebook/lesson04_data_analysis_teacher.ipynb,slides 3-60,course-owned executable Teacher Notebook with annotated solutions
+l04-notebook-student,teaching_material,../../05_Notebook/lesson04_data_analysis_student.ipynb,slides 3-60,course-owned executable Student Notebook with blank challenges
 l04-noaa,reference,https://marinedebris.noaa.gov/our-work/monitoring/marine-debris-monitoring-and-assessment-project,slides 12 and 60,method inspiration only; no external image copied
 l04-bar-chart,diagram,inline TikZ in lesson04_slides_zh.tex,slide 16,deliberately unequal bar heights for category comparison
 l04-pie-chart,image,assets/l4_pie_chart.png,slide 17,downloaded from https://commons.wikimedia.org/wiki/File:Pie_Chart.PNG; public domain; clean pie-chart example
