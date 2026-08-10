@@ -11,9 +11,10 @@
 
 ## 同步原则
 
-Slide 只负责概念、问题、预测、观察和总结；具体 Python 代码放在唯一主 Notebook：
+Slide 只负责概念、问题、预测、观察和总结；具体 Python 代码放在结构对应的 Student / Teacher Notebook：
 
-05_Notebook/lesson04_data_analysis.ipynb
+- `05_Notebook/lesson04_data_analysis_student.ipynb`
+- `05_Notebook/lesson04_data_analysis_teacher.ipynb`
 
 课堂循环：
 

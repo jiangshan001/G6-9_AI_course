@@ -1,6 +1,6 @@
 # Lesson 4 课堂活动包
 
-本活动包配合 03_课件/zh/lesson04_slides_zh.pdf 和唯一主 Notebook 使用。建议总时长约 180 分钟，每个活动都遵循：
+本活动包配合 03_课件/zh/lesson04_slides_zh.pdf 和 Student / Teacher Notebook 使用。建议总时长约 180 分钟，每个活动都遵循：
 
 QUESTION → PREDICT → RUN → OBSERVE → EXPLAIN
 

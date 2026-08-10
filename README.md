@@ -7,10 +7,17 @@
 
 ## 📝 最近更新
 
+### 2026-08-10｜Lesson 4 / 5 Notebook 正式拆分与课堂数据整理
+
+- Lesson 4 与 Lesson 5 已分别提供 Student / Teacher Notebook；教师版的每个非空代码 Cell 都加入中文讲解注释，便于逐段演示、解释逻辑和核对结果；
+- 两本 Teacher Notebook 与 Student Notebook 都已从第一格执行验证；正式 Notebook 使用相对路径，兼容 Windows 与 macOS；
+- Lesson 4 的 Part A–E Challenge 数据统一放入 `05_课程/04_数据分析与统计/06_数据/`；已删除目录外的重复 CSV，保留主数据和仍被 Slide / 历史材料引用的样例数据；
+- 已整理 Lesson 5 中文课件、Notebook QA 与 Lesson 2 的 Prompt 长短练习 PDF，作为本次 GitHub 同步范围；旧的单一课堂 Notebook 已由正式 Student / Teacher 文件替代并移除。
+
 ### 2026-08-09｜Lesson 4 数据分析课程升级
 
 - Lesson 4 扩展为约 3 小时课堂，保留基础统计，并新增 Correlation 深化、Linear Regression、ANOVA、PCA 和 K-means Clustering；
-- 主 Notebook 继续只有一个：103 个 Cell，使用问题 → 预测 → 运行 → 观察 → 解释的节奏；
+- Lesson 4 改为 Student / Teacher 两个正式 Notebook；每个 Part 采用“完整教学 → 一个集中 Challenge”的节奏，旧单一 Notebook 标记为 Legacy；
 - 课堂 Slide 更新为 67 页，讲义更新为 16 页；Slide 先定义 r 和 p-value，再进入计算和解释，并移除观众页右下角素材标注；
 - 指定的逐页 Teacher Notes 已扩展为可直接授课的脚本，包含讲解词、提问、Cell、预期观察、常见误区和过渡；
 - 新增 [Lesson 4 高级内容开发报告](./05_课程/04_数据分析与统计/LESSON4_ADVANCED_UPDATE_REPORT.md) 与完整 QA 记录。
@@ -24,8 +31,8 @@
 | Lesson 1 | [项目背景与目标](./05_课程/01_项目背景与目标/) | [中文讲义 PDF](./05_课程/01_项目背景与目标/03_课件/zh/lesson01_zh.pdf) | [中文 Slide PDF](./05_课程/01_项目背景与目标/03_课件/zh/lesson01_slides_zh.pdf) | — | [教师说明](./05_课程/01_项目背景与目标/lesson01_teacher_notes.md) | 已上传；课前需复核部分素材 |
 | Lesson 2 | [认识 AI](./05_课程/02_认识AI/) | [中文讲义 PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_zh.pdf) | [中文 Slide PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_slides_zh.pdf) | —（轻量文本练习） | [教师说明](./05_课程/02_认识AI/lesson02_teacher_notes.md) | 已上传 |
 | Lesson 3 | [机器学习与工具配置](./05_课程/03_机器学习与工具配置/) | [中文讲义 PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_zh.pdf) | [中文 Slide PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_slides_zh.pdf) | [hello_ai](./05_课程/03_机器学习与工具配置/05_Notebook/hello_ai.ipynb)；[环境检查](./05_课程/03_机器学习与工具配置/05_Notebook/environment_check.ipynb) | [教师说明](./05_课程/03_机器学习与工具配置/lesson03_teacher_notes.md) | 已上传 |
-| Lesson 4 | [数据分析与统计](./05_课程/04_数据分析与统计/) | [中文讲义 PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf) | [中文 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf) | [主 Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb) | [课程说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[逐页 Slide 备注](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh_teacher_notes.md) | 已上传 |
-| Lesson 5 | [图像处理与计算机视觉](./05_课程/05_图像处理与计算机视觉/) | [中文讲义 PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf) | [中文 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf) | [主 Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing.ipynb) | [Slide Teacher Notes](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh_teacher_notes.md) | 🚧 开发中；公开素材许可待确认 |
+| Lesson 4 | [数据分析与统计](./05_课程/04_数据分析与统计/) | [中文讲义 PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf) | [中文 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf) | [Student Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_student.ipynb)；[Teacher Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_teacher.ipynb) | [课程说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[Notebook QA](./05_课程/04_数据分析与统计/lesson04_notebook_QA.md) | 已上传 |
+| Lesson 5 | [图像处理与计算机视觉](./05_课程/05_图像处理与计算机视觉/) | [中文讲义 PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf) | [中文 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf) | [Student Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_student.ipynb)；[Teacher Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_teacher.ipynb) | [Notebook README](./05_课程/05_图像处理与计算机视觉/05_Notebook/README.md)；[Notebook QA](./05_课程/05_图像处理与计算机视觉/lesson05_notebook_QA.md) | 🚧 开发中；公开素材许可待确认 |
 
 ## 👩‍🏫 任课老师快速开始
 
@@ -206,7 +213,8 @@ UCharm_AI_course/
 - Slide：[中文课堂 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf)
 - Slide 源文件：[lesson04_slides_zh.tex](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.tex)
 - 完整讲义：[lesson04_zh.pdf](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf)
-- 主 Notebook：[lesson04_data_analysis.ipynb](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis.ipynb)
+- Student Notebook：[lesson04_data_analysis_student.ipynb](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_student.ipynb)
+- Teacher Notebook：[lesson04_data_analysis_teacher.ipynb](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_teacher.ipynb)
 - 数据：[marine_debris_data.csv](./05_课程/04_数据分析与统计/06_数据/marine_debris_data.csv)、[marine_debris_sample.csv](./05_课程/04_数据分析与统计/06_数据/marine_debris_sample.csv)
 - 数据字典：[data_dictionary.md](./05_课程/04_数据分析与统计/06_数据/data_dictionary.md)
 - Teacher Notes：[课程教师说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[逐页 Slide 备注](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh_teacher_notes.md)
@@ -214,7 +222,7 @@ UCharm_AI_course/
 - 高级内容报告：[LESSON4_ADVANCED_UPDATE_REPORT.md](./05_课程/04_数据分析与统计/LESSON4_ADVANCED_UPDATE_REPORT.md)
 - 历史版本：[旧 Notebook 归档](./05_课程/04_数据分析与统计/05_Notebook/99_archive/old_notebooks_20260808/)
 
-这是当前唯一的主 Notebook，不需要在 student、teacher 和 demo 三个版本之间选择。CSV 是模拟教学数据，不代表真实海滩或全球海洋垃圾统计；具体边界请先看数据字典。
+Student 版本用于课堂自己操作，Teacher 版本用于备课、答案、演示和 QA；旧单一 Notebook 已在验证后移除。CSV 与五个 Part Challenge 数据集都是模拟教学数据，不代表真实海滩或全球海洋垃圾统计；具体边界请先看数据字典。
 
 ### Lesson 5 — 图像处理与计算机视觉
 
@@ -228,7 +236,8 @@ UCharm_AI_course/
 - Slide：[中文课堂 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf)
 - Slide 源文件：[lesson05_slides_zh.tex](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.tex)
 - 完整讲义：[lesson05_zh.pdf](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf)
-- 主 Notebook：[lesson05_image_processing.ipynb](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing.ipynb)
+- Student Notebook：[lesson05_image_processing_student.ipynb](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_student.ipynb)
+- Teacher Notebook：[lesson05_image_processing_teacher.ipynb](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_teacher.ipynb)
 - Notebook 使用说明：[Notebook README](./05_课程/05_图像处理与计算机视觉/05_Notebook/README.md)
 - Teacher Notes：[lesson05_slides_zh_teacher_notes.md](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh_teacher_notes.md)
 - QA：[lesson05_QA.md](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_QA.md)
@@ -272,7 +281,7 @@ Lesson 6–8 目前没有对应的正式文件夹或课件。本表用于说明�
 Restart Kernel → Run All
 ~~~
 
-确认从第一格到最后一格可以运行，所需的图片和 CSV 都能找到，并检查输出没有残留错误。Lesson 4 使用唯一主 Notebook；Lesson 5 还要确认公开素材已经按许可准备好。
+确认 Teacher Notebook 从第一格到最后一格可以运行，所需的图片和 CSV 都能找到，并检查输出没有残留错误。Student Notebook 的空白 Challenge 不应阻断后续 Part；Lesson 5 还要确认公开素材已经按许可准备好。
 
 ### 修改前与修改后
 

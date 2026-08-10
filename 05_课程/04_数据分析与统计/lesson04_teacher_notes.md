@@ -2,9 +2,12 @@
 
 ## 课程目标
 
-本课约 180 分钟，教师和学生使用同一个主 Notebook：
+本课约 180 分钟，教师使用完整答案 Notebook，学生使用对应的 Student Notebook：
 
-05_Notebook/lesson04_data_analysis.ipynb
+- `05_Notebook/lesson04_data_analysis_teacher.ipynb`
+- `05_Notebook/lesson04_data_analysis_student.ipynb`
+
+旧的单一 `lesson04_data_analysis.ipynb` 已在正式 Student / Teacher 文件验证后移除，不用于新课堂。
 
 学生需要能够：
 
@@ -20,16 +23,16 @@
 
 ## 分段时间
 
-| 时间 | 内容 | Notebook Cell |
+| 时间 | 内容 | Notebook 区域 |
 |---:|---|---:|
-| 0–8 分钟 | 课程节奏与 Notebook 规则 | 1–4 |
-| 8–45 分钟 | 基础统计、图表、缺失值、异常值 | 5–43 |
-| 45–80 分钟 | Scatter、Correlation、r、因果限制、Groupby | 44–60 |
-| 80–105 分钟 | Linear Regression：回归线、斜率、预测和误差 | 61–70 |
-| 105–130 分钟 | ANOVA | 71–78 |
-| 130–155 分钟 | PCA | 79–89 |
-| 155–172 分钟 | K-means 与 PCA + Clustering | 90–100 |
-| 172–180 分钟 | 综合挑战与退出检查 | 101–103 |
+| 0–8 分钟 | 课程节奏与 Notebook 规则 | 开场与统一导入 |
+| 8–45 分钟 | 基础统计、图表、缺失值、异常值 | Part A 教学 → Part A Challenge |
+| 45–80 分钟 | Scatter、Correlation、r、因果限制、Groupby | Part B 教学 → Part B Challenge |
+| 80–105 分钟 | Linear Regression：回归线、斜率、预测和误差 | Part B 教学后半段与 Challenge 回顾 |
+| 105–130 分钟 | ANOVA | Part C 教学 → Part C Challenge |
+| 130–155 分钟 | PCA | Part D 教学 → Part D Challenge |
+| 155–172 分钟 | K-means 与 PCA + Clustering | Part E 教学 → Part E Challenge |
+| 172–180 分钟 | Part Challenge 汇总、Final Integrated Challenge 与退出检查 | Final Integrated Challenge |
 
 ## 使用细节
 
@@ -39,15 +42,16 @@
 
 教师注意：
 
-1. Cell 1–3 是 Markdown 规则，Cell 4 才是统一导入；
-2. 先让学生预测，再运行代码；不要直接跳到结果；
-3. Linear Regression 只讲趋势估计、范围内预测和误差，不讲最小二乘手算、R²、显著性或多元回归；
-4. ANOVA 只讲整体差异和 p-value 直觉，不讲 Tukey、MANOVA 或 F 分布推导；
-5. PCA 不讲 eigenvalue、eigenvector、covariance matrix 和矩阵分解；
-6. K-means 不讲优化证明和复杂 K 选择，只改变 K 观察结果；
-7. 模拟数据必须始终标注为模拟数据；
-8. 看到缺失值或异常值先问来源，不要自动填 0 或删除。
+1. Teacher Notebook 每个非空代码 Cell 顶部都有“教师讲解”中文注释；先用注释说清本格目标和逻辑，再带学生分段运行；
+2. Cell 1–3 是 Markdown 规则，Cell 4 才是统一导入；
+3. 先让学生预测，再运行代码；不要直接跳到结果；
+4. Linear Regression 只讲趋势估计、范围内预测和误差，不讲最小二乘手算、R²、显著性或多元回归；
+5. ANOVA 只讲整体差异和 p-value 直觉，不讲 Tukey、MANOVA 或 F 分布推导；
+6. PCA 不讲 eigenvalue、eigenvector、covariance matrix 和矩阵分解；
+7. K-means 不讲优化证明和复杂 K 选择，只改变 K 观察结果；
+8. 模拟数据必须始终标注为模拟数据；
+9. 看到缺失值或异常值先问来源，不要自动填 0 或删除。
 
 ## 课后检查
 
-执行 Restart Kernel → Run All，确认 103 个 Cell 无 Python 错误；检查输出图表、相对路径、SciPy 和 scikit-learn 依赖，以及随机种子 random_state=7。
+教师版执行 Restart Kernel → Run All，检查输出图表、相对路径、SciPy 和 scikit-learn 依赖，以及随机种子 random_state=7。Student 版的空白 Challenge Cell 不应阻断后续 Part；详细结果见 `lesson04_notebook_QA.md`。

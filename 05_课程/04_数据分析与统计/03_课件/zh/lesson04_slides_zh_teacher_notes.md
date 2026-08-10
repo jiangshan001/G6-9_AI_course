@@ -1,9 +1,8 @@
 # Lesson 4 Slide Teacher Notes
 
-版本：2026 年升级版｜约 180 分钟｜67 页 Slide｜103 个 Notebook Cell
+版本：2026 年升级版｜约 180 分钟｜67 页 Slide｜正式 Student / Teacher Notebook
 
-文件位置：本文件与 lesson04_slides_zh.tex 同目录。课堂只使用一个主 Notebook：
-05_Notebook/lesson04_data_analysis.ipynb。
+文件位置：本文件与 lesson04_slides_zh.tex 同目录。课堂使用两个结构对应的 Notebook：教师演示 `05_Notebook/lesson04_data_analysis_teacher.ipynb`，学生操作 `05_Notebook/lesson04_data_analysis_student.ipynb`。旧的单一 `lesson04_data_analysis.ipynb` 已移除；教师版每个代码 Cell 都含中文讲解注释。
 
 ## 先给老师的总提示
 
@@ -21,16 +20,16 @@ Slide 提出问题
 
 ### 时间总表
 
-| 时间 | Slide | Notebook | 课堂任务 |
+| 时间 | Slide | Notebook 区域 | 课堂任务 |
 |---|---:|---:|---|
-| 0–8 min | 1–3 | Cell 1–4 | 建立问题—预测—运行—解释节奏 |
-| 8–45 min | 4–21 | Cell 5–43 | 基础统计、图表、分布、缺失值、异常值 |
-| 45–80 min | 22–33 | Cell 44–60 | Scatter、方向、强弱、r、因果限制、Groupby |
-| 80–105 min | 34–40 | Cell 61–70 | Linear Regression：回归线、slope、prediction、误差 |
-| 105–130 min | 41–48 | Cell 71–78 | ANOVA、组间/组内、p-value、结果边界 |
-| 130–155 min | 49–55 | Cell 79–89 | 高维数据、Standardize、PCA、PC1/PC2 |
-| 155–172 min | 56–63 | Cell 90–100 | 无标签分组、K-means、K 选择、PCA + Clustering |
-| 172–180 min | 64–67 | Cell 101–103 | 综合挑战、证据链、Exit Ticket、Run All |
+| 0–8 min | 1–3 | 开场与统一导入 | 建立问题—预测—运行—解释节奏 |
+| 8–45 min | 4–21 | Part A 教学 → Part A Challenge | 基础统计、图表、分布、缺失值、异常值 |
+| 45–80 min | 22–33 | Part B 教学 → Part B Challenge | Scatter、方向、强弱、r、因果限制、Groupby |
+| 80–105 min | 34–40 | Part B 后半段与 Challenge 回顾 | Linear Regression：回归线、slope、prediction、误差 |
+| 105–130 min | 41–48 | Part C 教学 → Part C Challenge | ANOVA、组间/组内、p-value、结果边界 |
+| 130–155 min | 49–55 | Part D 教学 → Part D Challenge | 高维数据、Standardize、PCA、PC1/PC2 |
+| 155–172 min | 56–63 | Part E 教学 → Part E Challenge | 无标签分组、K-means、K 选择、PCA + Clustering |
+| 172–180 min | 64–67 | Final Integrated Challenge | 综合挑战、证据链、Exit Ticket、Run All |
 
 ---
 

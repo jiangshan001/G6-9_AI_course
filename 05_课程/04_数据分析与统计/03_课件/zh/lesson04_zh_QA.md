@@ -18,4 +18,4 @@
 | 参考文献 | PASS | BibTeX 成功，官方文档和本地课程研发参考已列出 |
 | Overfull / Underfull | PASS | 最终日志已复核；公共模板警告不影响输出 |
 
-讲义承担概念解释；具体 Python 代码、图表实验和可重复结果保留在主 Notebook。
+讲义承担概念解释；具体 Python 代码、图表实验和可重复结果保留在 Teacher Notebook，课堂学生操作使用对应的 Student Notebook。当前拆分 QA 见 `../../lesson04_notebook_QA.md`。

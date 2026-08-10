@@ -1,6 +1,6 @@
 # Lesson 5 Slides Teacher Notes
 
-本课建议总时长约 176–180 分钟。Slide 不是连续讲授稿，而是和唯一的 `05_Notebook/lesson05_image_processing.ipynb` 交替使用。每个 Notebook Cell 运行前先问预测，运行后先让学生描述观察，再由教师补充术语。
+本课建议总时长约 176–180 分钟。Slide 不是连续讲授稿，而是和 `05_Notebook/lesson05_image_processing_teacher.ipynb` 交替使用；学生设备打开对应的 `lesson05_image_processing_student.ipynb`。每个 Notebook Cell 运行前先问预测，运行后先让学生描述观察，再由教师补充术语。
 
 ## 总节奏
 
@@ -17,7 +17,7 @@
 - 互动方式：请学生默读副标题，再说一句“电脑看图可能和人眼哪里不同”。
 - 学生可能回答：电脑没有眼睛；电脑看到像素；电脑需要数字。
 - 常见误区：把“计算机视觉”理解成电脑真的有一双和人一样的眼睛。
-- Notebook 对应：无；先展示 `lesson05_image_processing.ipynb` 目录。
+- Notebook 对应：无；先展示 Student / Teacher Notebook 目录。
 - 运行前问：今天的第一个答案会是“豌豆”还是“数字”？
 - 运行后观察：暂不运行，保留问题。
 - 总结与过渡：从一张普通 Peas 图片开始，进入 Slide 02。

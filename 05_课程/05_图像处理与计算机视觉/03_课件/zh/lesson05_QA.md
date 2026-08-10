@@ -1,5 +1,7 @@
 # Lesson 5 QA Report
 
+> 说明：本文件保留了课件与拆分前单一 Notebook 的历史 QA。旧单一 Notebook 已移除；Student / Teacher 拆分后的当前 Notebook QA 请看 `../../lesson05_notebook_QA.md`。
+
 更新时间：2026-08-08  
 结论：教学包、Notebook 和 PDF 均通过当前环境验证；Practical2 原始素材的公开再分发许可仍需发布前单独确认。
 
@@ -9,7 +11,8 @@
 - [x] `lesson05_slides_zh.tex` / `lesson05_slides_zh.pdf`
 - [x] `lesson05_slides_zh_teacher_notes.md`
 - [x] `lesson05_references.bib`
-- [x] `lesson05_image_processing.ipynb`
+- [x] `05_Notebook/lesson05_image_processing_student.ipynb`
+- [x] `05_Notebook/lesson05_image_processing_teacher.ipynb`
 - [x] `02_素材/assets_manifest.csv`
 - [x] `02_素材/manual_download_list.md`
 - [x] `README.md`
@@ -22,17 +25,17 @@
 ```powershell
 jupyter nbconvert --to notebook --execute --inplace `
   --ExecutePreprocessor.timeout=180 `
-  --ExecutePreprocessor.kernel_name=python3 lesson05_image_processing.ipynb
+  --ExecutePreprocessor.kernel_name=python3 lesson05_image_processing_teacher.ipynb
 ```
 
 结果：
 
 - Run All 退出码：`0`；
-- Cell 总数：`84`；code Cell：`35`；执行输出：`49`；Notebook error output：`0`；
+- 当前 Teacher Notebook：`99` 个 Cell、`44` 个 Code Cell；执行输出：`44`；Notebook error output：`0`；
 - 相对路径检查：通过；代码只从当前 Lesson 的 `02_素材/` 候选目录寻找图片；
 - Peas label image shape：`(512, 512)`；Peas connected components：`64`（包含原始 mask 中的碎片，随后使用面积规则解释）；
 - Coins 人工计数：`9`；Python 计数：`9`；一致性：`True`；
-- Notebook 包含 RGB Detective、Threshold Challenge、Count、Bounding Box、Area、Orientation、Skeleton 和海洋垃圾 Final Challenge；
+- Notebook 包含连续的 RGB / Threshold / Peas 教学，以及集中 Part A–C Challenge、Bounding Box、Area、Orientation、Skeleton 和海洋垃圾 Final Challenge；
 - 执行时 Windows Jupyter 控制台会出现 ZMQ event-loop / TCP 安全提示，但它们没有写入 Notebook error output，不影响 Run All。
 
 ## 3. TeX / PDF QA

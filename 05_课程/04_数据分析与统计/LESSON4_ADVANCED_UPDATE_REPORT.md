@@ -1,5 +1,7 @@
 # LESSON 4 Advanced Update Report
 
+> 历史开发记录：本报告记录的是 Student / Teacher 拆分前的单一 Notebook 版本。旧单一 Notebook 已移除；当前正式 Notebook、集中 Challenge、逐段中文教师注释和最新 QA 以 `05_Notebook/lesson04_data_analysis_student.ipynb`、`lesson04_data_analysis_teacher.ipynb` 与 `lesson04_notebook_QA.md` 为准。
+
 更新日期：2026-08-09
 
 ## 1. 更新目标
@@ -15,7 +17,7 @@ Lesson 4 在保留原有基础统计教学的基础上，升级为约 180 分钟
 - 03_课件/zh/lesson04_slides_zh_teacher_notes.md；
 - README、lesson04_README.md、原教师备注、活动包；
 - 02_素材/assets_manifest.csv；
-- 05_Notebook/lesson04_data_analysis.ipynb；
+- 05_Notebook/lesson04_data_analysis.ipynb（历史文件；现已移除）；
 - 06_数据/marine_debris_data.csv、data_dictionary.md；
 - 07_输出中的执行 Notebook、执行记录和 QA 文件。
 
@@ -71,7 +73,7 @@ ProblemSet1、2、3a、3b、4、6、7a、7b、7c、8、9 等数据文件也被�
 
 ## 5. 新 Notebook
 
-文件：05_Notebook/lesson04_data_analysis.ipynb
+文件：05_Notebook/lesson04_data_analysis.ipynb（历史文件；现已移除）
 
 - 只有一个主 Notebook，教师和学生共用；
 - 103 个 Cell：57 个 Markdown Cell、46 个 Code Cell；
