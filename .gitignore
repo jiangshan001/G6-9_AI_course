@@ -16,6 +16,18 @@
 /PLAN.md
 /QA_REPORT.md
 
+# Marine AI Lab local-only reference sources and runtimes.
+/05_课程/06_Marine_AI_Lab/reference/repos/
+/05_课程/06_Marine_AI_Lab/backend/venv/
+/05_课程/06_Marine_AI_Lab/frontend/node_modules/
+/05_课程/06_Marine_AI_Lab/frontend/dist/
+/05_课程/06_Marine_AI_Lab/tmp/
+/05_课程/06_Marine_AI_Lab/trash_ICRA19/
+/05_课程/06_Marine_AI_Lab/data/raw/
+/05_课程/06_Marine_AI_Lab/data/uploads/
+/05_课程/06_Marine_AI_Lab/data/course_subset/
+/05_课程/06_Marine_AI_Lab/experiments/*/weights/
+
 # Operating-system, Python, Jupyter, and runtime artifacts.
 .DS_Store
 Thumbs.db

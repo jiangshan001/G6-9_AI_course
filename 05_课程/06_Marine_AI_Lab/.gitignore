@@ -1,0 +1,30 @@
+# Local environments and frontend packages
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+tmp/
+
+# Third-party research references are intentionally local only
+reference/repos/
+
+# Data, models, and generated training output
+trash_ICRA19/
+data/raw/
+data/uploads/
+data/course_subset/
+models/pretrained/*.pt
+models/trained/
+# Real experiment output, including student reflections, is local generated data.
+experiments/*
+!experiments/README.md
+*.pt
+*.onnx
+*.engine
+CLASSROOM_BENCHMARK.md
+
+# Python and operating-system files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
