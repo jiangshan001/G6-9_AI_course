@@ -16,7 +16,7 @@ QUESTION → PREDICT → RUN → OBSERVE → EXPLAIN → CONNECT
 - 课堂 Slide：03_课件/zh/lesson04_slides_zh.tex 和 lesson04_slides_zh.pdf
 - Slide 教师备注：03_课件/zh/lesson04_slides_zh_teacher_notes.md
 - Student Notebook：`05_Notebook/lesson04_data_analysis_student.ipynb`（课堂学生版本；教学示例完整，Part Challenge 留空）
-- Teacher Notebook：`05_Notebook/lesson04_data_analysis_teacher.ipynb`（教师备课、答案、演示和 QA 参考；每个非空代码 Cell 都含中文讲解注释）
+- Teacher Notebook：`05_Notebook/lesson04_data_analysis_teacher.ipynb`（教师备课、答案、演示和 QA 参考；每条关键代码语句均有紧贴的中文行内讲解注释）
 - 教学数据：06_数据/marine_debris_data.csv
 - Part Challenge 数据：`06_数据/lesson04_exercise_a_basic_statistics.csv`、`lesson04_exercise_b_correlation_regression.csv`、`lesson04_exercise_c_anova.csv`、`lesson04_exercise_d_pca.csv`、`lesson04_exercise_e_clustering.csv`
 - 数据字典：06_数据/data_dictionary.md

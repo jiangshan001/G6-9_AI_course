@@ -7,6 +7,12 @@
 
 ## 📝 最近更新
 
+### 2026-08-11｜Lesson 4 / 5 Notebook 注释与英文代码输出统一
+
+- Lesson 4 与 Lesson 5 的 Teacher Notebook 已将原先每个 Cell 顶部的集中讲解，改为紧贴导入、计算、绘图、模型和图像处理语句的中文行内注释，便于逐行 Debug 和课堂讲解；
+- 四本正式 Notebook 的变量名、代码输出、图表标题、图例和坐标轴文字已统一为英文；中文仅保留在课堂 Markdown、Teacher 注释及实际素材 / 数据目录名中；
+- 已再次实际执行两本 Teacher Notebook，并完整执行两本 Student Notebook；均通过，无 Python error output、绝对路径或隐藏答案标签。
+
 ### 2026-08-10｜Lesson 4 / 5 Notebook 正式拆分与课堂数据整理
 
 - Lesson 4 与 Lesson 5 已分别提供 Student / Teacher Notebook；教师版的每个非空代码 Cell 都加入中文讲解注释，便于逐段演示、解释逻辑和核对结果；

@@ -28,7 +28,7 @@
 ## Notebook 文件
 
 - `05_Notebook/lesson05_image_processing_student.ipynb`：课堂学生版本；完整教学示例保留，Part Challenge 和 Final Challenge 留出空白 Code Cell。
-- `05_Notebook/lesson05_image_processing_teacher.ipynb`：教师完整版本；与 Student 结构对应，包含所有 Challenge 参考答案、图表、教师提示和逐段中文代码注释。
+- `05_Notebook/lesson05_image_processing_teacher.ipynb`：教师完整版本；与 Student 结构对应，包含所有 Challenge 参考答案、图表、教师提示和紧贴关键语句的中文行内代码注释。
 
 Lesson 5 按“完整 Part 教学 → 集中 Challenge”组织：Part A 图像基础后做 Image Basics Challenge；Part B Peas 分割与计数后做 Object Detection Challenge；Part C 测量教学后做 Shape Analysis Challenge；最后做 Marine Debris Final Challenge。
 

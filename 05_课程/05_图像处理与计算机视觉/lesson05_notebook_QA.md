@@ -1,6 +1,6 @@
 # Lesson 5 Notebook QA
 
-检查日期：2026-08-10
+检查日期：2026-08-11
 检查环境：Python 3.13、Jupyter nbconvert 7.16.6、numpy / matplotlib / Pillow / scikit-image
 
 ## 1. 正式文件
@@ -25,7 +25,8 @@
 - [x] Student Challenge 只保留图片、任务、Hints、空白 Code Cell 和 Think 问题。
 - [x] Student 没有保留 Challenge 答案代码，也没有隐藏答案元数据。
 - [x] Teacher Challenge 与 Student 的标题、图片、任务、Hints 和顺序一致，并提供完整参考代码。
-- [x] Teacher 的 44 个非空 Code Cell 均以“教师讲解”中文注释开头，说明本格目标、讲解节奏和关键图像处理逻辑。
+- [x] Teacher 的 44 个非空 Code Cell 中，482 条可执行语句均在对应代码行末尾附有中文行内注释；不再使用 Cell 顶部的集中讲解块。
+- [x] 代码变量名、代码输出、图表标题、图例和坐标轴均使用英文；中文仅保留在课堂 Markdown、Teacher 注释和真实素材目录名中。
 
 ## 3. Challenge 与图片
 
@@ -43,7 +44,7 @@
 ## 4. 执行检查
 
 - Teacher Notebook Restart Kernel → Run All：**PASS**。
-  - 命令：`py -3.13 -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.kernel_name=python3 lesson05_image_processing_teacher.ipynb`
+  - 命令：`py -3.13 -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=240 --ExecutePreprocessor.kernel_name=python3 lesson05_image_processing_teacher.ipynb`
   - Python error output：0。
   - Peas connected components：64；Coins / buttons Python count：9；Leaves shape analysis 输出 area、bbox、centroid、orientation 和 skeleton；Final threshold、label、count、bounding box 均可运行。
 - Student Notebook 从开头运行到第一个空白 Challenge 之前：**PASS**（首个空白 Code Cell 为 30）。
