@@ -69,8 +69,6 @@
     title={#1},fonttitle=\bfseries,before upper=\raggedright]
     #2
   \end{tcolorbox}}
-\newcommand{\source}[1]{\vfill\par{\scriptsize\color{gray}\raggedleft #1\par}}
-
 \tikzset{
   flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,minimum width=2.55cm,minimum height=0.82cm},
   flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,minimum width=2.55cm,minimum height=0.82cm},
@@ -147,15 +145,17 @@
 % 04
 \begin{frame}[t]{人眼看到什么？电脑先看到什么？}
 \begin{columns}[T,totalwidth=\textwidth]
-\column{0.52\textwidth}
-\includegraphics[width=\linewidth,height=0.49\textheight,keepaspectratio]{croppedpeasondesk.jpg}
-\column{0.43\textwidth}
+\column{0.50\textwidth}
+\begin{center}
+\vspace{0.18cm}
+\includegraphics[width=0.92\linewidth,height=0.49\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\end{center}
+\column{0.46\textwidth}
+\vspace{-0.12cm}
 \tealbox{人眼可能说}{这里有很多豌豆、桌面、阴影、不同颜色。}
 \askbox{电脑第一眼}{它不会先得到“豌豆”这个词，而是先得到像素位置和数字。}
 \notebook{Experiment 1：读取图片，查看 `shape` 和一个像素。}
 \end{columns}
-\vspace{-0.12cm}
-\source{Peas 图片：BIOE70036 Practical2；许可备注见素材清单。}
 \end{frame}
 
 % 05
@@ -223,8 +223,9 @@
 
 % 09
 \begin{frame}[t]{RGB：三个数字一起决定一个颜色}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.50\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\vspace{0.07cm}
 \begin{itemize}
   \item R = Red，红色。
   \item G = Green，绿色。
@@ -233,10 +234,12 @@
 \begin{center}
 \Large \texttt{(R, G, B)}
 \end{center}
-\column{0.45\textwidth}
-\includegraphics[width=\linewidth]{rgb_patches.png}
+\column{0.48\textwidth}
+\begin{center}
+\hspace*{-2.0cm}%
+\includegraphics[width=0.94\linewidth]{rgb_patches.png}
+\end{center}
 \end{columns}
-\source{示意图：本项目原创合成素材。}
 \end{frame}
 
 % 10
@@ -278,20 +281,21 @@
 \includegraphics[width=0.84\linewidth,height=0.33\textheight,keepaspectratio]{peas_channels.png}
 \end{center}
 \askbox{问题}{为什么一个物体在 R、G、B 三张图里亮度可能不同？}
-\source{Peas channel 示意图：本项目由 Peas 图片生成。}
 \end{frame}
 
 % 13
 \begin{frame}[t]{Channel 不是“颜色滤镜”而已}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.45\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\vspace{0.12cm}
 一个 channel 可以回答：
 \begin{itemize}
   \item 这个位置有多少红色？
   \item 这个位置有多少绿色？
   \item 这个位置有多少蓝色？
 \end{itemize}
-\column{0.50\textwidth}
+\column{0.48\textwidth}
+\vspace{-0.05cm}
 \tealbox{观察重点}{如果目标物体在某个 channel 和背景差别大，这个 channel 就可能是分割线索。}
 \askbox{先猜}{绿色豌豆在哪张 channel 图里更容易看清？}
 \end{columns}
@@ -328,7 +332,6 @@
 \end{itemize}
 \askbox{预测}{灰灰的海水和鲜艳的塑料盖，谁的 Saturation 可能更高？}
 \end{columns}
-\source{示意图：本项目原创合成素材。}
 \end{frame}
 
 % 16
@@ -498,15 +501,18 @@
 
 % 26
 \begin{frame}[t]{Binary Image：只有两种状态}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.45\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.42\textwidth}
 \begin{center}
+\vspace{0.10cm}
+\hspace*{1.0cm}%
 {\color{DeepBlue}\fontsize{28}{34}\selectfont\bfseries 0 / 1}\par
 \vspace{0.25cm}
 False / True\\
 black / white
 \end{center}
-\column{0.48\textwidth}
+\column{0.52\textwidth}
+\vspace{-0.10cm}
 \tealbox{电脑现在问的不是}{“它是什么？”}
 \askbox{而是}{“这个 pixel 暂时像 object，还是像 background？”}
 \end{columns}
@@ -531,9 +537,10 @@ black / white
 
 % 28
 \begin{frame}[t]{Noise：这些小白点都是真正的目标吗？}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.50\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.49\textwidth}
 \begin{center}
+\hspace*{1.4cm}%
 \begin{tikzpicture}[x=0.23cm,y=0.23cm]
 \fill[black!12] (0,0) rectangle (20,13);
 \foreach \x/\y in {2/3,5/10,7/2,10/6,13/11,17/4,18/9,4/6,15/2}{\fill[white] (\x,\y) circle (0.45);}
@@ -541,7 +548,7 @@ black / white
 \draw[DeepBlue,thick] (0,0) rectangle (20,13);
 \end{tikzpicture}
 \end{center}
-\column{0.43\textwidth}
+\column{0.46\textwidth}
 \askbox{观察}{小区域可能来自纹理、反光、压缩或传感器噪声。}
 \tealbox{简单规则}{面积太小的区域先暂时忽略。}
 \end{columns}
@@ -564,16 +571,18 @@ black / white
 
 % 30
 \begin{frame}[t]{Boundary：有时只需要知道边在哪里}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.45\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.42\textwidth}
 \begin{center}
+\hspace*{2.0cm}%
 \begin{tikzpicture}[x=0.3cm,y=0.3cm]
 \fill[SoftGray] (0,0) rectangle (13,10);
 \fill[Teal!55] (2,2) circle (2.2);\fill[Accent!55] (8,6) ellipse (2.8 and 1.8);
 \draw[DeepBlue,very thick] (0,0) rectangle (13,10);
 \end{tikzpicture}
 \end{center}
-\column{0.48\textwidth}
+\column{0.51\textwidth}
+\vspace{-0.04cm}
 \begin{itemize}
   \item Binary mask 告诉我们哪里是白色区域。
   \item Boundary 告诉我们这些区域的外边缘。
@@ -584,15 +593,23 @@ black / white
 \end{frame}
 
 % 31
-\begin{frame}[t]{Connected Components 小游戏：连在一起吗？}
+% Connectivity visual supplied by the curriculum reviewer on 2026-08-11.
+\begin{frame}[t]{Connected Components：什么算“连在一起”？}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.48\textwidth}
 \begin{center}
-\begin{tikzpicture}[x=0.55cm,y=0.55cm]
-\foreach \x/\y in {0/2,1/2,0/1,1/1,4/2,4/1,5/1,6/1}{\fill[DeepBlue] (\x,\y) rectangle +(0.85,0.85);}
-\draw[gray,thin] (-0.1,0.9) grid (7,3.9);
-\end{tikzpicture}
+\includegraphics[width=0.80\linewidth,height=0.42\textheight,keepaspectratio]{connectivity_4_8_m_reference.png}
 \end{center}
-\vspace{0cm}
-\askbox{先猜}{左边是一块 object，右边是一块 object，还是所有白格都是一个？为什么？}
+\column{0.47\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{4-connectivity}：只看上下左右相邻的 pixel。
+  \item \textbf{8-connectivity}：上下左右和四个对角都算相邻。
+  \item \textbf{m-connectivity}：有歧义时，不把那条对角线算进来。
+\end{itemize}
+\askbox{先猜}{4 和 8 得到的 object 数量一样吗？}
+\end{columns}
+\vspace{-0.18cm}
 \notebook{Experiment 8：先看 0/1 格子，再看 Peas 的 components。}
 \end{frame}
 
@@ -663,9 +680,12 @@ black / white
 % 36
 \begin{frame}[t]{Peas：规则怎样找到物体？}
 \begin{columns}[T,totalwidth=\textwidth]
-\column{0.54\textwidth}
+\column{0.52\textwidth}
+\begin{center}
 \includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{croppedpeasondesk.jpg}
-\column{0.40\textwidth}
+\end{center}
+\column{0.43\textwidth}
+\vspace{-0.03cm}
 \begin{itemize}
   \item normalized green 给每个 pixel 一个 colour cue。
   \item threshold 产生 binary mask。
@@ -674,7 +694,6 @@ black / white
 \end{itemize}
 \notebook{Peas 主案例：先运行，再观察 count 是否和人工数接近。}
 \end{columns}
-\source{Peas 图片：BIOE70036 Practical2 本地教学材料。}
 \end{frame}
 
 % 37
@@ -698,7 +717,9 @@ black / white
 \begin{frame}[t]{Bounding Box：给每个物体画矩形}
 \begin{columns}[T,totalwidth=\textwidth]
 \column{0.55\textwidth}
-\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\begin{center}
+\includegraphics[width=\linewidth,height=0.51\textheight,keepaspectratio]{croppedpeasondesk.jpg}
+\end{center}
 \column{0.40\textwidth}
 \begin{itemize}
   \item 框住 object 的位置。
@@ -788,12 +809,12 @@ orientation：\quad 稍微向右倾斜
 \node[flowteal] at (1,0) {horizontal};
 \node[flow] at (4,0) {vertical};
 \node[flowaccent] at (7,0) {diagonal};
-\draw[DeepBlue,very thick] (0.2,-1)--(1.8,-1);
-\draw[DeepBlue,very thick] (4,-1.5)--(4,0);
-\draw[Accent,very thick] (6.3,-1.3)--(7.7,0.1);
+\draw[DeepBlue,very thick] (0.2,-1.43)--(1.8,-1.43);
+\draw[DeepBlue,very thick] (4,-1.93)--(4,-0.43);
+\draw[Accent,very thick] (6.3,-1.75)--(7.7,-0.35);
 \end{tikzpicture}
 \end{center}
-\vspace{0.35cm}
+\vspace{0.76cm}
 \begin{itemize}
   \item Orientation 是形状的线索，不是物体类别。
   \item 长条垃圾、树枝、吸管和叶子都适合观察。
@@ -804,9 +825,13 @@ orientation：\quad 稍微向右倾斜
 % 44
 \begin{frame}[t]{Orientation Detective：换一张长条物体图}
 \begin{columns}[T,totalwidth=\textwidth]
-\column{0.59\textwidth}
-\includegraphics[width=\linewidth,height=0.40\textheight,keepaspectratio]{long_thin_objects.png}
-\column{0.36\textwidth}
+\column{0.55\textwidth}
+\begin{center}
+\vspace{0.03cm}
+\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{long_thin_objects.png}
+\end{center}
+\column{0.40\textwidth}
+\vspace{-0.02cm}
 \begin{itemize}
   \item 哪个 object 接近 horizontal？
   \item 哪个 object 接近 vertical？
@@ -815,7 +840,6 @@ orientation：\quad 稍微向右倾斜
 \end{itemize}
 \end{columns}
 \notebook{Exercise 7：改 threshold，观察 orientation 和连通区域怎样变化。}
-\source{本项目原创合成练习图。}
 \end{frame}
 
 % 45
@@ -891,7 +915,6 @@ orientation：\quad 稍微向右倾斜
 \end{enumerate}
 \notebook{Exercise 2--5：Coins / Buttons。}
 \end{columns}
-\source{本项目原创合成练习图。}
 \end{frame}
 
 % 49
@@ -908,27 +931,29 @@ orientation：\quad 稍微向右倾斜
 \end{itemize}
 \notebook{Exercise 6：Leaves Orientation Detective。}
 \end{columns}
-\source{本项目原创合成练习图。}
 \end{frame}
 
 % 50
 \begin{frame}[t]{Practice Case 3：Long thin objects}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.56\textwidth}
-\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{long_thin_objects.png}
-\column{0.39\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.62\textwidth}
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=0.56\textheight,keepaspectratio]{long_thin_objects.png}
+\end{center}
+\column{0.34\textwidth}
 \askbox{Skeleton Challenge}{Skeleton 保留了什么？丢失了什么？如果两根物体碰在一起，会发生什么？}
 \notebook{Exercise 7：Long thin objects。}
 \end{columns}
-\source{本项目原创合成练习图。}
 \end{frame}
 
 % 51
 \begin{frame}[t]{Practice Case 4：Simple beach litter}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.58\textwidth}
-\includegraphics[width=\linewidth,height=0.54\textheight,keepaspectratio]{simple_beach_litter.png}
-\column{0.37\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.62\textwidth}
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=0.57\textheight,keepaspectratio]{simple_beach_litter.png}
+\end{center}
+\column{0.34\textwidth}
 \begin{itemize}
   \item 背景比较简单。
   \item bottle、can、lid 的颜色和沙滩有差异。
@@ -936,19 +961,19 @@ orientation：\quad 稍微向右倾斜
 \end{itemize}
 \notebook{Exercise 8：第一次把 threshold pipeline 连接到海洋垃圾。}
 \end{columns}
-\source{本项目原创合成练习图。}
 \end{frame}
 
 % 52
 \begin{frame}[t]{Final Challenge：Hard marine debris}
-\begin{columns}[T,totalwidth=\textwidth]
-\column{0.58\textwidth}
-\includegraphics[width=\linewidth,height=0.48\textheight,keepaspectratio]{marine_debris_hard.png}
-\column{0.37\textwidth}
+\begin{columns}[c,totalwidth=\textwidth]
+\column{0.62\textwidth}
+\begin{center}
+\includegraphics[width=0.98\linewidth,height=0.55\textheight,keepaspectratio]{marine_debris_hard.png}
+\end{center}
+\column{0.34\textwidth}
 \askbox{先问}{你还敢只选一个 threshold 吗？如果敢，先预测它会找到什么、漏掉什么。}
 \notebook{Final Challenge：完成四步 pipeline，观察 bounding box。}
 \end{columns}
-\source{本项目原创合成教学图，用于观察失败模式。}
 \end{frame}
 
 % 53
