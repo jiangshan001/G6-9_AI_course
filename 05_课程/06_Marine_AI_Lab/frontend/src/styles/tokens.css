@@ -1,0 +1,39 @@
+:root {
+  color: #eaf7fb;
+  background: #061523;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #061523;
+  --bg-deep: #03101d;
+  --panel: rgba(10, 35, 51, 0.88);
+  --panel-raised: #102e42;
+  --panel-soft: #0c2638;
+  --line: rgba(128, 197, 211, 0.2);
+  --line-bright: rgba(107, 231, 223, 0.44);
+  --text: #eaf7fb;
+  --muted: #91adba;
+  --cyan: #55d9d1;
+  --cyan-dark: #0d8e96;
+  --blue: #9bb4ff;
+  --danger: #ff9e9e;
+  --success: #8ce3b6;
+  --shadow: 0 24px 70px rgba(0, 8, 17, 0.3);
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--bg); }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at 92% 0%, rgba(35, 129, 153, 0.18), transparent 28rem), var(--bg); }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { letter-spacing: -0.035em; }
+h1 { margin-bottom: 0; font-size: clamp(1.5rem, 2vw, 2rem); }
+h2 { font-size: 1.12rem; }
+h3 { font-size: 0.92rem; }
+small { color: var(--muted); }
+input[type="checkbox"] { accent-color: var(--cyan); }
+::selection { color: var(--bg-deep); background: var(--cyan); }
