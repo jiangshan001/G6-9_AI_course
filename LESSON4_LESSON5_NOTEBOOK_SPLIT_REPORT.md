@@ -1,8 +1,10 @@
 # Lesson 4 / Lesson 5 Notebook Split Report
 
-检查日期：2026-08-10
+检查日期：2026-08-11
 
 本次修改按修正后的课堂节奏完成：**完整 Part 教学 → 一个集中 Challenge**。没有把每个小知识点拆成一题；旧单一 Notebook 已在正式版本验证后移除。
+
+2026-08-11 补充：Teacher Notebook 已将每个 Code Cell 顶部的总说明改为紧贴具体语句的中文行内注释；四本正式 Notebook 的变量名、代码输出和所有图表标题 / 图例 / 坐标轴均统一为英文（真实数据、素材目录名和课堂 Markdown 保持原样）。
 
 ## Lesson 4
 
@@ -36,7 +38,7 @@
 | `lesson04_data_analysis_student.ipynb` | 144 | 70 | 74 | 25（A–E 各 4，Final 5） |
 | `lesson04_data_analysis_teacher.ipynb` | 150 | 70 | 80 | 0 |
 
-Student 版本完整保留教学示例；Challenge 只保留 Scenario、Mission、Hints、连续空白 Code Cell 和 Think 问题。Teacher 版本在对应位置提供完整代码、输出图表、预期结果、教师提示，以及每个非空代码 Cell 的中文讲解注释。
+Student 版本完整保留教学示例；Challenge 只保留 Scenario、Mission、Hints、连续空白 Code Cell 和 Think 问题。Teacher 版本在对应位置提供完整代码、输出图表、预期结果、教师提示，以及紧贴关键语句的中文行内讲解注释。
 
 ### Lesson 4 QA
 
@@ -66,7 +68,7 @@ RGB Detective 和 Threshold Sweep 保留为完整教学中的 Guided Demo，不�
 | `lesson05_image_processing_student.ipynb` | 95 | 44 | 51 | 17（A 4、B 4、C 4、Final 5） |
 | `lesson05_image_processing_teacher.ipynb` | 99 | 44 | 55 | 0 |
 
-Teacher 版本保留完整 Peas pipeline，并为四个集中 Challenge 生成参考输出；每个非空代码 Cell 都有中文讲解注释。Student 版本没有 Challenge 解答变量、隐藏答案或 solution metadata。
+Teacher 版本保留完整 Peas pipeline，并为四个集中 Challenge 生成参考输出；每条关键代码语句都有中文行内讲解注释。Student 版本没有 Challenge 解答变量、隐藏答案或 solution metadata。
 
 ### Lesson 5 QA
 
@@ -81,6 +83,7 @@ Teacher 版本保留完整 Peas pipeline，并为四个集中 Challenge 生成�
 
 - Student / Teacher Challenge 结构、标题、数据 / 图片、顺序已逐项对应。
 - 两个 Teacher Notebook 均已实际执行并保存带输出的 Notebook；Windows 控制台的 ZMQ / Proactor warning 不属于 Notebook error。
+- 2026-08-11 复测：Teacher 代码行内注释覆盖 L4 的 576 条与 L5 的 482 条可执行语句；四本 Notebook 没有中文变量名、中文代码输出或中文图表文字。
 - 没有发现会阻断课堂运行的未解决 Bug。
 - Lesson 5 的 Practical / Peas 参考素材对外再分发许可仍需教师按现有素材清单在发布前人工确认；这不影响本地课堂运行。
 - Lesson 5 存在过一份 `05_图像处理与计算机视觉/` 根目录下的同名 Teacher Notebook 输出；已删除重复副本，正式文件只保留在 `05_Notebook/`。

@@ -1,6 +1,6 @@
 # Lesson 4 Notebook QA
 
-检查日期：2026-08-10
+检查日期：2026-08-11
 检查环境：Python 3.13、Jupyter nbconvert 7.16.6、numpy / pandas / matplotlib / scipy / scikit-learn
 
 ## 1. 正式文件
@@ -25,7 +25,8 @@
 - [x] Student 和 Teacher 的 Part、Challenge 标题、任务说明、Hints、数据文件和学习顺序对应。
 - [x] Student 的 Challenge Code Cell 真正没有代码；没有 `solution`、`hidden`、`collapsed` 或 `tag=solution` 元数据。
 - [x] Teacher 对每个 Challenge 都有完整答案、图表和教师提示。
-- [x] Teacher 的 70 个非空 Code Cell 均以“教师讲解”中文注释开头，说明本格目标、讲解节奏和关键分析 / 图表逻辑。
+- [x] Teacher 的 70 个非空 Code Cell 中，576 条可执行语句均在对应代码行末尾附有中文行内注释；不再使用 Cell 顶部的集中讲解块。
+- [x] 代码变量名、代码输出、DataFrame 显示列名、图表标题、图例和坐标轴均使用英文；中文仅保留在课堂 Markdown、Teacher 注释和真实目录名中。
 
 ## 3. Part Challenge 与数据
 
@@ -51,7 +52,7 @@
 ## 4. 执行检查
 
 - Teacher Notebook Restart Kernel → Run All：**PASS**。
-  - 命令：`py -3.13 -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 --ExecutePreprocessor.kernel_name=python3 lesson04_data_analysis_teacher.ipynb`
+  - 命令：`py -3.13 -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=240 --ExecutePreprocessor.kernel_name=python3 lesson04_data_analysis_teacher.ipynb`
   - Python error output：0。
   - 示例结果：Part C Challenge ANOVA `p ≈ 0.0000`；Part D Challenge PC1 + PC2 explained `≈ 0.904`；Part E Challenge 可运行 K=2、3、4；Final 可完成完整摘要。
 - Student Notebook 从开头运行到第一个空白 Challenge 之前：**PASS**（首个空白 Code Cell 为 45）。

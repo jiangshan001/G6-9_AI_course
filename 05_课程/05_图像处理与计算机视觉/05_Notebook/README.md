@@ -3,7 +3,7 @@
 正式文件：
 
 - `lesson05_image_processing_student.ipynb`：课堂学生版本；教学示例完整，Challenge 留空。
-- `lesson05_image_processing_teacher.ipynb`：教师版本；结构对应、包含完整参考答案，并在每个非空代码 Cell 中提供中文讲解注释。
+- `lesson05_image_processing_teacher.ipynb`：教师版本；结构对应、包含完整参考答案，并在每条关键代码语句旁提供中文行内讲解注释。
 
 旧单一 Notebook 已在 Student / Teacher 文件完整验证后移除。
 
