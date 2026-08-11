@@ -10,6 +10,14 @@
 
 ## 📝 最近更新
 
+### 2026-08-11 | Lesson 6–8 Marine AI Lab V1.1 与真实 YOLO 工作流完成
+- 完成 Marine AI Lab V1.1 第一版可运行平台，采用 React + Vite + TypeScript 前端与 Python + FastAPI 后端的前后端分离架构，本地支持 Dashboard、Dataset、Augment、Train、Compare、Test 与 Error Analysis 七个核心模块，学生界面统一使用英文；
+- 正式接入 Trash-ICRA19 真实海洋垃圾数据集，并建立确定性的 100 张 Smoke Test 子集，按 70 / 15 / 15 划分 Train / Validation / Test；当前训练类别为 plastic、bio、rov，同时完成图片、标注、类别 ID、Bounding Box 与数据划分完整校验；
+首次跑通真实 YOLO Fine-tuning 全流程：React → FastAPI → Ultralytics → Experiment → Model Weight → Prediction → Error Detective。exp_001 使用 18 张训练图片、1 Epoch、320 px、Batch Size 2、CPU 完成训练，并真实生成训练指标、best.pt / last.pt 与实验记录；
+- Test Lab 已支持真实新图片预测与 Confidence Threshold 调节；Error Detective 已能够基于真实 Validation 数据分析 False Positive、False Negative 与 Wrong Class，并支持学生保存独立的 Student Hypothesis，形成“Train → Test → Find Errors → Form Hypothesis → New Experiment”的完整学习闭环；
+- V1.1 同步完成 API Integration Audit、状态化 Learning Cycle、Dataset / Augment / Train / Compare / Test / Error Analysis 页面体验升级、/dev/status 开发诊断页，以及 Windows / macOS 一键启动与停止脚本；所有训练指标、检测结果与实验结果均来自真实运行，不使用模拟数据；
+- 当前真实端到端 Smoke Test 状态为 END-TO-END PIPELINE: PASS；项目已推送至 GitHub 独立开发分支，并补充 Developer Handoff 文档，便于后续协作开发。下一阶段重点为 sequence-aware 数据划分、防止连续视频帧泄漏、正式约 300 张 Course Dataset、Error Detective 阈值优化、Lesson 6–8 Controlled Experiment A/B 设计及 Intel Mac 性能测试。
+
 ### 2026-08-11｜Lesson 4 / 5 Notebook 注释与英文代码输出统一
 
 - Lesson 4 与 Lesson 5 的 Teacher Notebook 已将原先每个 Cell 顶部的集中讲解，改为紧贴导入、计算、绘图、模型和图像处理语句的中文行内注释，便于逐行 Debug 和课堂讲解；
