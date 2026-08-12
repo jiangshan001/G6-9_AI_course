@@ -11,6 +11,7 @@ import type {
   TrainingConfig,
   TrainingJob,
 } from "../types/api";
+import { translateCurrent } from "../i18n/I18nProvider";
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -25,11 +26,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${apiBase}${path}`, init);
   } catch {
-    throw new ApiError("Backend unavailable. Start the FastAPI server on port 8000.");
+    throw new ApiError(translateCurrent("common.backendOffline"));
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new ApiError(payload.detail ?? `Request failed with status ${response.status}.`, response.status);
+    throw new ApiError(payload.detail ?? translateCurrent("common.requestFailed", { status: response.status }), response.status);
   }
   return payload as T;
 }

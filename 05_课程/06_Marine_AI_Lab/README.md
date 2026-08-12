@@ -68,6 +68,8 @@ From this folder, use the platform scripts. The backend setup scripts require Py
 
 The backend environment is deliberately created at `backend/venv`. If the existing environment uses another Python version, follow the migration guide and explicitly use `-Recreate` on Windows or `--recreate` on macOS after inspecting it.
 
+For a Windows VS Code walkthrough with the configured local ports, read [docs/VSCODE_RUN.md](docs/VSCODE_RUN.md).
+
 ## One-click local startup
 
 After setup, a teacher or student can start both services with one launcher:
@@ -80,21 +82,21 @@ After setup, a teacher or student can start both services with one launcher:
 ./start_marine_ai_lab.sh
 ```
 
-The launcher checks `backend/venv` and `frontend/node_modules`, starts FastAPI on `127.0.0.1:8000` and Vite on `localhost:5173`, waits for both health checks, opens the browser, and records readable logs in `tmp/launcher/`. Add `-NoBrowser` / `--no-browser` for headless checks, or `-FollowLogs` / `--follow-logs` to tail backend logs. Stop only launcher-owned processes with `stop_marine_ai_lab.ps1` or `stop_marine_ai_lab.sh`.
+The Windows launcher checks `backend/venv` and `frontend/node_modules`, starts FastAPI on `127.0.0.1:8008` and Vite on `127.0.0.1:5718`, waits for both health checks, opens the browser, and records readable logs in `tmp/launcher/`. Add `-NoBrowser` for headless checks, or `-FollowLogs` to tail backend logs. Stop only launcher-owned processes with `stop_marine_ai_lab.ps1`.
 
 Start two terminals:
 
 ```powershell
-./backend/venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+./backend/venv/Scripts/python -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8008
 cd frontend
-npm run dev
+npm run dev -- --host 127.0.0.1 --port 5718 --strictPort
 ```
 
-On macOS, activate `backend/venv/bin/activate`, start `uvicorn app.main:app --reload --port 8000` from `backend/`, and run `npm run dev` from `frontend/`.
+On macOS, activate `backend/venv/bin/activate`, start `uvicorn app.main:app --reload --host 127.0.0.1 --port 8008` from `backend/`, and run `npm run dev -- --host 127.0.0.1 --port 5718 --strictPort` from `frontend/`.
 
-Open the Vite URL, normally <http://localhost:5173>.
+Open the Vite URL at <http://127.0.0.1:5718>.
 
-During Vite development, teachers and developers can open <http://localhost:5173/dev/status> to confirm API, dataset, base-model, prediction, and error-analysis readiness. It is deliberately not linked from the student navigation.
+During Vite development, teachers and developers can open <http://127.0.0.1:5718/dev/status> to confirm API, dataset, base-model, prediction, and error-analysis readiness. It is deliberately not linked from the student navigation.
 
 ## Configure Trash-ICRA19
 

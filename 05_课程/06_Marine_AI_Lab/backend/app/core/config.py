@@ -7,7 +7,7 @@ class Settings:
     api_prefix: str = "/api"
     application_name: str = "Marine AI Lab API"
     version: str = "0.1.1"
-    cors_origins: tuple[str, ...] = ("http://localhost:5173", "http://127.0.0.1:5173")
+    cors_origins: tuple[str, ...] = ("http://localhost:5718", "http://127.0.0.1:5718")
 
     @property
     def is_development(self) -> bool:
