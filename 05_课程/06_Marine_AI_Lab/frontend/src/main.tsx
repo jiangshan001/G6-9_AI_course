@@ -11,8 +11,6 @@ import "./styles/components.css";
 import "./styles/pages.css";
 import "./styles/overrides.css";
 import "./styles/abyss.css";
-import "./styles/training-experience.css";
-import "./styles/contribution.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

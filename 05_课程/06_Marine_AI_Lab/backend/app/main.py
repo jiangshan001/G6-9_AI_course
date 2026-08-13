@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api import augmentation, contributions, dataset, development, errors, experiments, health, models, prediction, system, training
+from app.api import augmentation, dataset, development, errors, experiments, health, prediction, system, training
 from app.core.config import settings
 from app.core.paths import FRONTEND_DIST_DIR, ensure_runtime_directories
 
@@ -25,7 +25,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for router in (health.router, system.router, models.router, dataset.router, contributions.router, augmentation.router, training.router, experiments.router, prediction.router, errors.router):
+for router in (health.router, system.router, dataset.router, augmentation.router, training.router, experiments.router, prediction.router, errors.router):
     app.include_router(router, prefix=settings.api_prefix)
 
 if settings.is_development:
@@ -53,4 +53,5 @@ def _mount_production_frontend() -> None:
         return FileResponse(index_path)
 
 
-_mount_production_frontend()
+if not settings.is_development:
+    _mount_production_frontend()

@@ -1,0 +1,1 @@
+import{j as s}from"./three-C4X9d5KW.js";function a(){return s.jsxs("div",{className:"abyss-scene","aria-hidden":"true",children:[s.jsx("span",{className:"abyss-scene__sonar"}),s.jsx("span",{className:"abyss-scene__turtle",children:"◢"}),s.jsx("i",{}),s.jsx("i",{}),s.jsx("i",{})]})}export{a as AbyssCommandScene};

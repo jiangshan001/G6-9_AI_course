@@ -15,7 +15,7 @@ It is a classroom laboratory, not a cloud MLOps product. It runs on one machine,
 - Automatic local hardware detection (CPU, MPS, CUDA)
 - Dataset summary/gallery that shows a truthful setup state without Trash-ICRA19
 - Real Pillow-based augmentation preview
-- Real local Ultralytics fine-tuning job architecture using the official `yolo26n.pt` Nano and `yolo26s.pt` Small variants
+- Real local Ultralytics fine-tuning job architecture using `yolo26n.pt`
 - Transparent, local experiment metadata and comparison
 - Upload prediction and confidence filtering when a trained model is available
 - Label-aware error-analysis architecture using IoU 0.50 matching
@@ -43,10 +43,6 @@ Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the rationale and [referen
 ## Developer Handoff
 
 The frozen V1.1 state, local-data policy, verified smoke-test facts, and next-developer priorities are documented in [docs/DEVELOPER_HANDOFF.md](docs/DEVELOPER_HANDOFF.md).
-
-## User Guide
-
-For complete Windows startup, lab workflow, training, comparison, testing, error-analysis, dataset-preparation, and troubleshooting instructions, read the [Marine AI Lab User Guide](docs/MARINE_AI_LAB_USER_GUIDE.md).
 
 ## Prerequisites
 
@@ -102,7 +98,7 @@ Open the Vite URL at <http://127.0.0.1:5718>.
 
 ## Mac course package
 
-For a teacher/student-friendly Intel MacBook Air package, use [DEPLOYMENT_README.md](DEPLOYMENT_README.md) for the shortest path or [MAC_INSTALLATION_GUIDE.md](MAC_INSTALLATION_GUIDE.md) for the complete guide. The Mac release includes the checked-in React production build and serves it from FastAPI, so students do not need Node.js for daily startup. The Mac package is targeted at Intel `x86_64`; physical Mac validation is still required.
+For an Intel MacBook Air classroom installation, use [DEPLOYMENT_README.md](DEPLOYMENT_README.md) for the shortest path or [MAC_INSTALLATION_GUIDE.md](MAC_INSTALLATION_GUIDE.md) for the complete teacher/student guide. The package includes the checked-in React production build and serves it from FastAPI, so Node.js is not needed for daily startup. Physical Intel Mac validation is still required.
 
 The Lesson 6 slide PDF, editable slide source, teacher notes, and example assets are in [docs/teaching_materials](docs/teaching_materials).
 
@@ -119,7 +115,7 @@ Marine AI Lab does not download the dataset. Download `Trash_ICRA19.zip` manuall
 
 This is the small smoke-test subset. The script converts the archive's declared PASCAL VOC classes into YOLO labels, makes a deterministic train/validation/test split, and writes `dataset.yaml` plus `dataset_manifest.json`; the validator checks the resulting split, labels, manifest, and YAML without changing them. See [docs/TRASH_ICRA19_SMOKE_TEST.md](docs/TRASH_ICRA19_SMOKE_TEST.md) and [reference/research/TRASH_ICRA19_NOTES.md](reference/research/TRASH_ICRA19_NOTES.md) for data facts and cautions.
 
-Before real training, the selected official Nano or Small weight must be available either in `models/pretrained/` or through the installed Ultralytics package. If it is missing, the backend uses the official Ultralytics loader to prepare that exact weight and caches it locally. No unofficial mirror is used; an offline missing-weight request fails explicitly.
+Before real training, a teacher must prepare the approved YOLO26n pretrained weight at `models/pretrained/yolo26n.pt`. The student interface reports that prerequisite as “Base Model Not Downloaded”; it does not download a model or show setup commands.
 
 ## Experiments
 

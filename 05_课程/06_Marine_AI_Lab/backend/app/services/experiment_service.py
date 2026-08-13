@@ -16,7 +16,7 @@ class ExperimentService:
     def __init__(self, experiments_dir: Path = EXPERIMENTS_DIR) -> None:
         self.experiments_dir = experiments_dir
 
-    def create(self, parameters: dict[str, Any], device: dict[str, Any], hypothesis: str = "") -> tuple[str, Path]:
+    def create(self, parameters: dict[str, Any], device: dict[str, Any]) -> tuple[str, Path]:
         self.experiments_dir.mkdir(parents=True, exist_ok=True)
         experiment_id = self._next_id()
         experiment_dir = self.experiments_dir / experiment_id
@@ -28,8 +28,6 @@ class ExperimentService:
             "created_at": utc_now(),
             "device": device,
         }
-        if hypothesis.strip():
-            experiment["hypothesis"] = hypothesis.strip()
         write_json(experiment_dir / "experiment.json", experiment)
         write_json(experiment_dir / "parameters.json", parameters)
         write_json(experiment_dir / "metrics.json", {"history": [], "latest": {}})
@@ -91,7 +89,6 @@ class ExperimentService:
             "precision": ("metrics/precision(B)", "metrics/precision"),
             "recall": ("metrics/recall(B)", "metrics/recall"),
             "map50": ("metrics/mAP50(B)", "metrics/mAP50"),
-            "map50_95": ("metrics/mAP50-95(B)", "metrics/mAP50-95"),
         }
         clean = {key.strip(): value.strip() for key, value in row.items() if key and value}
         result: dict[str, float | int] = {}
@@ -104,7 +101,7 @@ class ExperimentService:
         valid_losses = [value for value in losses if value is not None]
         if valid_losses:
             result["training_loss"] = round(sum(valid_losses) / len(valid_losses), 6)
-        for key in ("precision", "recall", "map50", "map50_95"):
+        for key in ("precision", "recall", "map50"):
             value = ExperimentService._first_number(clean, aliases[key])
             if value is not None:
                 result[key] = value

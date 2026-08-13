@@ -3,7 +3,6 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { TrainingDraftProvider } from "./TrainingDraftContext";
 import { AugmentPage } from "../pages/AugmentPage";
 import { ComparePage } from "../pages/ComparePage";
-import { ContributionPage } from "../pages/ContributionPage";
 import { DashboardPage } from "../pages/DashboardPage";
 import { DevStatusPage } from "../pages/DevStatusPage";
 import { DatasetPage } from "../pages/DatasetPage";
@@ -17,7 +16,6 @@ export default function App() {
       <Routes>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/dataset" element={<DatasetPage />} />
-        <Route path="/contribute" element={<ContributionPage />} />
         <Route path="/augment" element={<AugmentPage />} />
         <Route path="/train" element={<TrainPage />} />
         <Route path="/compare" element={<ComparePage />} />

@@ -6,10 +6,7 @@
 .brand strong { font-size: 0.89rem; }
 .brand small { margin-top: 5px; color: var(--cyan); font-size: 0.62rem; font-weight: 800; }
 .sidebar nav { display: grid; gap: 4px; }
-.nav-link { display: grid; grid-template-columns: 20px minmax(0, 1fr) 16px; align-items: center; gap: 10px; padding: 11px 10px; color: var(--muted); border: 1px solid transparent; border-radius: 11px; font-size: 0.88rem; transition: 160ms ease; }
-.nav-link:not(.nav-link--workspace) { grid-template-columns: 22px 20px minmax(0, 1fr) 16px; }
-.nav-link > span { min-width: 0; }
-.nav-link > span:not(.nav-link__stage) { overflow-wrap: anywhere; }
+.nav-link { display: grid; grid-template-columns: 20px 1fr 16px; align-items: center; gap: 10px; padding: 11px 10px; color: var(--muted); border: 1px solid transparent; border-radius: 11px; font-size: 0.88rem; transition: 160ms ease; }
 .nav-link svg:last-child { opacity: 0; transform: translateX(-4px); transition: inherit; }
 .nav-link:hover { color: var(--text); background: rgba(94, 184, 199, 0.07); }
 .nav-link.active { color: var(--text); background: rgba(74, 213, 205, 0.1); border-color: rgba(88, 220, 213, 0.2); }

@@ -31,11 +31,6 @@ def main() -> int:
             "exist_ok": True,
             "workers": 0,
             "verbose": True,
-            "optimizer": parameters["optimizer"],
-            "lr0": parameters["learning_rate"],
-            "patience": parameters["patience"],
-            "seed": parameters["random_seed"],
-            "deterministic": True,
         }
         if not parameters.get("augmentation", True):
             train_options.update(
@@ -56,7 +51,7 @@ def main() -> int:
                     "erasing": 0.0,
                 }
             )
-        YOLO(str(parameters.get("model_path") or base_model_service.path(parameters["model"]))).train(**train_options)
+        YOLO(str(base_model_service.path())).train(**train_options)
         normalise_artifacts(experiment_dir)
         metrics = experiment_service.metrics_from_csv(experiment_dir / "metrics.csv")
         write_json(experiment_dir / "metrics.json", metrics)

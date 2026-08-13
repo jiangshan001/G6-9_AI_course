@@ -3,7 +3,7 @@ import { ArrowRight, BrainCircuit } from "lucide-react";
 import { useI18n } from "../../i18n/I18nProvider";
 import type { ErrorItem } from "../../types/api";
 import { SectionCard } from "../common/SectionCard";
-import { displayPredictions, LabelOverlay } from "./LabelOverlay";
+import { LabelOverlay } from "./LabelOverlay";
 
 export type NextExperimentIdea =
   | "more-data"
@@ -28,17 +28,6 @@ type Props = {
 
 export function ErrorDetail({ item, hypotheses, note, nextIdea, saving, saved, onHypotheses, onNote, onNextIdea, onSave, onNextExperiment }: Props) {
   const { t } = useI18n();
-  const predictions = displayPredictions(item);
-  const hiddenPredictions = item.predictions.length - predictions.length;
-  const outcomeCounts = Object.entries(
-    item.outcomes.reduce<Record<string, number>>((counts, outcome) => {
-      counts[outcome.outcome] = (counts[outcome.outcome] ?? 0) + 1;
-      return counts;
-    }, {}),
-  );
-  const visibleEvidence = item.evidence.filter(
-    (evidence) => evidence.outcome !== "false_positive" || (evidence.prediction_confidence ?? 0) >= 0.10,
-  ).slice(0, 12);
   const hypothesisOptions = [
     t("errors.objectSmall"),
     t("errors.lowContrast"),
@@ -68,20 +57,17 @@ export function ErrorDetail({ item, hypotheses, note, nextIdea, saving, saved, o
         </div>
         <div>
           <h3>{t("errors.modelPrediction")}</h3>
-          <div className="label-columns__list">
-            {predictions.length ? predictions.map((label, index) => <p key={index}>{label.class_name} <small>{label.confidence.toFixed(2)}</small></p>) : <p>{t("errors.noDetection")}</p>}
-          </div>
-          {hiddenPredictions > 0 ? <p className="label-columns__note">{t("errors.hiddenPredictions", { count: hiddenPredictions })}</p> : null}
+          {item.predictions.length ? item.predictions.map((label, index) => <p key={index}>{label.class_name} <small>{label.confidence.toFixed(2)}</small></p>) : <p>{t("errors.noDetection")}</p>}
         </div>
       </div>
 
       <div className="outcome-badges">
-        {outcomeCounts.map(([outcome, count]) => <span key={outcome}>{readableOutcome(outcome, t)} × {count}</span>)}
+        {item.outcomes.map((outcome, index) => <span key={index}>{readableOutcome(outcome.outcome, t)}</span>)}
       </div>
 
       <SectionCard title={t("errors.measuredEvidence")} description={t("errors.measuredEvidenceDescription")}>
         <div className="evidence-cards">
-          {visibleEvidence.map((evidence, index) => (
+          {item.evidence.map((evidence, index) => (
             <article className="evidence-card" key={index}>
               <strong>{evidence.class_name} / {readableOutcome(evidence.outcome, t)}</strong>
               <span>{t("errors.objectSize")}: {evidence.box_area_percent !== undefined ? `${evidence.box_area_percent}%` : t("errors.notAvailable")}</span>

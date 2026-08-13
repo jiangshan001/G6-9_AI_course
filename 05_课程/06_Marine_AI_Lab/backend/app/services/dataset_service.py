@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import random
 from collections import Counter
 from pathlib import Path
@@ -40,28 +39,15 @@ class DatasetService:
         names = self.class_names()
         image_counts = {split: len(self.image_paths(split)) for split in SPLITS}
         distribution = self.class_distribution(names)
-        from app.services.dataset_version_service import dataset_version_service
-
-        active_version = dataset_version_service.active_summary()
-        base_training_images = image_counts["train"]
-        student_contribution = active_version.student_contribution if active_version else 0
-        effective_training_images = (
-            active_version.effective_training_images if active_version else base_training_images
-        )
         return DatasetSummary(
             configured=True,
             name="Trash-ICRA19 Course Subset",
-            total_images=effective_training_images + image_counts["val"] + image_counts["test"],
-            train_images=effective_training_images,
-            base_training_images=base_training_images,
-            student_contribution=student_contribution,
-            effective_training_images=effective_training_images,
+            total_images=sum(image_counts.values()),
+            train_images=image_counts["train"],
             validation_images=image_counts["val"],
             test_images=image_counts["test"],
             classes=names,
             class_distribution=distribution,
-            active_version=active_version,
-            base_dataset_revision=self.base_dataset_revision(),
         )
 
     def sample_collection(self, limit: int = 12) -> SampleCollection:
@@ -97,17 +83,6 @@ class DatasetService:
             ordered_keys = sorted(names, key=lambda value: int(value))
             return [str(names[key]) for key in ordered_keys]
         return [str(name) for name in names]
-
-    def base_dataset_revision(self) -> str | None:
-        manifest_path = self.course_subset_dir / "dataset_manifest.json"
-        if not manifest_path.is_file():
-            return None
-        try:
-            with manifest_path.open("r", encoding="utf-8") as file:
-                manifest = json.load(file)
-        except (OSError, ValueError, TypeError):
-            return None
-        return str(manifest.get("base_dataset_revision")) if isinstance(manifest, dict) and manifest.get("base_dataset_revision") else None
 
     def definition(self) -> dict:
         if not self.is_configured():

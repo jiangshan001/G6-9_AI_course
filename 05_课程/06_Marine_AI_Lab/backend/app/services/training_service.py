@@ -14,7 +14,6 @@ from app.core.device import detect_device
 from app.core.paths import BACKEND_DIR
 from app.schemas.training import TrainingJobResponse, TrainingRequest, TrainingStartResponse
 from app.services.dataset_service import DatasetNotConfiguredError, dataset_service
-from app.services.dataset_version_service import DatasetVersionError, dataset_version_service
 from app.services.experiment_service import ExperimentNotFoundError, experiment_service
 from app.services.model_service import BaseModelUnavailableError, base_model_service
 from app.utils.json_files import write_json
@@ -34,37 +33,17 @@ class TrainingService:
         if find_spec("ultralytics") is None:
             raise TrainingUnavailableError("Ultralytics is not installed in backend/venv. Run the backend setup script first.")
         try:
-            variant = base_model_service.variant(request.model)
-            model_path = base_model_service.ensure_available(variant.filename)
+            base_model_service.path()
         except BaseModelUnavailableError as error:
             raise TrainingUnavailableError(str(error)) from error
 
         device = detect_device()
-        parameters = request.model_dump(exclude={"hypothesis"})
-        parameters["model"] = variant.filename
-        parameters["model_variant"] = variant.key
+        parameters = request.model_dump()
         parameters["device"] = device.device
-        parameters["model_path"] = str(model_path)
-        active_version = dataset_version_service.active_manifest()
-        if active_version is None:
-            raise TrainingUnavailableError("No active dataset version is available. Configure the course dataset first.")
-        parameters["dataset_version_id"] = active_version["id"]
-        parameters["dataset_version_name"] = active_version["name"]
-        breakdown = dataset_version_service.training_breakdown(
-            str(active_version["id"]),
-            request.dataset_percentage,
-        )
-        parameters.update(breakdown)
-        experiment_id, experiment_dir = experiment_service.create(parameters, device.to_dict(), request.hypothesis)
+        experiment_id, experiment_dir = experiment_service.create(parameters, device.to_dict())
         try:
-            dataset_path, image_count, breakdown = self._write_runtime_dataset(
-                experiment_dir,
-                request.dataset_percentage,
-                str(active_version["id"]),
-                request.random_seed,
-            )
+            dataset_path, image_count = self._write_runtime_dataset(experiment_dir, request.dataset_percentage)
             parameters["training_images"] = image_count
-            parameters.update(breakdown)
             parameters["dataset_config"] = str(dataset_path)
             write_json(experiment_dir / "parameters.json", parameters)
             experiment_service.update(
@@ -83,9 +62,6 @@ class TrainingService:
             experiment_id=experiment_id,
             status="running",
             message="Local training started. Progress appears when the training process writes real result rows.",
-            base_training_images=breakdown["base_training_images"],
-            student_contribution=breakdown["student_contribution"],
-            effective_training_images=breakdown["effective_training_images"],
         )
 
     def status(self, job_id: str) -> TrainingJobResponse:
@@ -124,30 +100,17 @@ class TrainingService:
             recent_metrics=metrics["history"][-30:],
             elapsed_time_seconds=elapsed,
             message=details.get("error"),
-            base_training_images=details.get("parameters", {}).get("base_training_images"),
-            student_contribution=details.get("parameters", {}).get("student_contribution"),
-            effective_training_images=details.get("parameters", {}).get("effective_training_images"),
         )
 
-    def _write_runtime_dataset(
-        self,
-        experiment_dir: Path,
-        percentage: int,
-        version_id: str,
-        seed: int,
-    ) -> tuple[Path, int, dict[str, int]]:
+    def _write_runtime_dataset(self, experiment_dir: Path, percentage: int) -> tuple[Path, int]:
         try:
             source_definition = dataset_service.definition()
             names = dataset_service.class_names()
-            training_list, image_count = dataset_version_service.create_training_list(
-                version_id,
+            training_list, image_count = dataset_service.create_training_list(
                 percentage,
                 experiment_dir / "dataset" / "train_images.txt",
-                seed,
             )
-            breakdown = dataset_version_service.training_breakdown(version_id, percentage)
-            breakdown["effective_training_images"] = image_count
-        except (DatasetNotConfiguredError, DatasetVersionError) as error:
+        except DatasetNotConfiguredError as error:
             raise TrainingUnavailableError(str(error)) from error
         dataset_config = {
             "path": str(dataset_service.course_subset_dir.resolve()),
@@ -160,7 +123,7 @@ class TrainingService:
         destination.parent.mkdir(parents=True, exist_ok=True)
         with destination.open("w", encoding="utf-8") as file:
             yaml.safe_dump(dataset_config, file, sort_keys=False, allow_unicode=True)
-        return destination, image_count, breakdown
+        return destination, image_count
 
     def _launch_worker(self, experiment_id: str, experiment_dir: Path, dataset_path: Path) -> subprocess.Popen[bytes]:
         log_path = experiment_dir / "logs" / "training.log"

@@ -6,7 +6,6 @@ import { MetricCard } from "../components/common/MetricCard";
 import { SectionCard } from "../components/common/SectionCard";
 import { StatusPanel } from "../components/common/StatusPanel";
 import { TelemetryStrip } from "../components/common/TelemetryStrip";
-import { TrainingDatasetBreakdown } from "../components/training/TrainingDatasetBreakdown";
 import { AppShell } from "../components/layout/AppShell";
 import { useAsyncResource } from "../hooks/useAsyncResource";
 import { useI18n } from "../i18n/I18nProvider";
@@ -50,7 +49,7 @@ export function DatasetPage() {
           <TelemetryStrip items={telemetry} className="page-telemetry" />
           <section className="metric-grid metric-grid--five">
             <MetricCard label={t("dataset.totalImages")} value={summary.data.total_images} icon={ImageIcon} />
-            <MetricCard label="Effective Train" value={summary.data.effective_training_images} icon={Split} tone="cyan" />
+            <MetricCard label={t("dataset.train")} value={summary.data.train_images} icon={Split} tone="cyan" />
             <MetricCard label={t("dataset.validation")} value={summary.data.validation_images} icon={Split} tone="blue" />
             <MetricCard label={t("dataset.test")} value={summary.data.test_images} icon={Split} tone="amber" />
             <MetricCard label={t("dataset.classes")} value={summary.data.classes.length} icon={Boxes} tone="blue" />
@@ -79,17 +78,12 @@ export function DatasetPage() {
               tone="blue"
             >
               <div className="size-selector">
-                {([10, 20, 30, 40, 50, 60, 70, 80, 90, 100] as const).map((value) => (
+                {([25, 50, 100] as const).map((value) => (
                   <button type="button" className={draft.dataset_percentage === value ? "size-option active" : "size-option"} key={value} onClick={() => setDraft({ ...draft, dataset_percentage: value })}>
                     {value}%
                   </button>
                 ))}
               </div>
-              <TrainingDatasetBreakdown
-                baseTrainingImages={summary.data.base_training_images}
-                studentContribution={summary.data.student_contribution}
-                percentage={draft.dataset_percentage}
-              />
               <div className="dataset-size-note"><BarChart3 size={28} /><p>{t("dataset.fixedSplits")}</p></div>
               <div className="split-radar">
                 {splits.map(([name, detail]) => (

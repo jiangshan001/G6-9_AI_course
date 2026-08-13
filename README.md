@@ -1,11 +1,22 @@
 # UCharm AI Coding Project Lab
 ## 拯救海龟：海洋垃圾智能监测 AI 项目
 
+## 🌐 本地运行课程阅读站
+课程阅读站位于 `site/` 文件夹。最简单的方式是直接打开 `site/index.html`；如果希望使用本地静态服务器，先在项目根目录运行：
+
 这是一套面向中小学生的项目制 AI Coding / PBL 课程。课程围绕一个真实问题展开：如何利用数据分析、计算机视觉和人工智能，帮助理解和监测海洋垃圾问题。
 
 学生会逐步经历：认识问题、认识 AI、理解机器学习与工具配置、进行数据分析、学习图像处理与计算机视觉，并把这些知识连接到后续的海洋垃圾识别原型和项目展示。当前公开仓库已经提供 Lesson 1–5 的主要材料；Lesson 6–8 仍属于课程整体规划或后续开发方向。
 
 ## 📝 最近更新
+
+### 2026-08-11 | Lesson 6–8 Marine AI Lab V1.1 与真实 YOLO 工作流完成
+- 完成 Marine AI Lab V1.1 第一版可运行平台，采用 React + Vite + TypeScript 前端与 Python + FastAPI 后端的前后端分离架构，本地支持 Dashboard、Dataset、Augment、Train、Compare、Test 与 Error Analysis 七个核心模块，学生界面统一使用英文；
+- 正式接入 Trash-ICRA19 真实海洋垃圾数据集，并建立确定性的 100 张 Smoke Test 子集，按 70 / 15 / 15 划分 Train / Validation / Test；当前训练类别为 plastic、bio、rov，同时完成图片、标注、类别 ID、Bounding Box 与数据划分完整校验；
+首次跑通真实 YOLO Fine-tuning 全流程：React → FastAPI → Ultralytics → Experiment → Model Weight → Prediction → Error Detective。exp_001 使用 18 张训练图片、1 Epoch、320 px、Batch Size 2、CPU 完成训练，并真实生成训练指标、best.pt / last.pt 与实验记录；
+- Test Lab 已支持真实新图片预测与 Confidence Threshold 调节；Error Detective 已能够基于真实 Validation 数据分析 False Positive、False Negative 与 Wrong Class，并支持学生保存独立的 Student Hypothesis，形成“Train → Test → Find Errors → Form Hypothesis → New Experiment”的完整学习闭环；
+- V1.1 同步完成 API Integration Audit、状态化 Learning Cycle、Dataset / Augment / Train / Compare / Test / Error Analysis 页面体验升级、/dev/status 开发诊断页，以及 Windows / macOS 一键启动与停止脚本；所有训练指标、检测结果与实验结果均来自真实运行，不使用模拟数据；
+- 当前真实端到端 Smoke Test 状态为 END-TO-END PIPELINE: PASS；项目已推送至 GitHub 独立开发分支，并补充 Developer Handoff 文档，便于后续协作开发。下一阶段重点为 sequence-aware 数据划分、防止连续视频帧泄漏、正式约 300 张 Course Dataset、Error Detective 阈值优化、Lesson 6–8 Controlled Experiment A/B 设计及 Intel Mac 性能测试。
 
 ### 2026-08-11｜Lesson 4 / 5 Notebook 注释与英文代码输出统一
 
@@ -38,7 +49,8 @@
 | Lesson 2 | [认识 AI](./05_课程/02_认识AI/) | [中文讲义 PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_zh.pdf) | [中文 Slide PDF](./05_课程/02_认识AI/03_课件/zh/lesson02_slides_zh.pdf) | —（轻量文本练习） | [教师说明](./05_课程/02_认识AI/lesson02_teacher_notes.md) | 已上传 |
 | Lesson 3 | [机器学习与工具配置](./05_课程/03_机器学习与工具配置/) | [中文讲义 PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_zh.pdf) | [中文 Slide PDF](./05_课程/03_机器学习与工具配置/03_课件/zh/lesson03_slides_zh.pdf) | [hello_ai](./05_课程/03_机器学习与工具配置/05_Notebook/hello_ai.ipynb)；[环境检查](./05_课程/03_机器学习与工具配置/05_Notebook/environment_check.ipynb) | [教师说明](./05_课程/03_机器学习与工具配置/lesson03_teacher_notes.md) | 已上传 |
 | Lesson 4 | [数据分析与统计](./05_课程/04_数据分析与统计/) | [中文讲义 PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_zh.pdf) | [中文 Slide PDF](./05_课程/04_数据分析与统计/03_课件/zh/lesson04_slides_zh.pdf) | [Student Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_student.ipynb)；[Teacher Notebook](./05_课程/04_数据分析与统计/05_Notebook/lesson04_data_analysis_teacher.ipynb) | [课程说明](./05_课程/04_数据分析与统计/lesson04_teacher_notes.md)；[Notebook QA](./05_课程/04_数据分析与统计/lesson04_notebook_QA.md) | 已上传 |
-| Lesson 5 | [图像处理与计算机视觉](./05_课程/05_图像处理与计算机视觉/) | [中文讲义 PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf) | [中文 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf) | [Student Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_student.ipynb)；[Teacher Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_teacher.ipynb) | [Notebook README](./05_课程/05_图像处理与计算机视觉/05_Notebook/README.md)；[Notebook QA](./05_课程/05_图像处理与计算机视觉/lesson05_notebook_QA.md) | 🚧 开发中；公开素材许可待确认 |
+| Lesson 5 | [图像处理与计算机视觉](./05_课程/05_图像处理与计算机视觉/) | [中文讲义 PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_zh.pdf) | [中文 Slide PDF](./05_课程/05_图像处理与计算机视觉/03_课件/zh/lesson05_slides_zh.pdf) | [Student Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_student.ipynb)；[Teacher Notebook](./05_课程/05_图像处理与计算机视觉/05_Notebook/lesson05_image_processing_teacher.ipynb) | [Notebook README](./05_课程/05_图像处理与计算机视觉/05_Notebook/README.md)；[Notebook QA](./05_课程/05_图像处理与计算机视觉/lesson05_notebook_QA.md) | 已上传 |
+| Lesson 6–8 | [Marine AI Lab：模型训练、实验优化与错误分析](./05_课程/06_Marine_AI_Lab/) | —（核心教学载体为交互式 AI Lab） | —（由 Marine AI Lab 取代传统 Slide 作为主课件） | —（由本地 React + FastAPI + YOLO 实验平台取代传统 Notebook） | [Developer Handoff](./05_课程/06_Marine_AI_Lab/docs/DEVELOPER_HANDOFF.md)；[真实数据 Smoke Test](./05_课程/06_Marine_AI_Lab/docs/TRASH_ICRA19_SMOKE_TEST.md) | V1.1 已上传；Trash-ICRA19 + YOLO 真实端到端流程已通过；支持 Dataset、Augment、Train、Compare、Test、Error Analysis，后续继续完善正式课程数据集与 Intel Mac 课堂测试 |
 
 ## 👩‍🏫 任课老师快速开始
 

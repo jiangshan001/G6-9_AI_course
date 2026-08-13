@@ -16,8 +16,8 @@ $backendErrorLog = Join-Path $runtimeRoot 'backend.err.log'
 $frontendLog = Join-Path $runtimeRoot 'frontend.out.log'
 $frontendErrorLog = Join-Path $runtimeRoot 'frontend.err.log'
 $statePath = Join-Path $runtimeRoot 'processes.json'
-$backendPort = 8000
-$frontendPort = 5173
+$backendPort = 8008
+$frontendPort = 5718
 $frontendPackageManager = $null
 $frontendPackageArguments = @()
 
