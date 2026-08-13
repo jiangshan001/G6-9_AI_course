@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { translateCurrent } from "../i18n/I18nProvider";
 
 type ResourceState<T> = {
   data?: T;
@@ -13,7 +14,7 @@ export function useAsyncResource<T>(loader: () => Promise<T>, dependencies: unkn
     try {
       setState({ data: await loader(), loading: false });
     } catch (error) {
-      setState({ loading: false, error: error instanceof Error ? error.message : "An unexpected error occurred." });
+      setState({ loading: false, error: error instanceof Error ? error.message : translateCurrent("common.unexpectedError") });
     }
   }, dependencies);
 

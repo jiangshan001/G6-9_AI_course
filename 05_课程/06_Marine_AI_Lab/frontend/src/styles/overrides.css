@@ -1,0 +1,17 @@
+.telemetry-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:18px; }
+.telemetry-item { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:5px 9px; padding:13px 15px; border:1px solid var(--border); border-radius:14px; background:var(--panel); }
+.telemetry-item strong { grid-column:2; font-size:1.05rem; }
+.telemetry-item span { color:var(--muted); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+.topbar__actions,.icon-toggle { display:flex; align-items:center; gap:8px; }
+.icon-toggle { border:1px solid var(--border); border-radius:999px; padding:7px 10px; background:transparent; color:var(--text); cursor:pointer; font-size:.7rem; }
+.workflow-stepper { display:flex; gap:6px; padding:0 24px 14px; overflow-x:auto; }
+.workflow-step { display:flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; white-space:nowrap; font-size:.75rem; }
+.workflow-step > span { display:grid; place-items:center; width:23px; height:23px; border:1px solid var(--border); border-radius:50%; }
+.workflow-step--active,.workflow-step--complete { color:var(--text); }
+.workflow-step--complete > span { background:var(--success-soft); color:var(--success); }
+.current-experiment-card { display:flex; gap:12px; align-items:flex-start; padding:16px 18px; margin-bottom:18px; border:1px solid var(--border); border-radius:16px; background:var(--panel); }
+.current-experiment-card div { display:grid; gap:5px; }
+.current-experiment-card p { margin:0; color:var(--muted); }
+.ambient-field { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; opacity:.3; }
+.ambient-field i { position:absolute; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle,rgba(45,199,198,.15),transparent 70%); }
+.ambient-field i:nth-child(1){left:12%;top:8%}.ambient-field i:nth-child(2){right:3%;top:38%}.ambient-field i:nth-child(3){left:38%;bottom:-8%}

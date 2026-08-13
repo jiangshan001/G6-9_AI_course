@@ -1,0 +1,1605 @@
+\documentclass[aspectratio=169,10pt,fontset=fandol]{ctexbeamer}
+
+% Lesson 6: Training Lab pre-class explanation.
+% This deck uses real Marine AI Lab assets and exp_007 metrics.
+\setCJKmainfont[
+  Path=../../../../02_公共素材库/字体/,
+  BoldFont=NotoSansSC-VF.ttf,
+  ItalicFont=NotoSansSC-VF.ttf,
+  BoldItalicFont=NotoSansSC-VF.ttf
+]{NotoSansSC-VF.ttf}
+\setCJKsansfont[
+  Path=../../../../02_公共素材库/字体/,
+  BoldFont=NotoSansSC-VF.ttf,
+  ItalicFont=NotoSansSC-VF.ttf,
+  BoldItalicFont=NotoSansSC-VF.ttf
+]{NotoSansSC-VF.ttf}
+\setCJKmonofont{FandolFang-Regular}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,matrix}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\definecolor{DeepBlue}{RGB}{12,55,99}
+\definecolor{Accent}{RGB}{211,90,57}
+\definecolor{Teal}{RGB}{0,125,137}
+\definecolor{SoftGray}{RGB}{245,247,249}
+\definecolor{LineGray}{RGB}{205,210,215}
+\definecolor{WarmGray}{RGB}{90,90,90}
+\definecolor{PaleTeal}{RGB}{232,246,244}
+\definecolor{PaleAccent}{RGB}{252,238,233}
+\definecolor{PaleBlue}{RGB}{235,241,249}
+\definecolor{GoodGreen}{RGB}{55,145,91}
+
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{items}[circle]
+\setbeamercolor{normal text}{fg=black!85,bg=white}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{frametitle}{fg=DeepBlue,bg=white}
+\setbeamerfont{frametitle}{size=\fontsize{26}{30}\selectfont,series=\bfseries}
+\setbeamerfont{normal text}{size=\fontsize{16}{20}\selectfont}
+\setbeamerfont{title}{size=\fontsize{34}{40}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{20}{25}\selectfont}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\tabcolsep}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.22}
+\renewcommand{\tabularxcolumn}[1]{p{#1}}
+\newcolumntype{Y}{>{\vspace{0pt}\raggedright\arraybackslash}X}
+\newcolumntype{B}[1]{>{\vspace{0pt}\bfseries\color{DeepBlue}\raggedright\arraybackslash}p{#1}}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.28cm}\insertframetitle\par\vspace{0.10cm}%
+  {\color{DeepBlue}\rule{\linewidth}{0.55pt}}%
+}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{gray}\insertframenumber/\inserttotalframenumber\hspace{0.85cm}\vspace{0.18cm}}%
+}
+\setbeamertemplate{itemize item}{\color{DeepBlue}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{Teal}\scriptsize$\blacktriangleright$}
+
+\newcommand{\ui}[1]{\textbf{\texttt{#1}}}
+\newcommand{\key}[1]{\textbf{\color{DeepBlue}#1}}
+\newcommand{\asset}[1]{assets/#1}
+\newcommand{\card}[2]{%
+  \begin{tcolorbox}[
+    colback=SoftGray,colframe=LineGray,boxrule=0.7pt,arc=1.5mm,
+    left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries,coltitle=DeepBlue,fontupper=\small,
+    before upper=\raggedright]
+    #2
+  \end{tcolorbox}}
+\newcommand{\tealcard}[2]{%
+  \begin{tcolorbox}[
+    colback=PaleTeal,colframe=Teal!70!black,colbacktitle=Teal!70!black,
+    boxrule=0.7pt,arc=1.5mm,
+    left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries,coltitle=white,fontupper=\small,
+    before upper=\raggedright]
+    #2
+  \end{tcolorbox}}
+\newcommand{\accentcard}[2]{%
+  \begin{tcolorbox}[
+    colback=PaleAccent,colframe=Accent,colbacktitle=Accent,boxrule=0.8pt,arc=1.5mm,
+    left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,
+    title={#1},fonttitle=\bfseries,coltitle=white,fontupper=\small,
+    before upper=\raggedright]
+    #2
+  \end{tcolorbox}}
+\newcommand{\bigformula}[1]{%
+  \begin{center}\vspace{0.06cm}{\color{DeepBlue}\Large\bfseries #1}\end{center}}
+\newcommand{\realdata}{\parbox{0.98\linewidth}{\centering\scriptsize\color{WarmGray}真实数据：\ui{exp\_007}；来自保存的 \ui{metrics}。}}
+
+\tikzset{
+  flow/.style={rounded corners,draw=DeepBlue,fill=SoftGray,align=center,
+    minimum width=2.35cm,minimum height=0.78cm,font=\small},
+  flowteal/.style={rounded corners,draw=Teal,fill=PaleTeal,align=center,
+    minimum width=2.35cm,minimum height=0.78cm,font=\small},
+  flowaccent/.style={rounded corners,draw=Accent,fill=PaleAccent,align=center,
+    minimum width=2.35cm,minimum height=0.78cm,font=\small},
+  arrow/.style={-{Latex[length=3mm]},thick,draw=DeepBlue},
+  thinarrow/.style={-{Latex[length=2.5mm]},semithick,draw=Teal},
+  measure/.style={-{Latex[length=2.5mm]},semithick,draw=Accent,dashed}
+}
+
+\title{训练前先想清楚}
+\subtitle{Lesson 6 · Marine AI Lab Training}
+\author{UCharm AI 项目式学习课程}
+\date{}
+
+\begin{document}
+
+% 01
+\begin{frame}[plain]
+  \vspace{0.72cm}
+  \begin{center}
+    {\color{DeepBlue}\usebeamerfont{title}训练前先想清楚\par}
+    \vspace{0.22cm}
+    {\color{black!72}\usebeamerfont{subtitle}从一张图片，到一组可以解释的证据\par}
+    \vspace{0.82cm}
+    {\color{Accent}\rule{0.62\linewidth}{1.1pt}}\par
+    \vspace{0.55cm}
+    {\Large Lesson 6 \hspace{0.25cm} Marine AI Lab Training\par}
+    \vspace{0.30cm}
+    {\color{Teal}\large 先理解模型怎样学习，再开始 Real Training\par}
+  \end{center}
+\end{frame}
+
+% 02
+\begin{frame}[t]{今天要解决的一个问题}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.43\textwidth}
+\begin{center}
+\includegraphics[width=0.92\linewidth]{\asset{lesson06_aug_original.jpg}}
+\vspace{0.08cm}
+\small 一张真实的海底图像，模型看到的是像素。
+\end{center}
+\column{0.49\textwidth}
+\tealcard{训练不是“按一下按钮”}{
+\footnotesize
+训练之后，我们要能回答：
+\begin{itemize}
+  \setlength{\itemsep}{0.05em}
+  \item 模型找到了什么？
+  \item 哪些框是对的，哪些是错的？
+  \item 指标为什么这样变化？
+  \item 下一次实验应该改什么？
+\end{itemize}
+}
+\vspace{-0.08cm}
+\accentcard{今天的目标}{
+\footnotesize
+学完后，你可以回到 \ui{Training Lab}，解释参数、看曲线，并用 evidence 回答 Hypothesis。
+}
+\end{columns}
+\end{frame}
+
+% 03
+\begin{frame}[t]{一张图，走完整个 Marine AI Lab}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.86,transform shape]
+  \node[flow] (a) at (1.25,1.0) {Dataset};
+  \node[flow] (b) at (4.20,1.0) {Batch};
+  \node[flowteal] (c) at (7.15,1.0) {Model};
+  \node[flowteal] (d) at (10.10,1.0) {Prediction};
+  \node[flowteal] (e) at (13.05,1.0) {Compare};
+  \node[flowaccent] (f) at (13.05,-0.60) {Loss};
+  \node[flowaccent] (g) at (10.10,-0.60) {Update};
+  \node[flowaccent] (h) at (7.15,-0.60) {Validation};
+  \node[flowaccent] (i) at (4.20,-0.60) {Metrics};
+  \node[flowaccent] (j) at (1.25,-0.60) {Next Experiment};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i,i/j}
+    \draw[arrow] (\u) -- (\v);
+\end{tikzpicture}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\begin{minipage}{0.82\textwidth}
+\centering
+\small\textbf{\color{WarmGray}我们不只看一个分数，而是沿着过程寻找证据。}\\[-0.01cm]
+\small\color{Teal}Training 学习，Validation 检查，Compare 解释，Error Detective 帮我们设计下一步。
+\end{minipage}
+\end{center}
+\end{frame}
+
+% 04
+\begin{frame}[t]{Model Journey：从像素到预测}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.9cm,scale=0.82,transform shape]
+  \node[flow] (input) at (0,0) {Input Image\\像素};
+  \node[flowteal] (backbone) at (3.2,0) {Backbone\\分散的 feature streams};
+  \node[flowteal] (neck) at (6.4,0) {Neck\\feature fusion};
+  \node[flowteal] (head) at (9.6,0) {Detection Head\\多条输出流};
+  \node[flowaccent] (pred) at (12.8,0) {Prediction\\boxes + class};
+  \draw[arrow] (input) -- (backbone);
+  \draw[arrow] (backbone) -- (neck);
+  \draw[arrow] (neck) -- (head);
+  \draw[arrow] (head) -- (pred);
+  \foreach \y in {0.35,0.12,-0.12,-0.35}
+    \draw[Teal!65,dashed] (1.35,\y) .. controls (2.2,\y+0.18) and (2.5,\y-0.18) .. (3.0,\y);
+  \foreach \y in {0.25,0,-0.25}
+    \draw[Accent!70,dashed] (9.9,0) .. controls (10.7,\y) and (11.4,\y) .. (12.25,\y);
+\end{tikzpicture}
+\end{center}
+\vspace{0.18cm}
+\begin{center}
+\color{WarmGray}\small\textit{Schematic Model View}：这是帮助理解结构的信息流示意，不是实际 tensor visualization。
+\end{center}
+\end{frame}
+
+% 05
+\begin{frame}[t,shrink=2]{Ground Truth：老师给的“答案”}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.47\textwidth}
+\begin{center}
+\includegraphics[width=0.88\linewidth]{\asset{lesson06_error_tp.jpg}}
+\vspace{0.06cm}
+\realdata
+\end{center}
+\column{0.45\textwidth}
+\tealcard{Ground Truth 是什么}{
+\footnotesize
+在训练前，人已经在图片上标出了：
+\begin{itemize}
+  \setlength{\itemsep}{0.05em}
+  \item 目标在哪里：\textbf{box}
+  \item 它属于什么：\textbf{class}
+\end{itemize}
+这不是模型猜的，而是用来检查模型的标注答案。
+}
+\accentcard{看图方法}{
+\footnotesize
+\color{Teal}青色框：Ground Truth。\\
+\color{GoodGreen}绿色框：模型预测。\\
+如果位置和类别都对，才算一次真正的正确检测。
+}
+\vspace{-0.04cm}
+\end{columns}
+\end{frame}
+
+% 06
+\begin{frame}[t]{Training Process：完整的一轮学习}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.70cm,scale=0.74,transform shape]
+  \node[flow] (a) at (1.1,1.0) {Training Images};
+  \node[flow] (b) at (3.65,1.0) {Batch};
+  \node[flowteal] (c) at (6.2,1.0) {Model};
+  \node[flowteal] (d) at (8.75,1.0) {Prediction};
+  \node[flowaccent] (e) at (11.3,1.0) {Ground Truth};
+  \node[flowaccent] (f) at (11.3,-0.65) {Compare};
+  \node[flowaccent] (g) at (8.75,-0.65) {Loss};
+  \node[flowaccent] (h) at (6.2,-0.65) {Gradient};
+  \node[flowteal] (i) at (3.65,-0.65) {Optimizer};
+  \node[flowteal] (j) at (1.1,-0.65) {Update Weights};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i,i/j}
+    \draw[arrow] (\u) -- (\v);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.48cm}
+\begin{center}
+\scriptsize\textbf{下一张图片不会从头开始：}更新后的 weights 会带进下一次 prediction。
+\end{center}
+\vspace{-0.24cm}
+\end{frame}
+
+% 07
+\begin{frame}[t]{Step 1：一张图片先进入 Batch}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.92cm,y=0.92cm]
+  \foreach \x/\y/\n in {0/0/1,1.42/0/2,0/1.28/3,1.42/1.28/4}
+    \node[flow,minimum width=1.20cm,minimum height=0.82cm] at (\x,\y) {\n};
+  \node at (0.71,-1.00) [align=center] {Batch Size = 4\\一次一起看 4 张};
+\end{tikzpicture}
+\end{center}
+\column{0.44\textwidth}
+\tealcard{Batch 是一小组样本}{
+如果有 500 张训练图片，不一定一次把 500 张都送进模型。系统把它们分成一个个 batch，逐批计算。
+}
+\accentcard{为什么要分组}{
+Batch 太大可能更吃内存；Batch 太小更新次数更多，也可能让每次更新更有波动。
+}
+\end{columns}
+\end{frame}
+
+% 08
+\begin{frame}[t]{Batch Size：一次看多少张？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.88,transform shape]
+  \node[flow] (data) at (1.4,0) {500 images};
+  \node[flowteal] (b2) at (4.5,0) {Batch 2\\每 2 张更新};
+  \node[flowteal] (b8) at (7.6,0) {Batch 8\\每 8 张更新};
+  \node[flowaccent] (b32) at (10.7,0) {Batch 32\\每 32 张更新};
+  \draw[arrow] (data.east) -- (b2.west);
+  \draw[arrow] (b2.east) -- (b8.west);
+  \draw[arrow] (b8.east) -- (b32.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.84\textwidth}{B{2.6cm}Y Y}
+\toprule
+\textbf{Batch Size} & \textbf{一个 epoch 约几次 update} & \textbf{直觉} \\
+\midrule
+2 & $500 \div 2 = 250$ 次 & 更新频繁，内存压力较小。 \\
+8 & $500 \div 8 \approx 63$ 次 & 一次看更多样本，通常更平稳。 \\
+32 & $500 \div 32 \approx 16$ 次 & 需要更多内存，每次更新更“重”。 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\end{frame}
+
+% 09
+\begin{frame}[t]{Step 2：Model 先做一个预测}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.46\textwidth}
+\begin{center}
+\includegraphics[width=0.88\linewidth]{\asset{lesson06_error_tp.jpg}}
+\end{center}
+\column{0.46\textwidth}
+\begin{tikzpicture}[node distance=0.34cm]
+  \node[flow] (p) {Prediction};
+  \node[flowteal,below=of p] (box) {box：目标在哪里};
+  \node[flowteal,below=of box] (class) {class：plastic / bio / rov};
+  \node[flowaccent,below=of class] (conf) {confidence：我有多确定};
+  \draw[thinarrow] (p) -- (box);
+  \draw[thinarrow] (box) -- (class);
+  \draw[thinarrow] (class) -- (conf);
+\end{tikzpicture}
+\end{columns}
+\vspace{0.03cm}
+\begin{center}
+\small 第一次预测错很正常：weights 还没有从这些例子中学到稳定规律。
+\end{center}
+\end{frame}
+
+% 10
+\begin{frame}[t]{Prediction 不只是“有 / 没有”}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.92,transform shape]
+  \node[flowteal,minimum width=3.2cm] (a) {box\\$[x_1,y_1,x_2,y_2]$};
+  \node[flowteal,minimum width=3.2cm,right=of a] (b) {class\\plastic};
+  \node[flowaccent,minimum width=3.2cm,right=of b] (c) {confidence\\0.85};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.25cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\tealcard{一个框要回答三个问题}{
+它在哪里？它是什么？模型有多确定？
+}
+\column{0.45\textwidth}
+\accentcard{Confidence 不是正确率}{
+0.85 表示模型的信心较高，不等于它一定正确。Ground Truth 和 IoU 仍然要检查。
+}
+\end{columns}
+\end{frame}
+
+% 11
+\begin{frame}[t]{Step 3：Compare 预测和 Ground Truth}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.78cm,scale=0.86,transform shape]
+  \node[flowteal] (gt) at (1.6,0.45) {Ground Truth\\答案};
+  \node[flowaccent] (pred) at (1.6,-0.45) {Prediction\\模型猜测};
+  \node[flow] (compare) at (6.5,0) {Compare\\逐项对照};
+  \node[flowaccent] (loss) at (10.8,0) {Loss\\错误信号};
+  \draw[arrow] (gt.east) -| (compare.north west);
+  \draw[arrow] (pred.east) -| (compare.south west);
+  \draw[arrow] (compare.east) -- (loss.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.18cm}
+\begin{center}
+\begin{minipage}{0.78\textwidth}
+\centering
+\small 位置不对、类别不对、漏掉目标，都会贡献不同类型的错误。\\
+\textbf{\color{DeepBlue}Compare 不是为了给学生打分，而是为了告诉模型下一步怎样改。}
+\end{minipage}
+\end{center}
+\end{frame}
+
+% 12
+\begin{frame}[t]{Loss：把错误变成学习信号}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.46\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.8cm]
+  \node[flowteal] (good) at (0,0) {框更准\\类别更对};
+  \node[flowaccent] (bad) at (3.0,0) {框偏了\\类别错了};
+  \node[flowaccent] (loss) at (1.5,-1.5) {Loss\\较大};
+  \draw[measure] (good) -- (loss);
+  \draw[measure] (bad) -- (loss);
+\end{tikzpicture}
+\end{center}
+\column{0.46\textwidth}
+\tealcard{Loss 是什么}{
+\footnotesize
+Loss 可以理解为“这次 prediction 离 Ground Truth 有多远”的综合信号。训练希望它逐步下降。
+}
+\accentcard{Loss 不是什么}{
+\footnotesize
+Loss 不是 accuracy，也不是“已经找对了多少张图”。它主要帮助模型更新 weights，最后还要看 Validation metrics。
+}
+\end{columns}
+\vspace{-0.24cm}
+\begin{center}\scriptsize\textbf{Loss $\downarrow$：模型对 Training Data 的拟合通常在变好。}\end{center}
+\end{frame}
+
+% 13
+\begin{frame}[t]{Step 4：Gradient 告诉 weights 往哪边改}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.85cm,scale=0.9,transform shape]
+  \node[flow] (w) at (1.2,0) {旧 weights};
+  \node[flowaccent] (e) at (4.1,0) {Prediction 错误};
+  \node[flowteal] (g) at (7.0,0) {Gradient\\改动方向};
+  \node[flowteal] (n) at (10.0,0) {新 weights};
+  \draw[arrow] (w) -- (e);
+  \draw[arrow] (e) -- (g);
+  \draw[arrow] (g) -- (n);
+\end{tikzpicture}
+\end{center}
+\vspace{0.20cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\card{生活化比喻}{
+你在调水下摄像头的角度：结果偏左，就记录“下一次往右一点”；Gradient 就是这个方向提示。
+}
+\column{0.45\textwidth}
+\tealcard{不要把 Gradient 当成分数}{
+它不是“这张图答对几分”，而是一个让 weights 变得更有用的更新方向。
+}
+\end{columns}
+\end{frame}
+
+% 14
+\begin{frame}[t]{Optimizer + Learning Rate：怎样执行更新？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm,scale=0.90,transform shape]
+  \node[flowaccent] (grad) at (1.2,0) {Gradient\\方向};
+  \node[flowteal] (opt) at (4.4,0) {Optimizer\\策略};
+  \node[flowteal] (lr) at (7.6,0) {Learning Rate\\步长};
+  \node[flow] (update) at (10.8,0) {Update\\weights};
+  \draw[arrow] (grad) -- (opt);
+  \draw[arrow] (opt) -- (lr);
+  \draw[arrow] (lr) -- (update);
+\end{tikzpicture}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.86\textwidth}{B{3.1cm}Y}
+\toprule
+\textbf{Batch Size} & 每看多少个样本才更新一次？ \\
+\textbf{Epoch} & 整套训练数据学习几遍？ \\
+\textbf{Optimizer} & 用什么策略把 Gradient 变成 weight update？ \\
+\textbf{Learning Rate} & 每次沿这个方向走多大一步？ \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\end{frame}
+
+% 15
+\begin{frame}[t]{One Epoch：整套数据看一遍}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.86,transform shape]
+  \node[flow] (images) at (1.2,0) {500 images};
+  \node[flowteal] (batch) at (4.2,0) {Batch Size = 2};
+  \node[flowteal] (updates) at (7.2,0) {250 updates};
+  \node[flowaccent] (epoch) at (10.4,0) {1 epoch};
+  \draw[arrow] (images) -- (batch);
+  \draw[arrow] (batch) -- (updates);
+  \draw[arrow] (updates) -- (epoch);
+\end{tikzpicture}
+\end{center}
+\vspace{0.18cm}
+\begin{center}
+\small
+\begin{tabular}{c c c}
+\textbf{1 epoch} & = & 500 张图片全部被看过 1 次 \\
+\textbf{20 epochs} & = & 500 张图片全部被看过 20 次
+\end{tabular}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\color{Accent}\small 每一个 epoch 结束后，通常会用 Validation 检查一次。
+\end{center}
+\end{frame}
+
+% 16
+\begin{frame}[t]{Training / Validation / Test：三种不同角色}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.31\textwidth}
+\tealcard{Training}{
+模型用来学习 weights 的图片。
+}
+\column{0.31\textwidth}
+\card{Validation}{
+训练过程中反复观察，用来比较设置、发现是否继续进步。
+}
+\column{0.31\textwidth}
+\accentcard{Test}{
+最后才检查的图片，不能一直拿来挑最好的设置。
+}
+\end{columns}
+\vspace{0.30cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.72cm]
+  \node[flowteal,minimum width=3.5cm] (train) at (1.8,0) {Training learns};
+  \node[flow,minimum width=3.5cm] (val) at (6.1,0) {Validation observes};
+  \node[flowaccent,minimum width=3.5cm] (test) at (10.4,0) {Test checks once};
+  \draw[arrow] (train) -- (val);
+  \draw[arrow] (val) -- (test);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% 17
+\begin{frame}[t]{为什么 Validation 不能和 Training 混在一起？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.49\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.82cm]
+  \node[flowteal,minimum width=2.25cm,minimum height=0.78cm] (tr) at (0,0) {Training\\可以反复练习};
+  \node[flow,minimum width=2.25cm,minimum height=0.78cm] (va) at (3.25,0) {Validation\\观察表现};
+  \draw[arrow] (tr.east) -- (va.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\small 如果每天都用同一套题练习，\\最后的分数不能说明真正会了。
+\end{center}
+\column{0.45\textwidth}
+\tealcard{课堂比喻}{
+\footnotesize
+Training 像练习题；Validation 像阶段测验；Test 像最后一次没有提前看过的检查。
+}
+\accentcard{关键边界}{
+\footnotesize
+Validation 会影响训练中的决定，所以它不是完全“没见过”的数据；Test 应该留到最后。
+}
+\end{columns}
+\end{frame}
+
+% 18
+\begin{frame}[t]{真实案例：Marine AI Lab 的 \ui{exp\_007}}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.46\textwidth}
+\tealcard{这次真实训练用了什么}{
+\begin{itemize}
+  \item Training images：500
+  \item Epochs：20
+  \item Model：\ui{yolo26n.pt}（Nano）
+  \item Image Size：320
+  \item Batch Size：2
+\end{itemize}
+}
+\column{0.46\textwidth}
+\accentcard{还要注意}{
+\begin{itemize}
+  \item Augmentation：OFF
+  \item Device：CPU
+  \item Validation / Test 没有混入 Training
+  \item 这是一轮真实运行，不是课堂假设
+\end{itemize}
+}
+\end{columns}
+\vspace{0.18cm}
+\begin{center}
+\realdata
+\end{center}
+\end{frame}
+
+% 19
+\begin{frame}[t]{真实曲线：Loss 确实下降了}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.62\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.34cm,y=0.72cm]
+  \draw[->,gray] (0,0) -- (21,0) node[right] {\scriptsize epoch};
+  \draw[->,gray] (0,0) -- (0,3.1) node[above] {\scriptsize Loss};
+  \draw[gray!50] (0,1) -- (20,1);
+  \draw[gray!50] (0,2) -- (20,2);
+  \draw[Teal,very thick] plot[smooth] coordinates {
+    (1,2.659995) (2,2.18418) (3,1.893415) (4,1.68419) (5,1.466515)
+    (6,1.25326) (7,1.109915) (8,0.985455) (9,0.88435) (10,0.812495)
+    (11,0.73553) (12,0.66982) (13,0.606225) (14,0.5595) (15,0.527975)
+    (16,0.507765) (17,0.475015) (18,0.44497) (19,0.426045) (20,0.41589)
+  };
+  \fill[Teal] (1,2.659995) circle (2pt);
+  \fill[Teal] (10,0.812495) circle (2pt);
+  \fill[Teal] (20,0.41589) circle (2pt);
+  \node[anchor=west] at (1,2.70) {\scriptsize 2.660};
+  \node[anchor=west] at (10,0.86) {\scriptsize 0.812};
+  \node[anchor=west] at (17,0.52) {\scriptsize 0.416};
+\end{tikzpicture}
+\end{center}
+\column{0.31\textwidth}
+\tealcard{读图}{
+从 Epoch 1 到 20，Training Loss 从 2.659995 降到 0.415890。
+}
+\accentcard{但先停一下}{
+这只说明模型越来越会拟合 Training Data；还不能单独宣布模型在真实新图片上更好。
+}
+\end{columns}
+\vspace{-0.10cm}
+\begin{center}\realdata\end{center}
+\end{frame}
+
+% 20
+\begin{frame}[t]{真实曲线：mAP 提升后开始平台}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.61\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.34cm,y=5.0cm]
+  \draw[->,gray] (0,0) -- (21,0) node[right] {\scriptsize epoch};
+  \draw[->,gray] (0,0) -- (0,0.48) node[above] {\scriptsize score};
+  \draw[gray!50] (0,0.2) -- (20,0.2);
+  \draw[gray!50] (0,0.4) -- (20,0.4);
+  \draw[Teal,very thick] plot[smooth] coordinates {
+    (1,0.12483) (2,0.15779) (3,0.19827) (4,0.27113) (5,0.30315)
+    (6,0.33025) (7,0.34275) (8,0.28341) (9,0.35279) (10,0.37754)
+    (11,0.36132) (12,0.33719) (13,0.40641) (14,0.38146) (15,0.40705)
+    (16,0.39355) (17,0.40891) (18,0.40053) (19,0.40037) (20,0.39207)
+  };
+  \draw[Accent,very thick,dashed] plot[smooth] coordinates {
+    (1,0.07354) (2,0.08707) (3,0.12211) (4,0.1608) (5,0.16998)
+    (6,0.19257) (7,0.19992) (8,0.16557) (9,0.20076) (10,0.21536)
+    (11,0.21168) (12,0.20902) (13,0.2328) (14,0.22608) (15,0.24406)
+    (16,0.23649) (17,0.24391) (18,0.23946) (19,0.23586) (20,0.2386)
+  };
+  \fill[Teal] (15,0.40705) circle (2pt);
+  \node[anchor=south] at (15,0.42) {\scriptsize 0.40705};
+  \fill[Accent] (15,0.24406) circle (2pt);
+  \node[anchor=north] at (15,0.23) {\scriptsize 0.24406};
+\end{tikzpicture}
+\end{center}
+\column{0.32\textwidth}
+\tealcard{\color{white}实线：mAP@0.5}{
+Epoch 15 达到 0.40705；之后在约 0.39--0.41 间波动。
+}
+\accentcard{虚线：mAP@0.5:0.95}{
+Epoch 15 为 0.24406。标准更严格，所以通常更低。
+}
+\end{columns}
+\vspace{0.02cm}
+\begin{center}\realdata\end{center}
+\end{frame}
+
+% 21
+\begin{frame}[t]{真实曲线：Precision / Recall}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.61\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.34cm,y=4.5cm]
+  \draw[->,gray] (0,0) -- (21,0) node[right] {\scriptsize epoch};
+  \draw[->,gray] (0,0) -- (0,0.58) node[above] {\scriptsize score};
+  \draw[gray!50] (0,0.2) -- (20,0.2);
+  \draw[gray!50] (0,0.4) -- (20,0.4);
+  \draw[Teal,very thick] plot[smooth] coordinates {
+    (1,0.14112) (2,0.19813) (3,0.21468) (4,0.34624) (5,0.3346)
+    (6,0.45506) (7,0.42387) (8,0.31838) (9,0.37069) (10,0.43987)
+    (11,0.39597) (12,0.42462) (13,0.47609) (14,0.43581) (15,0.51852)
+    (16,0.43602) (17,0.48727) (18,0.52966) (19,0.5229) (20,0.46302)
+  };
+  \draw[Accent,very thick,dashed] plot[smooth] coordinates {
+    (1,0.25894) (2,0.2326) (3,0.30071) (4,0.28818) (5,0.37415)
+    (6,0.32403) (7,0.35089) (8,0.34624) (9,0.41547) (10,0.42803)
+    (11,0.40889) (12,0.38119) (13,0.43278) (14,0.39833) (15,0.38778)
+    (16,0.40319) (17,0.40766) (18,0.3764) (19,0.41167) (20,0.38952)
+  };
+\end{tikzpicture}
+\end{center}
+\column{0.32\textwidth}
+\tealcard{青实线：Precision}{
+\footnotesize
+模型说“我找到了”时，有多少说对了。Epoch 18 的真实值为 0.52966。
+}
+\accentcard{橙虚线：Recall}{
+\footnotesize
+真实目标中，有多少被找到。Epoch 10 的真实值为 0.42803。
+}
+\end{columns}
+\vspace{-0.14cm}
+\begin{center}\realdata\end{center}
+\end{frame}
+
+% 22
+\begin{frame}[t]{真实案例怎么解释？}
+\begin{center}
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.88\textwidth}{B{1.2cm}B{2.05cm}B{2.15cm}B{2.05cm}Y}
+\toprule
+\textbf{Epoch} & \textbf{Loss} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@0.5} \\
+\midrule
+1  & 2.659995 & 0.14112 & 0.25894 & 0.12483 \\
+5  & 1.466515 & 0.33460 & 0.37415 & 0.30315 \\
+10 & 0.812495 & 0.43987 & 0.42803 & 0.37754 \\
+15 & 0.527975 & 0.51852 & 0.38778 & 0.40705 \\
+20 & 0.415890 & 0.46302 & 0.38952 & 0.39207 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{0.06cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\tealcard{可以说什么}{
+\footnotesize Loss 继续下降；mAP 在 Epoch 13--20 附近进入平台并波动。
+}
+\column{0.44\textwidth}
+\accentcard{不能说什么}{
+\footnotesize 不能因为 Loss 下降，就说“继续训练一定更好”。还要看 Validation mAP、Precision、Recall 和错误样例。
+}
+\end{columns}
+\end{frame}
+
+% 23
+\begin{frame}[t]{Dataset Size：100 images vs 500 images}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.9,transform shape]
+  \node[flow] (a) at (1.3,0) {100 images\\看到较少外观};
+  \node[flowteal] (b) at (5.2,0) {500 images\\看到更多外观};
+  \node[flowaccent] (c) at (9.1,0) {Evidence\\更有机会稳定};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\vspace{0.22cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\card{调大可能带来}{
+更多背景、姿态、光照和目标外观；模型有更多机会学习变化。
+}
+\column{0.44\textwidth}
+\accentcard{但不是数字越大越好}{
+如果 500 张都来自同一段连续视频，相邻帧非常相似，新增的有效信息可能很少。
+}
+\end{columns}
+\end{frame}
+
+% 24
+\begin{frame}[t]{更多图片 $\neq$ 更多有效信息}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \foreach \x in {0,0.8,1.6,2.4,3.2}
+    \node[flowteal,minimum width=0.55cm,minimum height=0.48cm] at (\x,0) {};
+  \node[below=0.35cm,align=center,text width=4.0cm] at (1.6,0) {同一 sequence 的相邻帧\\看起来几乎一样};
+\end{tikzpicture}
+\end{center}
+\column{0.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.65cm,y=0.65cm]
+  \node[flow,minimum width=0.55cm,minimum height=0.48cm] at (0,0) {};
+  \node[flowteal,minimum width=0.55cm,minimum height=0.48cm] at (1.0,0.4) {};
+  \node[flowaccent,minimum width=0.55cm,minimum height=0.48cm] at (2.0,-0.2) {};
+  \node[flowteal,minimum width=0.55cm,minimum height=0.48cm] at (3.0,0.45) {};
+  \node[flowaccent,minimum width=0.55cm,minimum height=0.48cm] at (4.0,-0.1) {};
+  \node[below=0.35cm,align=center,text width=4.0cm] at (2,0) {不同 sequence / 背景 / 姿态\\信息更多};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\vspace{0.20cm}
+\begin{center}
+\small\textbf{课堂检查：}增加 Dataset Size 时，同时问“新增的是多少张图片”和“新增了多少种真实变化”。
+\end{center}
+\end{frame}
+
+% 25
+\begin{frame}[t]{Dataset Size：在 Lab 里怎么改？}
+\vspace{-0.08cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\vspace{-0.04cm}
+\column{0.46\textwidth}
+\tealcard{它控制什么}{
+从 active Train split 中选多少图片进入本次训练。Validation 和 Test 的保留集不因此改变。
+}
+\accentcard{推荐的课堂动作}{
+先用默认的 100\% 运行；如果时间有限，用 50\% 做清楚的对照，并记录真实的 \ui{training\_images}。
+}
+\column{0.46\textwidth}
+\card{调小可能发生什么}{
+训练更快，但看到的背景、姿态和类别变化更少，Recall 可能受影响。
+}
+\vspace{-0.36cm}
+\card{调大可能发生什么}{
+训练更久，也更吃资源；结果还要检查标签质量和类别分布。
+}
+\end{columns}
+\end{frame}
+
+% 26
+\begin{frame}[t]{Epochs：500 images 看 1 遍，还是 20 遍？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.88,transform shape]
+  \node[flow] (one) at (1.4,0) {1 epoch\\全部看 1 遍};
+  \node[flowteal] (twenty) at (5.0,0) {20 epochs\\全部看 20 遍};
+  \node[flowaccent] (many) at (8.6,0) {更多 epochs\\不一定更好};
+  \draw[arrow] (one) -- (twenty);
+  \draw[arrow] (twenty) -- (many);
+\end{tikzpicture}
+\end{center}
+\vspace{0.20cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\card{太少：underfitting}{
+训练还没给模型足够机会，训练集和新图片都可能表现不好。
+}
+\column{0.44\textwidth}
+\tealcard{合适：学到规律}{
+Training Loss 下降，Validation metrics 也有机会持续改善。
+}
+\end{columns}
+\end{frame}
+
+% 27
+\begin{frame}[t]{Epochs：underfitting / 合适 / overfitting}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.88,transform shape]
+  \node[flowaccent] (u) at (1.4,0) {underfitting\\还没学会};
+  \node[flowteal] (f) at (5.0,0) {fit\\规律能迁移};
+  \node[flowaccent] (o) at (8.6,0) {overfitting\\记住训练图};
+  \draw[arrow] (u) -- (f);
+  \draw[arrow] (f) -- (o);
+\end{tikzpicture}
+\end{center}
+\vspace{0.20cm}
+\begin{center}
+\begin{minipage}{0.78\textwidth}
+\centering
+\small\textbf{判断不能只看 epochs 数字。}\\
+要同时看 Training Loss、Validation mAP 和错误样例：训练集越来越熟，不代表新图片越来越会。
+\end{minipage}
+\end{center}
+\end{frame}
+
+% 28
+\begin{frame}[t]{Batch Size：2 / 8 / 32 的差别}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.88\textwidth}{B{2.2cm}Y Y Y}
+\toprule
+\textbf{Batch Size} & \textbf{一次更新看多少} & \textbf{内存直觉} & \textbf{课堂理解} \\
+\midrule
+2 & 很少 & 较轻 & 更新频繁，但每次只根据少量样本判断。 \\
+8 & 中等 & 中等 & 一次看更多样本，更新通常更平稳。 \\
+32 & 较多 & 更重 & 需要更多内存，未必适合本地课堂硬件。 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+\color{Accent}\small 不要同时改 Batch Size、Learning Rate 和 Image Size，否则很难知道结果来自哪里。
+\end{center}
+\end{frame}
+
+% 29
+\begin{frame}[t]{Batch Size 改变的是“更新节奏”}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.98cm,y=0.86cm]
+  \foreach \x/\lab in {0/1,0.98/2,1.96/3,2.94/4,3.92/5,4.90/6}
+    \node[flowteal,minimum width=0.76cm,minimum height=0.70cm,font=\scriptsize] at (\x,0) {\lab};
+  \draw[arrow] (0.28,-0.82) -- (1.68,-0.82) node[midway,below] {\scriptsize update};
+  \draw[arrow] (3.22,-0.82) -- (4.62,-0.82) node[midway,below] {\scriptsize update};
+\end{tikzpicture}
+\end{center}
+\column{0.40\textwidth}
+\tealcard{Batch 2}{
+500 images 大约产生 250 次 update。每次 update 后 weights 都可能略有变化。
+}
+\accentcard{注意}{
+Batch Size 不是“模型看了多少图片”的总数；它只控制一次拿多少图片来算这次更新。
+}
+\end{columns}
+\end{frame}
+
+% 30
+\begin{frame}[t]{Learning Rate：下山找最低点}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm,scale=0.9,transform shape]
+  \draw[DeepBlue,thick] plot[smooth] coordinates {(0,2.8) (1,2.2) (2,1.2) (3,0.35) (4,1.0) (5,0.3) (6,0.7) (7,0.25) (8,0.5) (9,0.2)};
+  \node[DeepBlue] at (4.6,2.7) {loss landscape};
+  \draw[Accent,very thick,->] (0.5,2.55) -- (2.2,1.35);
+  \draw[Teal,very thick,->] (2.2,1.35) -- (3.2,0.5);
+  \draw[Accent,very thick,->] (4.1,0.8) -- (5.8,0.6);
+  \node[anchor=west,align=left] at (0.2,-0.55) {\color{Accent}太小：走得很慢};
+  \node[anchor=west,align=left] at (4.0,-0.55) {\color{Teal}合适：稳定接近低点};
+  \node[anchor=west,align=left] at (7.1,-0.55) {\color{Accent}太大：跳过低点};
+\end{tikzpicture}
+\end{center}
+\vspace{0.15cm}
+\begin{center}
+\small Learning Rate 不是“准确率开关”，而是每次沿 Gradient 更新 weights 时走多大一步。
+\end{center}
+\end{frame}
+
+% 31
+\begin{frame}[t]{Learning Rate 与 Loss 曲线有什么关系？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.30\textwidth}
+\tealcard{太小}{
+Loss 可能下降得很慢。epochs 不够时，模型还没走到好的位置。
+}
+\column{0.30\textwidth}
+\card{合适}{
+Loss 整体下降，同时波动保持在可以解释的范围内。
+}
+\column{0.30\textwidth}
+\accentcard{太大}{
+Loss 可能大幅波动，甚至反复跳过较低的位置，训练变得不稳定。
+}
+\end{columns}
+\vspace{0.24cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.72cm,scale=0.88,transform shape]
+  \node[flowteal,minimum width=3.4cm] (a) at (1.8,0) {先看 Loss 的整体方向};
+  \node[flow,minimum width=3.4cm] (b) at (6.1,0) {再看 Validation mAP};
+  \node[flowaccent,minimum width=3.4cm] (c) at (10.4,0) {最后看错误样例};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% 32
+\begin{frame}[t]{Optimizer：同一个下山问题，路线可以不同}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.78cm,scale=0.90,transform shape]
+  \node[flowteal,minimum width=3.0cm,minimum height=0.95cm] (sgd) at (1.8,0) {SGD\\按当前方向};
+  \node[flowteal,minimum width=3.0cm,minimum height=0.95cm] (adam) at (6.0,0) {Adam\\自适应步长};
+  \node[flowaccent,minimum width=3.0cm,minimum height=0.95cm] (adamw) at (10.2,0) {AdamW\\Adam + weight decay};
+  \draw[DeepBlue,thick] (0.4,1.12) .. controls (0.9,1.55) and (2.1,1.55) .. (3.2,1.12);
+  \draw[Teal,thick] (4.6,1.12) .. controls (5.1,1.48) and (6.4,1.48) .. (7.4,1.12);
+  \draw[Accent,thick] (8.8,1.12) .. controls (9.4,1.62) and (10.8,1.62) .. (11.8,1.12);
+  \node[DeepBlue,font=\scriptsize] at (1.8,1.62) {看当前坡度};
+  \node[Teal,font=\scriptsize] at (6.0,1.55) {参考最近更新};
+  \node[Accent,font=\scriptsize] at (10.2,1.68) {处理 weight decay};
+\end{tikzpicture}
+\end{center}
+\vspace{0.20cm}
+\begin{center}
+\small\textbf{Optimizer = 更新策略。}它和 Learning Rate 一起决定模型怎样沿着错误信号改变 weights。
+\end{center}
+\end{frame}
+
+% 33
+\begin{frame}[t]{Auto / SGD / Adam / AdamW：怎么选？}
+\begin{center}
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.90\textwidth}{B{1.7cm}Y Y}
+\toprule
+\textbf{选项} & \textbf{生活化解释} & \textbf{课堂提醒} \\
+\midrule
+\ui{Auto} & 让 Ultralytics 根据训练配置选择一套更新策略。 & 适合先跑通流程；记录它实际使用的设置。 \\
+\ui{SGD} & 主要根据当前 Gradient 方向走，像看当前坡度决定下一步。 & 简单、可解释；不代表一定更好。 \\
+\ui{Adam} & 根据最近梯度的平均方向和波动，为不同 weights 调整步长。 & 常常更快开始移动，但要观察稳定性。 \\
+\ui{AdamW} & 在 Adam 的基础上把 weight decay 单独处理，避免 weights 无限制变大。 & 适合做有记录的对照，不要和别的参数一起换。 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{0.05cm}
+\begin{center}
+\color{Accent}\small 推荐：先用页面默认值；有明确 Hypothesis 时，一次只改 Optimizer。
+\end{center}
+\end{frame}
+
+% 34
+\begin{frame}[t]{Model Variant：不是“大就一定好”}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.43\textwidth}
+\tealcard{\ui{Nano} · \ui{yolo26n.pt}}{
+容量较小，通常更快、更轻，适合先跑通本地流程和快速得到反馈。
+}
+\column{0.43\textwidth}
+\accentcard{\ui{Small} · \ui{yolo26s.pt}}{
+容量更大，可能学到更复杂的规律，但通常更慢、更吃内存。是否更强要靠真实实验验证。
+}
+\end{columns}
+\vspace{0.24cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.74cm]
+  \node[flowteal,minimum width=3.5cm] (cap) at (1.8,0) {capacity};
+  \node[flow,minimum width=3.5cm] (time) at (6.1,0) {training time};
+  \node[flowaccent,minimum width=3.5cm] (perf) at (10.4,0) {possible performance};
+  \draw[arrow] (cap) -- (time);
+  \draw[arrow] (time) -- (perf);
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+% 35
+\begin{frame}[t]{Nano vs Small：课堂选择看 trade-off}
+\begin{center}
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.88\textwidth}{B{2.2cm}Y Y}
+\toprule
+\textbf{比较维度} & \textbf{Nano} & \textbf{Small} \\
+\midrule
+Capacity & 较小 & 较大 \\
+Training time & 通常较短 & 通常较长 \\
+Memory & 通常较轻 & 通常较重 \\
+Possible performance & 可能较弱，也可能已足够 & 可能更强，也可能只是更慢 \\
+公平比较 & 其他参数保持不变 & 只改变 Model Variant \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+\small\textbf{不要问“谁永远最好”。}要问“在这台机器、这份数据、这个任务上，哪一个 trade-off 更适合？”
+\end{center}
+\end{frame}
+
+% 36
+\begin{frame}[t]{Augmentation：同一张真实图，制造合理变化}
+\begin{center}
+\begin{tabular}{ccccc}
+\includegraphics[width=0.17\textwidth]{\asset{lesson06_aug_original.jpg}} &
+\includegraphics[width=0.17\textwidth]{\asset{lesson06_aug_flip.jpg}} &
+\includegraphics[width=0.17\textwidth]{\asset{lesson06_aug_brightness.jpg}} &
+\includegraphics[width=0.17\textwidth]{\asset{lesson06_aug_contrast.jpg}} &
+\includegraphics[width=0.17\textwidth]{\asset{lesson06_aug_blur.jpg}} \\
+\small Original & \small Flip & \small Brightness & \small Contrast & \small Blur
+\end{tabular}
+\end{center}
+\vspace{0.14cm}
+\begin{center}
+\small 这些示例来自当前项目的真实增强逻辑：图像内容来自 Marine 数据，变化只改变外观。
+\end{center}
+\end{frame}
+
+% 37
+\begin{frame}[t]{Augmentation 改了外观，不应该改掉答案}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.82cm]
+  \node[flowteal,minimum width=2.50cm,minimum height=0.86cm] (same) at (0,0) {同一个目标\\class 不变};
+  \node[flow,minimum width=1.82cm,minimum height=0.76cm] (light) at (3.95,0.62) {亮一点};
+  \node[flow,minimum width=1.82cm,minimum height=0.76cm] (flip) at (3.95,-0.62) {翻转};
+  \draw[thinarrow] (same) -- (light);
+  \draw[thinarrow] (same) -- (flip);
+\end{tikzpicture}
+\end{center}
+\column{0.40\textwidth}
+\tealcard{合理的变化}{
+\footnotesize
+海底光照改变、相机角度改变、轻微模糊，都可能出现在真实数据中。
+}
+\accentcard{不合理的变化}{
+\footnotesize
+如果增强制造了现实中不会出现的图像，模型可能学到错误规律，反而更难。
+\vspace{0.04cm}\par
+\scriptsize\color{Accent}公平对照：只切换 Augmentation ON / OFF，其余参数不变。
+}
+\end{columns}
+\vspace{-0.14cm}
+\end{frame}
+
+% 38
+\begin{frame}[t]{Image Size：320 vs 640}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \draw[DeepBlue,thick] (0,0) rectangle (2.1,2.1);
+  \draw[Teal,thick] (0.33,0.33) rectangle (1.77,1.77);
+  \node[below=0.20cm] at (1.1,0) {\small 320};
+\end{tikzpicture}
+\end{center}
+\column{0.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.7cm,y=0.7cm]
+  \draw[DeepBlue,thick] (0,0) rectangle (2.6,2.6);
+  \draw[Teal,thick] (0.42,0.42) rectangle (2.18,2.18);
+\node[below=0.20cm] at (1.4,0) {\small 640};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\vspace{-0.42cm}
+\begin{center}
+{\scriptsize\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{0.84\textwidth}{B{2.5cm}Y Y}
+\toprule
+\textbf{320} & 更快、更省内存 & 小目标可能丢掉更多细节。 \\
+\textbf{640} & 保留更多细节 & 更慢、更吃内存；不保证指标一定更高。 \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\end{frame}
+
+% 39
+\begin{frame}[t]{Early Stopping：Patience 何时停？}
+\vspace{-0.04cm}
+\begin{center}
+\begin{tikzpicture}[x=0.75cm,y=0.62cm,scale=0.90,transform shape]
+  \draw[->,gray] (0,0) -- (12,0) node[right] {\scriptsize epoch};
+  \draw[->,gray] (0,0) -- (0,3.0) node[above] {\scriptsize validation};
+  \draw[Teal,very thick] plot[smooth] coordinates {(0,0.4) (1,1.1) (2,1.8) (3,2.35) (4,2.55) (5,2.58) (6,2.57) (7,2.56) (8,2.55) (9,2.55) (10,2.54)};
+  \draw[Accent,dashed,thick] (5,0) -- (5,2.9);
+  \node[anchor=south west,align=left] at (5.15,2.4) {示意：\\Validation 已不再改善};
+\end{tikzpicture}
+\end{center}
+\vspace{-0.16cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\tealcard{Patience 控制什么}{
+\scriptsize Validation 连续若干个 epochs 没有改善后，是否提前结束训练。
+}
+\column{0.44\textwidth}
+\accentcard{为什么有用}{
+\scriptsize 如果继续训练只是在记住 Training Images，提前停止可节省时间，也减少过拟合风险。
+}
+\end{columns}
+\vspace{-0.10cm}
+\begin{center}\color{WarmGray}\scriptsize 上图是概念示意，不是某次实验的实验结果。\end{center}
+\end{frame}
+
+% 40
+\begin{frame}[t]{Random Seed：为什么要固定？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.9cm,y=0.82cm]
+  \node[flowteal,minimum width=2.55cm,minimum height=0.86cm] (s) at (0,0) {同一套参数};
+  \node[flow,minimum width=1.95cm,minimum height=0.76cm] (a) at (4.05,0.66) {Seed 42};
+  \node[flow,minimum width=1.95cm,minimum height=0.76cm] (b) at (4.05,-0.66) {Seed 73};
+  \draw[thinarrow] (s) -- (a);
+  \draw[thinarrow] (s) -- (b);
+\end{tikzpicture}
+\end{center}
+\column{0.42\textwidth}
+\tealcard{Seed 是随机过程的起点}{
+\footnotesize
+数据顺序、初始化和其他随机步骤可能不同，所以结果会有自然波动。
+}
+\accentcard{公平比较怎么做}{
+\footnotesize
+比较两个实验时固定 Seed；研究随机稳定性时，再在其他参数不变的前提下重复多个 Seed。
+}
+\end{columns}
+\vspace{-0.02cm}
+\begin{center}
+\vspace{-0.08cm}
+\small 固定 Seed 不保证所有硬件都逐位相同，但能让实验条件更清楚、更容易复查。
+\end{center}
+\end{frame}
+
+% 41
+\begin{frame}[t]{四种结果：先看框，再算指标}
+\begin{center}
+\begin{tabular}{cccc}
+\includegraphics[width=0.22\textwidth]{\asset{lesson06_error_tp.jpg}} &
+\includegraphics[width=0.22\textwidth]{\asset{lesson06_error_fp.jpg}} &
+\includegraphics[width=0.22\textwidth]{\asset{lesson06_error_fn.jpg}} &
+\includegraphics[width=0.22\textwidth]{\asset{lesson06_error_wrong_class.jpg}} \\
+\small TP & \small FP & \small FN & \small Wrong Class
+\end{tabular}
+\end{center}
+\vspace{0.04cm}
+\begin{center}
+\scriptsize 这些框来自真实 \ui{exp\_007} Validation / held-out Test 评估；每页标明对应 split 和 threshold。
+\end{center}
+\end{frame}
+
+% 42
+\begin{frame}[t]{TP：True Positive，找对了}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.55\textwidth}
+\begin{center}
+\includegraphics[width=0.86\linewidth]{\asset{lesson06_error_tp.jpg}}
+\end{center}
+\column{0.35\textwidth}
+\tealcard{这次为什么算 TP}{
+\begin{itemize}
+  \item Ground Truth：plastic
+  \item Prediction：plastic
+  \item IoU：0.8669
+  \item confidence：0.8498
+\end{itemize}
+}
+\accentcard{读图顺序}{
+类别对不对？框重叠够不够？两者都满足，才是 TP。
+}
+\vspace{-0.08cm}
+\end{columns}
+\vspace{-0.10cm}
+\end{frame}
+
+% 43
+\begin{frame}[t]{FP：False Positive，预测没有匹配}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\includegraphics[width=0.82\linewidth]{\asset{lesson06_error_fp.jpg}}
+\end{center}
+\column{0.43\textwidth}
+\accentcard{为什么算 FP}{
+这张来自 held-out Test，confidence threshold = 0.25。左侧有一个真实 \textbf{bio}，右上预测也是 bio，但与 Ground Truth 的 IoU = 0，没有匹配。
+}
+\tealcard{它影响什么}{
+\footnotesize
+这里不是说图片里完全没有生物，而是这个额外预测没有匹配到标注目标。这条记录还包含一个 FN；本页只聚焦右上这个 FP。FP 越多，Precision 越可能下降。
+}
+\vspace{-0.08cm}
+\end{columns}
+\vspace{-0.10cm}
+\end{frame}
+
+% 44
+\begin{frame}[t]{FN：False Negative，目标存在但没被保留}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\includegraphics[width=0.82\linewidth]{\asset{lesson06_error_fn.jpg}}
+\end{center}
+\column{0.43\textwidth}
+\accentcard{为什么算 FN}{
+\footnotesize
+held-out Test，confidence threshold = 0.50。图片里有标注的 plastic bottle，但此 threshold 下没有 prediction。
+}
+\tealcard{它影响什么}{
+\footnotesize
+同一张图在 threshold = 0.25 时得到 TP，IoU = 0.7362。阈值变化可能把 FN 变成 TP；FN 越多，Recall 越可能下降。
+}
+\vspace{-0.08cm}
+\end{columns}
+\vspace{-0.10cm}
+\end{frame}
+
+% 45
+\begin{frame}[t]{Wrong Class：框的位置对，类别错}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\includegraphics[width=0.82\linewidth]{\asset{lesson06_error_wrong_class.jpg}}
+\end{center}
+\column{0.43\textwidth}
+\accentcard{这不是普通 FP}{
+真实 Validation 案例中，模型找到了下方目标的位置，但把 Ground Truth 的 \textbf{bio} 说成了 \textbf{plastic}；IoU = 0.9611。
+}
+\tealcard{为什么单独看}{
+框的位置已经足够好，所以不是 FN；类别不一致，所以也不是 TP。到 \ui{Error Detective} 要检查类别混淆，而不只看框的位置。
+}
+\vspace{-0.08cm}
+\end{columns}
+\vspace{-0.10cm}
+\end{frame}
+
+% 46
+\begin{frame}[t]{Precision：模型说“我找到”时，有多少是真的？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \foreach \x in {0,...,9}{
+    \ifnum\x<6
+      \node[flowteal,minimum width=0.48cm,minimum height=0.48cm,font=\scriptsize] at (\x,0) {};
+    \else
+      \node[flowaccent,minimum width=0.48cm,minimum height=0.48cm,font=\scriptsize] at (\x,0) {};
+    \fi
+  }
+  \node[below=0.35cm,align=center] at (2.5,0) {6 个 TP};
+  \node[below=0.35cm,align=center] at (8,0) {4 个 FP};
+\end{tikzpicture}
+\end{center}
+\column{0.39\textwidth}
+\tealcard{课堂数字例子}{
+模型画了 10 个框。\\
+其中 6 个真的框对了，4 个是误报。
+}
+\bigformula{Precision = $\frac{6}{10}=60\%$}
+\end{columns}
+\vspace{0.12cm}
+\begin{center}\small Precision 只看“模型说找到的这些框”里面，有多少值得相信。\end{center}
+\end{frame}
+
+% 47
+\begin{frame}[t]{Recall：真实存在的目标里，模型找到了多少？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.50\textwidth}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \foreach \x in {0,...,9}{
+    \ifnum\x<4
+      \node[flowteal,minimum width=0.48cm,minimum height=0.48cm,font=\scriptsize] at (\x,0) {};
+    \else
+      \node[flowaccent,minimum width=0.48cm,minimum height=0.48cm,font=\scriptsize] at (\x,0) {};
+    \fi
+  }
+  \node[below=0.35cm,align=center] at (1.5,0) {4 个 TP};
+  \node[below=0.35cm,align=center] at (7.8,0) {6 个 FN};
+\end{tikzpicture}
+\end{center}
+\column{0.39\textwidth}
+\accentcard{课堂数字例子}{
+图片里实际有 10 个垃圾。\\
+模型只找到了 4 个，另 6 个漏掉了。
+}
+\bigformula{Recall = $\frac{4}{10}=40\%$}
+\end{columns}
+\vspace{0.12cm}
+\begin{center}\small Recall 关心“真实存在的目标，有多少没有被漏掉”。\end{center}
+\end{frame}
+
+% 48
+\begin{frame}[t]{Precision / Recall：Threshold}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.88\textwidth}{B{2.2cm}Y Y Y}
+\toprule
+\textbf{Threshold} & \textbf{模型会怎样} & \textbf{可能增加} & \textbf{可能减少} \\
+\midrule
+0.10 & 更愿意保留候选框 & 找到目标的机会、Recall & 误报，Precision \\
+0.50 & 更谨慎，只保留更有信心的框 & Precision & 漏检，Recall \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.75cm]
+  \node[flowaccent,minimum width=3.5cm] (low) at (1.8,0) {0.10\\框更多};
+  \node[flow,minimum width=3.5cm] (mid) at (6.1,0) {观察 trade-off};
+  \node[flowteal,minimum width=3.5cm] (high) at (10.4,0) {0.50\\框更少};
+  \draw[arrow] (low) -- (mid);
+  \draw[arrow] (mid) -- (high);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.12cm}
+\begin{center}\color{WarmGray}\scriptsize 这是解释 threshold 的课堂例子，不是 exp\_007 的新实验结果。\end{center}
+\end{frame}
+
+% 49
+\begin{frame}[t]{IoU：两个框的位置有多重叠？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.78cm,scale=0.88,transform shape]
+  \node[anchor=west,Teal,font=\scriptsize] at (0,2.48) {Ground Truth};
+  \node[anchor=west,Accent,font=\scriptsize] at (2.45,2.48) {Prediction};
+  \draw[Teal,very thick] (0,1.0) rectangle (2.0,2.0);
+  \draw[Accent,very thick] (2.4,1.0) rectangle (4.4,2.0);
+  \node at (2.2,0.55) {$\mathrm{IoU}\approx0$};
+  \draw[Teal,very thick] (5.2,1.0) rectangle (7.2,2.0);
+  \draw[Accent,very thick] (5.8,1.0) rectangle (7.8,2.0);
+  \node at (6.5,0.55) {$\mathrm{IoU}\approx0.5$};
+  \draw[Teal,very thick] (9.0,1.0) rectangle (11.0,2.0);
+  \draw[Accent,very thick] (9.15,1.08) rectangle (10.85,1.92);
+  \node at (10.0,0.55) {$\mathrm{IoU}\approx0.9$};
+\end{tikzpicture}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\small IoU = \(\dfrac{\text{两个框的交集面积}}{\text{两个框的并集面积}}\)。重叠越多，IoU 越接近 1。
+\end{center}
+\end{frame}
+
+% 50
+\begin{frame}[t]{mAP@0.5：不是 accuracy，是一组检测表现的总结}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.82cm,scale=0.86,transform shape]
+  \node[flow] (a) at (1.2,0) {改变 confidence};
+  \node[flowteal] (b) at (4.3,0) {得到 Precision / Recall};
+  \node[flowteal] (c) at (7.4,0) {IoU $\geq 0.5$};
+  \node[flowaccent] (d) at (10.5,0) {汇总各类别};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+  \draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+\vspace{0.18cm}
+\begin{center}
+\begin{minipage}{0.78\textwidth}
+\centering
+\small
+\textbf{适合学生的理解：}mAP@0.5 综合不同 confidence 下的 Precision / Recall；只有预测框和 Ground Truth 的 IoU 至少达到 0.5，才按这个位置标准算正确。
+\end{minipage}
+\end{center}
+\vspace{0.12cm}
+\begin{center}\color{Accent}\small 它不是“答对了多少张图片”，也不是普通分类 accuracy。\end{center}
+\end{frame}
+
+% 51
+\begin{frame}[t]{mAP@0.5:0.95：越来越严格地检查位置}
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=0.72cm]
+  \foreach \x/\lab in {0/0.50,1.15/0.55,2.30/0.60,3.45/0.65,4.60/0.70,5.75/0.75,6.90/0.80,8.05/0.85,9.20/0.90,10.35/0.95}
+    \node[flowaccent,minimum width=0.85cm,minimum height=0.52cm,font=\scriptsize] at (\x,0) {\lab};
+  \draw[arrow] (0.45,-0.72) -- (10.8,-0.72);
+  \node[below=0.05cm] at (5.6,-0.72) {IoU threshold 越来越严格};
+\end{tikzpicture}
+\end{center}
+\vspace{0.20cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\tealcard{\texttt{mAP@0.5}}{
+只用一个相对宽松的 IoU 标准 0.5。
+}
+\column{0.44\textwidth}
+\accentcard{\texttt{mAP@0.5:0.95}}{
+在 0.50 到 0.95 的多个标准上平均，更重视框的位置质量，所以通常更低。
+}
+\end{columns}
+\end{frame}
+
+% 52
+\begin{frame}[t]{Loss $\downarrow$ 不等于 Validation mAP 一定 $\uparrow$}
+\begin{center}
+\begin{tikzpicture}[x=0.38cm,y=0.72cm]
+  \draw[->,gray] (0,0) -- (21,0) node[right] {\scriptsize epoch};
+  \draw[->,gray] (0,0) -- (0,3.0) node[above] {\scriptsize value};
+  \draw[Teal,very thick] plot[smooth] coordinates {
+    (1,2.66) (2,2.18) (3,1.89) (4,1.68) (5,1.47) (6,1.25) (7,1.11)
+    (8,0.99) (9,0.88) (10,0.81) (11,0.74) (12,0.67) (13,0.61)
+    (14,0.56) (15,0.53) (16,0.51) (17,0.48) (18,0.44) (19,0.43) (20,0.42)
+  };
+  \draw[Accent,very thick,dashed] plot[smooth] coordinates {
+    (1,0.12) (2,0.16) (3,0.20) (4,0.27) (5,0.30) (6,0.33) (7,0.34)
+    (8,0.28) (9,0.35) (10,0.38) (11,0.36) (12,0.34) (13,0.41)
+    (14,0.38) (15,0.41) (16,0.39) (17,0.41) (18,0.40) (19,0.40) (20,0.39)
+  };
+  \node[Teal,anchor=west] at (15.5,1.8) {Loss};
+  \node[Accent,anchor=west] at (15.5,0.7) {mAP@0.5};
+\end{tikzpicture}
+\end{center}
+\vspace{0.12cm}
+\begin{center}
+\small 上图就是 \ui{exp\_007} 的真实数据：Loss 一直降，但 mAP 在后段平台并波动。\\
+\textbf{所以不能只追着 Loss 继续训练。}
+\end{center}
+\end{frame}
+
+% 53
+\begin{frame}[t]{One-variable Experiment：Nano vs Small}
+\begin{center}
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{0.88\textwidth}{B{2.5cm}Y Y}
+\toprule
+ & \textbf{Experiment A} & \textbf{Experiment B} \\
+\midrule
+Dataset Size & 500 images & 500 images \\
+Epochs & 20 & 20 \\
+Image Size & 320 & 320 \\
+Batch Size & 2 & 2 \\
+Augmentation & OFF & OFF \\
+Model Variant & \ui{Nano} & \ui{Small} \\
+\bottomrule
+\end{tabularx}}
+\end{center}
+\vspace{-0.02cm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.75cm,scale=0.88,transform shape]
+  \node[flowteal,minimum width=3.4cm] (a) at (1.8,0) {只改变 Model Variant};
+  \node[flow,minimum width=3.4cm] (b) at (6.1,0) {Compare 参数};
+  \node[flowaccent,minimum width=3.4cm] (c) at (10.4,0) {Compare evidence};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.08cm}
+\end{frame}
+
+% 54
+\begin{frame}[t]{Unfair Experiment：结果变好，到底是谁的功劳？}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.72cm,scale=0.88,transform shape]
+  \node[flowaccent,minimum width=2.35cm] (d) at (1.6,0.45) {Dataset Size 改了};
+  \node[flowaccent,minimum width=2.35cm] (e) at (1.6,-0.45) {Epochs 改了};
+  \node[flowaccent,minimum width=2.35cm] (o) at (4.8,0.45) {Optimizer 改了};
+  \node[flowaccent,minimum width=2.35cm] (m) at (4.8,-0.45) {Model 改了};
+  \node[draw=Accent,rounded corners,inner sep=0.22cm,fit=(d)(e)(o)(m),label={[Accent,font=\scriptsize]above:同时改变}] (changes) {};
+  \node[flowaccent,minimum width=2.35cm] (q) at (9.0,0) {结果变好};
+  \draw[measure] (changes.east) -- (q.west);
+\end{tikzpicture}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+\begin{minipage}{0.76\textwidth}
+\centering
+\large\textbf{如果四项都变了，能不能知道是哪一项造成改善？}\\[0.08cm]
+\color{Accent}不能清楚归因。结论应该写成：证据不足。
+\end{minipage}
+\end{center}
+\end{frame}
+
+% 55
+\begin{frame}[t]{Hypothesis $\rightarrow$ Evidence $\rightarrow$ Result}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.78cm,scale=0.9,transform shape]
+  \node[flowteal] (h) at (1.4,0) {Hypothesis\\预测};
+  \node[flow] (s) at (4.5,0) {Settings\\记录};
+  \node[flowteal] (r) at (7.6,0) {Real Training\\运行};
+  \node[flowaccent] (e) at (10.7,0) {Evidence\\指标 + 错误};
+  \draw[arrow] (h) -- (s);
+  \draw[arrow] (s) -- (r);
+  \draw[arrow] (r) -- (e);
+\end{tikzpicture}
+\end{center}
+\vspace{0.22cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.44\textwidth}
+\tealcard{训练前}{
+\textbf{I think increasing Dataset Size will improve Recall.}
+}
+\column{0.44\textwidth}
+\accentcard{训练后}{
+What changed? What happened? What evidence supports the conclusion? What next?
+}
+\end{columns}
+\vspace{0.10cm}
+\begin{center}\color{DeepBlue}\small Observation $\neq$ Cause：两个指标一起变化，不自动证明其中一个导致另一个。\end{center}
+\end{frame}
+
+% 56
+\begin{frame}[t]{训练时学生应该观察什么？}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.46\textwidth}
+\vspace{0.28cm}
+\begin{center}
+\begin{tikzpicture}[node distance=0.30cm]
+  \node[flowteal] (a) {1. Loss 是否整体下降？};
+  \node[flow] (b) [below=of a] {2. mAP 是否平台？};
+  \node[flowteal] (c) [below=of b] {3. Precision / Recall 是否 trade-off？};
+  \node[flowaccent] (d) [below=of c] {4. 是否出现 overfitting 迹象？};
+  \draw[arrow] (a) -- (b);
+  \draw[arrow] (b) -- (c);
+  \draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+\column{0.44\textwidth}
+\tealcard{每次记录什么}{
+\begin{itemize}
+  \item 真实参数
+  \item 当前 epoch
+  \item Loss / Precision / Recall / mAP
+  \item 代表性错误：FP、FN、Wrong Class
+\end{itemize}
+}
+\accentcard{不要只看排行榜}{
+先问曲线是否稳定、比较是否公平、证据是否回答了原问题。
+}
+\end{columns}
+\end{frame}
+
+% 57
+\begin{frame}[t]{课堂练习：先预测，再查证据}
+\begin{center}
+\begin{tabularx}{0.90\textwidth}{B{1.6cm}Y Y}
+\toprule
+\textbf{问题} & \textbf{先写 Hypothesis} & \textbf{训练后看什么} \\
+\midrule
+A & More data 会不会提高 Recall？ & 保持其他设置不变，比较 Recall 和 FN。 \\
+B & Nano 和 Small 谁更适合本地训练？ & 比较训练时间、内存、mAP 和错误样例。 \\
+C & Augmentation ON / OFF 会改变什么？ & 只切换 ON / OFF，观察真实曲线和错误类型。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\vspace{0.08cm}
+\begin{center}
+\large\color{DeepBlue}\textbf{好的答案不是“我猜对了”，而是“我的证据和问题匹配”。}
+\end{center}
+\end{frame}
+
+% 58
+\begin{frame}[t]{Now Start：把一个好问题带进 Training Lab}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{0.45\textwidth}
+\begin{center}
+\begin{tikzpicture}[node distance=0.20cm]
+  \node[flowteal,minimum width=3.7cm,minimum height=0.64cm] (a) {1. 选择一个变量};
+  \node[flowteal,minimum width=3.7cm,minimum height=0.64cm,below=of a] (b) {2. 写下 Hypothesis};
+  \node[flowteal,minimum width=3.7cm,minimum height=0.64cm,below=of b] (c) {3. 检查参数是否公平};
+  \node[flowaccent,minimum width=3.7cm,minimum height=0.64cm,below=of c] (d) {4. Start Real Training};
+  \node[flowaccent,minimum width=3.7cm,minimum height=0.64cm,below=of d] (e) {5. Compare + Error Detective};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e}
+    \draw[arrow] (\u) -- (\v);
+\end{tikzpicture}
+\end{center}
+\column{0.45\textwidth}
+\accentcard{离开这一页时，你应该能说清楚}{
+\begin{itemize}
+  \setlength{\itemsep}{0.06em}
+  \item 我改了哪一个变量？
+  \item 我预测会发生什么？
+  \item 我会看哪些真实 evidence？
+  \item 如果结果不支持，我下一步怎样改？
+\end{itemize}
+}
+\vspace{0.05cm}
+\begin{center}
+\color{Teal}\small 训练不是终点，好的下一次实验才是。
+\end{center}
+\end{columns}
+\end{frame}
+
+\end{document}

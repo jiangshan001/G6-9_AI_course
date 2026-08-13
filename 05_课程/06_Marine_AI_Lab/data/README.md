@@ -14,4 +14,6 @@ course_subset/
 
 `uploads/` is temporary local input for the Test Lab and is ignored by Git.
 
+`dataset_versions/` and `student_contributions/` are local classroom state. They are created as needed after a teacher configures a course subset or students contribute annotated images; they are ignored by Git so one classroom's records and local paths are not distributed to another classroom.
+
 No data is bundled with the project. The app will show **Dataset Not Configured** until `dataset.yaml` exists.

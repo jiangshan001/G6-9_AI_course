@@ -10,7 +10,8 @@ type Props = {
 export function StatusPanel({ title, detail, tone = "info" }: Props) {
   const Icon = tone === "error" ? AlertCircle : tone === "success" ? CheckCircle2 : LoaderCircle;
   return (
-    <div className={`status-panel ${tone}`}>
+    <div className={`status-panel ${tone}`} role={tone === "error" ? "alert" : "status"}>
+      <span className="status-panel__pulse" aria-hidden="true" />
       <Icon aria-hidden="true" size={20} />
       <div>
         <strong>{title}</strong>

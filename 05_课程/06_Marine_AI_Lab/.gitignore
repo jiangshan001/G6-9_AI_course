@@ -2,6 +2,12 @@
 backend/venv/
 frontend/node_modules/
 frontend/dist/
+# The release package ships the Vite production build; only this generated
+# build is tracked. New local rebuilds remain outside Git unless selected.
+!frontend/dist/
+!frontend/dist/index.html
+!frontend/dist/assets/
+!frontend/dist/assets/**
 tmp/
 
 # Third-party research references are intentionally local only
@@ -12,6 +18,9 @@ trash_ICRA19/
 data/raw/
 data/uploads/
 data/course_subset/
+data/course_subset_*/
+data/dataset_versions/
+data/student_contributions/
 models/pretrained/*.pt
 models/trained/
 # Real experiment output, including student reflections, is local generated data.
@@ -21,6 +30,14 @@ experiments/*
 *.onnx
 *.engine
 CLASSROOM_BENCHMARK.md
+
+# Local agent, workbook-inspection, and visual-QA artifacts
+.agents/
+skills-lock.json
+design-qa.md
+docs/*.xlsx
+docs/*.xlsx.*
+docs/qa_*.png
 
 # Python and operating-system files
 __pycache__/

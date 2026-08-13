@@ -2,6 +2,10 @@ import type {
   AugmentationPreview,
   AugmentationSettings,
   DatasetSummary,
+  ContributionCommit,
+  ContributionReview,
+  ContributionSubmission,
+  DatasetVersionSummary,
   ErrorReport,
   Experiment,
   LabStatus,
@@ -9,8 +13,13 @@ import type {
   SampleCollection,
   SystemResponse,
   TrainingConfig,
+  TrainingStartRequest,
+  TrainingStartResponse,
   TrainingJob,
+  ModelVariant,
+  AnnotationBox,
 } from "../types/api";
+import { translateCurrent } from "../i18n/I18nProvider";
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? "";
 
@@ -25,11 +34,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${apiBase}${path}`, init);
   } catch {
-    throw new ApiError("Backend unavailable. Start the FastAPI server on port 8000.");
+    throw new ApiError(translateCurrent("common.backendOffline"));
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new ApiError(payload.detail ?? `Request failed with status ${response.status}.`, response.status);
+    throw new ApiError(payload.detail ?? translateCurrent("common.requestFailed", { status: response.status }), response.status);
   }
   return payload as T;
 }
@@ -43,12 +52,13 @@ export const api = {
   system: () => request<SystemResponse>("/api/system"),
   developmentStatus: () => request<LabStatus>("/api/development/status"),
   datasetSummary: () => request<DatasetSummary>("/api/dataset/summary"),
+  modelVariants: async () => (await request<{ variants: ModelVariant[] }>("/api/models/variants")).variants,
   datasetSamples: () => request<SampleCollection>("/api/dataset/samples"),
   datasetSampleImage: (split: string, relativePath: string) => assetUrl(`/api/dataset/samples/${encodeURIComponent(split)}/${relativePath.split("/").map(encodeURIComponent).join("/")}`),
   experiments: async () => (await request<{ experiments: Experiment[] }>("/api/experiments")).experiments,
   experiment: (id: string) => request<Experiment>(`/api/experiments/${id}`),
-  startTraining: (config: TrainingConfig) =>
-    request<{ job_id: string; experiment_id: string; status: string; message: string }>("/api/training/start", {
+  startTraining: (config: TrainingStartRequest) =>
+    request<TrainingStartResponse>("/api/training/start", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(config),
@@ -77,5 +87,17 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sample_id: sampleId, hypotheses, note }),
     }),
+  contributionVersions: () => request<{ active: DatasetVersionSummary | null; versions: DatasetVersionSummary[] }>("/api/contributions/versions"),
+  uploadContributions: (files: File[]) => {
+    const data = new FormData();
+    files.forEach((file) => data.append("images", file));
+    return request<ContributionSubmission>("/api/contributions/upload", { method: "POST", body: data });
+  },
+  contributionSubmission: (submissionId: string) => request<ContributionSubmission>(`/api/contributions/${encodeURIComponent(submissionId)}`),
+  contributionImage: (submissionId: string, imageId: string) => assetUrl(`/api/contributions/${encodeURIComponent(submissionId)}/images/${encodeURIComponent(imageId)}`),
+  reviewContribution: (submissionId: string, images: Array<{ image_id: string; annotations: AnnotationBox[] }>) =>
+    request<ContributionReview>(`/api/contributions/${encodeURIComponent(submissionId)}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images }) }),
+  commitContribution: (submissionId: string, images: Array<{ image_id: string; annotations: AnnotationBox[] }>) =>
+    request<ContributionCommit>(`/api/contributions/${encodeURIComponent(submissionId)}/commit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images }) }),
   assetUrl,
 };

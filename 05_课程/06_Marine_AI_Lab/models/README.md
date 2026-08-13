@@ -1,8 +1,8 @@
 # Model Storage
 
-`pretrained/` holds teacher-managed copies of approved pretrained weights. Marine AI Lab deliberately requires the default V1 weight at `pretrained/yolo26n.pt` before it starts a training job; a student request never triggers a download.
+`pretrained/` holds local copies of the official Ultralytics pretrained weights used by Marine AI Lab. The Training Lab supports the real `yolo26n.pt` Nano and `yolo26s.pt` Small variants. Nano is faster and lighter; Small is larger, potentially stronger, and slower.
 
-Obtain the weight only through the installed official Ultralytics package, for example by loading `YOLO("yolo26n.pt")` in a temporary local directory, then verify the file and copy it to `pretrained/yolo26n.pt`. The 2026-08-11 smoke test recorded this exact process in [docs/TRASH_ICRA19_SMOKE_TEST.md](../docs/TRASH_ICRA19_SMOKE_TEST.md). Do not use third-party mirrors.
+If a selected weight is not already cached, the backend asks the installed official Ultralytics package to load that exact filename. Ultralytics may download the official asset, then Marine AI Lab copies the verified file into this directory for later runs. If the machine is offline and the weight is not cached, the real experiment fails with an explicit error. Do not use third-party mirrors.
 
 `trained/` is reserved for deliberately promoted local models. Individual experiment weights belong in `experiments/exp_###/weights/` and are ignored by Git because they can be large.
 

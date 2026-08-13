@@ -12,7 +12,7 @@ Post-move verification update: the live services, generated subset, existing one
 The official project root is:
 
 ```text
-C:\Users\young\Desktop\zq\UCharm\AI课程\AI_拯救海龟计划\05_课程\06_Marine_AI_Lab
+<project-root>/05_课程/06_Marine_AI_Lab
 ```
 
 Active Python, TypeScript, launcher, test, and setup files contain no reference to the former project-root path. Application code resolves project directories from `pathlib.Path`/the script directory and the frontend only calls local HTTP routes. The parent repository's Marine AI Lab ignore block was also retargeted to this moved location.
@@ -22,7 +22,7 @@ Active Python, TypeScript, launcher, test, and setup files contain no reference 
 The downloaded source was read only from:
 
 ```text
-C:\Users\young\Desktop\zq\UCharm\AI课程\AI_拯救海龟计划\05_课程\06_Marine_AI_Lab\trash_ICRA19
+<project-root>/05_课程/06_Marine_AI_Lab/trash_ICRA19
 ```
 
 `trash_ICRA19/` is ignored by both the local project `.gitignore` and the retargeted parent rule. The preparation process copied selected files into `data/course_subset/`; it did not move, rename, edit, delete, or overwrite any source dataset file.
@@ -151,7 +151,7 @@ The real test image `test_0001_obj0760_frame0000008.jpg` was posted to `POST /ap
 
 ## J. Pretrained YOLO model handling
 
-Current code is deliberately **project-local**: `BaseModelService` requires `models/pretrained/yolo26n.pt` before a job starts. It does not make a model download part of a student training request.
+Current code is deliberately **project-local**: `BaseModelService` accepts the official `yolo26n.pt` Nano and `yolo26s.pt` Small variants, uses a local cache when present, and otherwise lets the installed official Ultralytics package prepare the selected asset. No third-party mirror is used; an offline missing-weight request fails explicitly.
 
 The official installed Ultralytics 8.4.117 behavior was used to obtain the weight:
 
