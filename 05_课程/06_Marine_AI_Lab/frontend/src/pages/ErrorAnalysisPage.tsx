@@ -3,6 +3,7 @@ import { FileWarning, Radar, RefreshCw, SearchCheck, ShieldAlert } from "lucide-
 import { useNavigate } from "react-router-dom";
 
 import { EducationalEmptyState } from "../components/common/EducationalEmptyState";
+import { ExperimentHypothesis } from "../components/common/ExperimentHypothesis";
 import { MetricCard } from "../components/common/MetricCard";
 import { SectionCard } from "../components/common/SectionCard";
 import { StatusPanel } from "../components/common/StatusPanel";
@@ -35,6 +36,7 @@ export function ErrorAnalysisPage() {
   const [saved, setSaved] = useState<string>();
   useEffect(() => { if (evaluated.length && !experimentId) setExperimentId(evaluated[0].id); }, [evaluated, experimentId]);
   const filteredItems = useMemo(() => report?.items.filter((item) => outcomeFilter === "all" || item.outcomes.some((outcome) => outcome.outcome === outcomeFilter)) ?? [], [outcomeFilter, report]);
+  const selectedExperiment = evaluated.find((experiment) => experiment.id === experimentId);
 
   async function loadReport(refresh = false) {
     if (!experimentId) return;
@@ -84,6 +86,7 @@ export function ErrorAnalysisPage() {
               <button className="button button--secondary" type="button" onClick={() => void loadReport(true)} disabled={!experimentId || loading}><RefreshCw size={16} />{t("errors.recalculate")}</button>
             </div>
           </SectionCard>
+          {selectedExperiment ? <ExperimentHypothesis experiment={selectedExperiment} title="Hypothesis before training" /> : null}
           {error ? <StatusPanel title={t("errors.unavailable")} tone="error" detail={error} /> : null}
           {report && !report.configured ? <StatusPanel title={t("errors.needsSetup")} detail={report.reason} /> : null}
           {report?.configured ? (
@@ -104,7 +107,7 @@ export function ErrorAnalysisPage() {
               {filteredItems.length ? (
                 <section className="error-workspace forensic-workspace">
                   <div className="error-list">
-                    {filteredItems.map((item) => <button type="button" key={item.id} className={selected?.id === item.id ? "error-item active" : "error-item"} onClick={() => { setSelected(item); setHypotheses([]); setNextIdea(undefined); setSaved(undefined); }}><strong>{item.filename}</strong><span>{item.outcomes.filter((outcome) => outcome.outcome !== "true_positive").map((outcome) => readableOutcome(outcome.outcome, t)).join(" / ")}</span></button>)}
+                    {filteredItems.map((item) => <button type="button" key={item.id} className={selected?.id === item.id ? "error-item active" : "error-item"} onClick={() => { setSelected(item); setHypotheses([]); setNextIdea(undefined); setSaved(undefined); }}><strong>{item.filename}</strong><span>{summarizeOutcomes(item, t)}</span></button>)}
                   </div>
                   {selected ? <ErrorDetail item={selected} hypotheses={hypotheses} note={note} nextIdea={nextIdea} saving={saving} saved={saved} onHypotheses={setHypotheses} onNote={setNote} onNextIdea={setNextIdea} onSave={() => void saveReflection()} onNextExperiment={() => navigate(suggestion ? `/train?suggestion=${encodeURIComponent(suggestion)}` : "/train")} /> : null}
                 </section>
@@ -123,6 +126,14 @@ function readableOutcome(value: string, t: (key: string) => string) {
   if (value === "false_negative") return t("errors.falseNegative");
   if (value === "wrong_class") return t("errors.wrongClass");
   return value;
+}
+
+function summarizeOutcomes(item: ErrorItem, t: (key: string) => string) {
+  const counts = item.outcomes.reduce<Record<string, number>>((summary, outcome) => {
+    if (outcome.outcome !== "true_positive") summary[outcome.outcome] = (summary[outcome.outcome] ?? 0) + 1;
+    return summary;
+  }, {});
+  return Object.entries(counts).map(([outcome, count]) => `${readableOutcome(outcome, t)} × ${count}`).join(" · ");
 }
 
 function nextSuggestion(idea?: NextExperimentIdea) {

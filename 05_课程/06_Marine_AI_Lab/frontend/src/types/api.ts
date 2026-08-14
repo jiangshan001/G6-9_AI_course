@@ -32,11 +32,34 @@ export type DatasetSummary = {
   name: string;
   total_images: number;
   train_images: number;
+  base_training_images: number;
+  student_contribution: number;
+  effective_training_images: number;
   validation_images: number;
   test_images: number;
   classes: string[];
   class_distribution: ClassCount[];
+  active_version?: DatasetVersionSummary | null;
+  base_dataset_revision?: string | null;
   setup_instructions?: string;
+};
+
+export type DatasetVersionSummary = {
+  id: string;
+  name: string;
+  version_number: number;
+  parent_version?: string | null;
+  created_at: string;
+  total_images: number;
+  train_images: number;
+  base_training_images: number;
+  student_contribution: number;
+  effective_training_images: number;
+  validation_images: number;
+  test_images: number;
+  added_images_count: number;
+  annotation_count: number;
+  base_dataset_revision?: string | null;
 };
 
 export type DatasetSample = {
@@ -67,12 +90,38 @@ export type AugmentationPreview = {
 };
 
 export type TrainingConfig = {
-  model: "yolo26n.pt";
-  dataset_percentage: 25 | 50 | 100;
+  model: string;
+  dataset_percentage: 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 100;
   epochs: number;
   image_size: 320 | 416 | 512 | 640;
   batch_size: number;
   augmentation: boolean;
+  optimizer: "auto" | "SGD" | "Adam" | "AdamW";
+  learning_rate: number;
+  patience: number;
+  random_seed: number;
+};
+
+export type TrainingStartRequest = TrainingConfig & { hypothesis: string };
+
+export type TrainingStartResponse = {
+  job_id: string;
+  experiment_id: string;
+  status: string;
+  message: string;
+  base_training_images: number;
+  student_contribution: number;
+  effective_training_images: number;
+};
+
+export type ModelVariant = {
+  id: string;
+  variant: "nano" | "small";
+  filename: string;
+  label: string;
+  description: string;
+  available: boolean;
+  downloadable: boolean;
 };
 
 export type MetricPoint = {
@@ -81,6 +130,7 @@ export type MetricPoint = {
   precision?: number;
   recall?: number;
   map50?: number;
+  map50_95?: number;
 };
 
 export type TrainingJob = {
@@ -92,6 +142,9 @@ export type TrainingJob = {
   recent_metrics: MetricPoint[];
   elapsed_time_seconds?: number;
   message?: string;
+  base_training_images?: number;
+  student_contribution?: number;
+  effective_training_images?: number;
 };
 
 export type Experiment = {
@@ -104,7 +157,17 @@ export type Experiment = {
   training_time_seconds?: number;
   dataset_image_count?: number;
   error?: string;
-  parameters: Partial<TrainingConfig> & { training_images?: number };
+  hypothesis?: string;
+  parameters: Partial<TrainingConfig> & {
+    model_variant?: "nano" | "small";
+    training_images?: number;
+    base_training_images?: number;
+    student_contribution?: number;
+    effective_training_images?: number;
+    selected_base_training_images?: number;
+    dataset_version_id?: string;
+    dataset_version_name?: string;
+  };
   metrics: { history: MetricPoint[]; latest: MetricPoint };
 };
 
@@ -131,9 +194,14 @@ export type ErrorItem = {
   image_url: string;
   image_width: number;
   image_height: number;
-  ground_truth: Array<{ class_name: string; box: number[] }>;
-  predictions: Array<{ class_name: string; confidence: number; box: number[] }>;
-  outcomes: Array<{ outcome: string; iou: number | null }>;
+  ground_truth: Array<{ class_id?: number; class_name: string; box: number[] }>;
+  predictions: Array<{ class_id?: number; class_name: string; confidence: number; box: number[] }>;
+  outcomes: Array<{
+    outcome: string;
+    iou: number | null;
+    ground_truth?: { class_id?: number; class_name: string; box: number[] } | null;
+    prediction?: { class_id?: number; class_name: string; confidence: number; box: number[] } | null;
+  }>;
   evidence: ErrorEvidence[];
 };
 
@@ -146,3 +214,52 @@ export type ErrorReport = {
   items: ErrorItem[];
   summary: Record<string, number>;
 };
+
+export type AnnotationBox = {
+  id?: string;
+  class_name?: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+export type ContributionImage = {
+  id: string;
+  filename: string;
+  storage_name: string;
+  sha256: string;
+  width: number;
+  height: number;
+  image_url: string;
+};
+
+export type ContributionIssue = {
+  image_id: string;
+  box_id?: string;
+  code: string;
+  message: string;
+};
+
+export type ContributionReview = {
+  ready: boolean;
+  image_count: number;
+  box_count: number;
+  class_counts: Record<string, number>;
+  issues: ContributionIssue[];
+};
+
+export type ContributionSubmission = {
+  id: string;
+  status: "draft" | "reviewed" | "committed";
+  created_at: string;
+  updated_at?: string;
+  committed_at?: string;
+  images: ContributionImage[];
+  rejected: Array<{ filename: string; reason: string }>;
+  annotations: Array<{ image_id: string; annotations: AnnotationBox[] }>;
+  review?: ContributionReview | null;
+  dataset_version?: DatasetVersionSummary;
+};
+
+export type ContributionCommit = { dataset_version: DatasetVersionSummary; review: ContributionReview };
