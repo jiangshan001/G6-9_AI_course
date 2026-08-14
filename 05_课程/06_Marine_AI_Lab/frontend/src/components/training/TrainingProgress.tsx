@@ -12,9 +12,11 @@ export function TrainingProgress({ job }: { job?: TrainingJob }) {
   const latest = job.recent_metrics.at(-1);
   const progress = job.current_epoch && job.total_epochs ? Math.min(100, Math.round(job.current_epoch / job.total_epochs * 100)) : undefined;
   const metrics = [
+    [t("train.loss"), latest?.training_loss],
     [t("train.precision"), latest?.precision],
     [t("train.recall"), latest?.recall],
     [t("compare.map50"), latest?.map50],
+    ["mAP@0.5:0.95", latest?.map50_95],
   ] as const;
 
   return (
@@ -38,9 +40,11 @@ export function TrainingProgress({ job }: { job?: TrainingJob }) {
           ))}
         </section>
       ) : null}
-      <div className="chart-grid">
+      <div className="chart-grid training-curve-grid">
         <MetricChart title={t("train.loss")} metric="training_loss" data={job.recent_metrics} color="#0f9fb2" />
-        <MetricChart title={t("train.map")} metric="map50" data={job.recent_metrics} color="#345ef5" />
+        <MetricChart title={t("train.precision")} metric="precision" data={job.recent_metrics} color="#55d9d1" />
+        <MetricChart title={t("train.recall")} metric="recall" data={job.recent_metrics} color="#7dd8c0" />
+        <MetricChart title={t("train.map")} metric="map50" data={job.recent_metrics} color="#6abce9" />
       </div>
     </>
   );

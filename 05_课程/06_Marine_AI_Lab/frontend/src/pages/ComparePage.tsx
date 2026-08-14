@@ -3,6 +3,7 @@ import { ArrowRightLeft, Gauge, Scale, Split } from "lucide-react";
 
 import { changedTrainingParameters, trainingParameterFields, trainingParameterLabel } from "../app/trainingSummary";
 import { EducationalEmptyState } from "../components/common/EducationalEmptyState";
+import { ExperimentHypothesis } from "../components/common/ExperimentHypothesis";
 import { SectionCard } from "../components/common/SectionCard";
 import { StatusPanel } from "../components/common/StatusPanel";
 import { TelemetryStrip } from "../components/common/TelemetryStrip";
@@ -82,6 +83,10 @@ export function ComparePage() {
             <ExperimentCard title={t("compare.experimentA")} experiment={first} tone="a" />
             <ExperimentCard title={t("compare.experimentB")} experiment={second} tone="b" />
           </section>
+          <section className="hypothesis-comparison" aria-label="Recorded student hypotheses">
+            <ExperimentHypothesis title="Hypothesis before training" experiment={first} />
+            <ExperimentHypothesis title="Hypothesis before training" experiment={second} />
+          </section>
           <SectionCard title={t("compare.whatChanged")} description={t("compare.whatChangedDescription")} telemetry={t("compare.whatChanged")} tone="blue">
             <ComparisonTable fields={parameterFields} first={first} second={second} />
           </SectionCard>
@@ -117,13 +122,20 @@ function ComparisonTable({ fields, first, second }: { fields: ReadonlyArray<read
   return <div className="comparison-table"><div><span>{t("compare.field")}</span><span>{t("compare.experimentA")}</span><span>{t("compare.experimentB")}</span></div>{fields.map(([key, label]) => { const left = valueFor(first, key); const right = valueFor(second, key); return <div className={left !== right ? "changed" : ""} key={key}><strong>{label}</strong><span>{displayValue(left, key, t)}</span><span>{displayValue(right, key, t)}</span></div>; })}</div>;
 }
 
-function valueFor(experiment: Experiment, key: string) { if (key === "training_time_seconds") return experiment.training_time_seconds; if (key in experiment.metrics.latest) return experiment.metrics.latest[key as keyof typeof experiment.metrics.latest]; return experiment.parameters[key as keyof typeof experiment.parameters]; }
+function valueFor(experiment: Experiment, key: string) { if (key === "training_time_seconds") return experiment.training_time_seconds; if (key in experiment.metrics.latest) return experiment.metrics.latest[key as keyof typeof experiment.metrics.latest]; if (key === "model") return experiment.parameters.model ?? experiment.parameters.model_variant; return experiment.parameters[key as keyof typeof experiment.parameters]; }
 function displayValue(value: unknown, key: string, t: Translation) {
   if (value === undefined || value === null) return t("compare.notRecorded");
   if (key === "training_time_seconds") return t("compare.durationSeconds", { value: Number(value).toFixed(1) });
+  if (key === "model") return modelVariantLabel(value);
   if (typeof value === "boolean") return value ? t("compare.on") : t("compare.off");
   if (typeof value === "number" && ["precision", "recall", "map50"].includes(key)) return value.toFixed(3);
   if (key === "dataset_percentage") return `${value}%`;
+  return String(value);
+}
+
+function modelVariantLabel(value: unknown) {
+  if (value === "yolo26n.pt" || value === "nano") return "Nano (yolo26n.pt)";
+  if (value === "yolo26s.pt" || value === "small") return "Small (yolo26s.pt)";
   return String(value);
 }
 
@@ -146,6 +158,6 @@ function experimentStatus(status: string, t: Translation) {
 
 function formatMetricDelta(first?: number, second?: number) {
   if (typeof first !== "number" || typeof second !== "number") return "WAITING";
-  const delta = second - first;
+  const delta = first - second;
   return `${delta >= 0 ? "+" : ""}${delta.toFixed(3)}`;
 }
