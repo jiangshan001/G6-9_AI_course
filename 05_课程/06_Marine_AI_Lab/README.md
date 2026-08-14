@@ -96,6 +96,12 @@ On macOS, activate `backend/venv/bin/activate`, start `uvicorn app.main:app --re
 
 Open the Vite URL at <http://127.0.0.1:5718>.
 
+## Mac course package
+
+For an Intel MacBook Air classroom installation, use [DEPLOYMENT_README.md](DEPLOYMENT_README.md) for the shortest path or [MAC_INSTALLATION_GUIDE.md](MAC_INSTALLATION_GUIDE.md) for the complete teacher/student guide. The package includes the checked-in React production build and serves it from FastAPI, so Node.js is not needed for daily startup. Physical Intel Mac validation is still required.
+
+The Lesson 6 slide PDF, editable slide source, teacher notes, and example assets are in [docs/teaching_materials](docs/teaching_materials).
+
 During Vite development, teachers and developers can open <http://127.0.0.1:5718/dev/status> to confirm API, dataset, base-model, prediction, and error-analysis readiness. It is deliberately not linked from the student navigation.
 
 ## Configure Trash-ICRA19

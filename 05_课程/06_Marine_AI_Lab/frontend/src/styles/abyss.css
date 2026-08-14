@@ -1,0 +1,4 @@
+.abyss-scene { position:absolute; inset:0; overflow:hidden; background:radial-gradient(circle at 62% 48%,rgba(35,204,211,.22),transparent 26%),linear-gradient(145deg,#052837,#071b2a 65%,#030e19); }
+.abyss-scene__sonar { position:absolute; width:210px; height:210px; left:50%; top:50%; translate:-50% -50%; border:1px solid rgba(105,245,230,.34); border-radius:50%; box-shadow:0 0 0 45px rgba(105,245,230,.05),0 0 0 90px rgba(105,245,230,.025); }
+.abyss-scene__turtle { position:absolute; left:54%; top:43%; color:#7df5de; font-size:46px; filter:drop-shadow(0 0 18px #25aeb7); rotate:25deg; }
+.abyss-scene--fallback { min-height:260px; }

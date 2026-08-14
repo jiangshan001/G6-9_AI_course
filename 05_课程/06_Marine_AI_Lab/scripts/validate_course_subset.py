@@ -5,8 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ import yaml
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 SPLITS = ("train", "val", "test")
+SEQUENCE_PATTERN = re.compile(r"(?i)(obj|bio)\d+")
 
 
 def main() -> int:
@@ -53,6 +55,8 @@ def validate(subset: Path) -> dict[str, Any]:
     label_counts: Counter[int] = Counter()
     image_class_counts: Counter[int] = Counter()
     object_counts_by_split: dict[str, int] = {}
+    class_object_counts_by_split: dict[str, Counter[int]] = {}
+    class_image_counts_by_split: dict[str, Counter[int]] = {}
     generated_paths: set[str] = set()
 
     for split in SPLITS:
@@ -64,6 +68,8 @@ def validate(subset: Path) -> dict[str, Any]:
             raise ValidationError(f"{split} has no images.")
         split_paths[split] = images
         split_objects = 0
+        split_class_objects: Counter[int] = Counter()
+        split_class_images: Counter[int] = Counter()
         for image_path in images:
             relative = image_path.relative_to(image_root)
             generated_relative = image_path.relative_to(subset).as_posix()
@@ -76,10 +82,14 @@ def validate(subset: Path) -> dict[str, Any]:
             class_ids = validate_label(label_path, len(names))
             label_counts.update(class_ids)
             image_class_counts.update(set(class_ids))
+            split_class_objects.update(class_ids)
+            split_class_images.update(set(class_ids))
             split_objects += len(class_ids)
         object_counts_by_split[split] = split_objects
+        class_object_counts_by_split[split] = split_class_objects
+        class_image_counts_by_split[split] = split_class_images
 
-    validate_manifest(manifest, subset, split_paths, names, label_counts, image_class_counts)
+    sequence_counts = validate_manifest(manifest, subset, split_paths, names, label_counts, image_class_counts)
     split_counts = {split: len(paths) for split, paths in split_paths.items()}
     return {
         "valid": True,
@@ -90,6 +100,18 @@ def validate(subset: Path) -> dict[str, Any]:
         "object_counts": {names[index]: label_counts[index] for index in range(len(names))},
         "class_image_counts": {names[index]: image_class_counts[index] for index in range(len(names))},
         "object_counts_by_split": object_counts_by_split,
+        "class_object_counts_by_split": {
+            split: {names[index]: class_object_counts_by_split[split][index] for index in range(len(names))}
+            for split in SPLITS
+        },
+        "class_image_counts_by_split": {
+            split: {names[index]: class_image_counts_by_split[split][index] for index in range(len(names))}
+            for split in SPLITS
+        },
+        "total_sequences": sum(sequence_counts.values()),
+        "sequence_counts_by_split": sequence_counts,
+        "sequence_leakage_check": True,
+        "sequence_leakage": [],
         "manifest_matches_files": True,
         "data_yaml_resolves": True,
     }
@@ -169,7 +191,7 @@ def validate_manifest(
     names: list[str],
     label_counts: Counter[int],
     image_class_counts: Counter[int],
-) -> None:
+) -> dict[str, int]:
     expected_splits = {split: len(paths) for split, paths in split_paths.items()}
     if manifest.get("selected_images") != sum(expected_splits.values()):
         raise ValidationError("dataset_manifest.json selected_images does not match the generated files.")
@@ -183,6 +205,7 @@ def validate_manifest(
         raise ValidationError("dataset_manifest.json records must be a mapping.")
     seen_sources: set[str] = set()
     seen_generated: set[str] = set()
+    sequence_splits: dict[str, set[str]] = defaultdict(set)
     for split, images in split_paths.items():
         records_for_split = records.get(split)
         if not isinstance(records_for_split, list) or len(records_for_split) != len(images):
@@ -197,6 +220,13 @@ def validate_manifest(
                 raise ValidationError(f"dataset_manifest.json has an invalid or duplicate generated path: {generated}")
             if not source or source in seen_sources:
                 raise ValidationError(f"dataset_manifest.json has a missing or duplicate source image: {source}")
+            derived_sequence = source_sequence_id(Path(source).stem)
+            declared_sequence = str(record.get("sequence_id", derived_sequence))
+            if declared_sequence != derived_sequence:
+                raise ValidationError(
+                    f"dataset_manifest.json sequence_id {declared_sequence} does not match source {derived_sequence}."
+                )
+            sequence_splits[derived_sequence].add(split)
             seen_generated.add(generated)
             seen_sources.add(source)
 
@@ -208,6 +238,24 @@ def validate_manifest(
     actual_image_counts = {name: int(manifest.get("class_image_counts", {}).get(name, 0)) for name in names}
     if actual_image_counts != expected_image_counts:
         raise ValidationError("dataset_manifest.json class_image_counts do not match generated labels.")
+    leakage = {identifier: sorted(splits) for identifier, splits in sequence_splits.items() if len(splits) > 1}
+    if leakage:
+        raise ValidationError(f"Source sequence leakage across splits: {leakage}")
+    sequence_counts = {
+        split: sum(1 for splits in sequence_splits.values() if split in splits) for split in SPLITS
+    }
+    declared_counts = manifest.get("sequence_counts_by_split")
+    if declared_counts is not None and declared_counts != sequence_counts:
+        raise ValidationError("dataset_manifest.json sequence_counts_by_split does not match source records.")
+    declared_total = manifest.get("total_sequences")
+    if declared_total is not None and declared_total != len(sequence_splits):
+        raise ValidationError("dataset_manifest.json total_sequences does not match source records.")
+    return sequence_counts
+
+
+def source_sequence_id(stem: str) -> str:
+    match = SEQUENCE_PATTERN.search(stem)
+    return match.group(0).lower() if match else stem.lower().split("_frame", maxsplit=1)[0]
 
 
 class ValidationError(RuntimeError):

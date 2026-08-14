@@ -10,6 +10,7 @@ UPLOADS_DIR = DATA_DIR / "uploads"
 MODELS_DIR = PROJECT_ROOT / "models"
 EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+FRONTEND_DIST_DIR = PROJECT_ROOT / "frontend" / "dist"
 
 
 def ensure_runtime_directories() -> None:

@@ -2,7 +2,7 @@
 
 ## V1.1.1 relocation and real smoke-test follow-up
 
-The official project root moved to `C:\Users\young\Desktop\zq\UCharm\AI课程\AI_拯救海龟计划\05_课程\06_Marine_AI_Lab`. Active source, setup scripts, launchers, and current documentation now use relative paths or paths derived from the project root; historical reports were left intact.
+The official project root was relocated during development. Active source, setup scripts, launchers, and current documentation use relative paths or paths derived from the project root; historical reports retain only repository-relative references.
 
 On 2026-08-11, the first real Trash-ICRA19 smoke test completed with a deterministic 100-image subset and one real local `exp_001` training run. Dataset, augmentation, training, experiment, prediction, Error Detective, reflection persistence, Vite proxy, and CORS paths all used real local files and responses. See [docs/TRASH_ICRA19_SMOKE_TEST.md](docs/TRASH_ICRA19_SMOKE_TEST.md) for exact counts, metrics, artifacts, and the browser-tooling limitation. This addendum supersedes the time-sensitive missing-dataset/model prerequisite statements in the initial V1.1 audit record below.
 
