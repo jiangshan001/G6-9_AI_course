@@ -26,6 +26,8 @@ class DatasetService:
     def __init__(self, course_subset_dir: Path = COURSE_SUBSET_DIR) -> None:
         self.course_subset_dir = course_subset_dir
         self.dataset_yaml = self.course_subset_dir / "dataset.yaml"
+        self._definition_cache: tuple[tuple[str, int, int], dict] | None = None
+        self._label_cache: dict[tuple[str, int, int], list[int]] = {}
 
     def is_configured(self) -> bool:
         return self.dataset_yaml.exists()
@@ -110,13 +112,24 @@ class DatasetService:
         return str(manifest.get("base_dataset_revision")) if isinstance(manifest, dict) and manifest.get("base_dataset_revision") else None
 
     def definition(self) -> dict:
+        """Return dataset.yaml, reparsing it only when the file itself changes.
+
+        ``label_file`` resolves a split directory for every image, so an
+        uncached parse here costs one YAML load per image in the subset.
+        """
         if not self.is_configured():
             raise DatasetNotConfiguredError(MISSING_DATASET_MESSAGE)
+        status = self.dataset_yaml.stat()
+        signature = (str(self.dataset_yaml), status.st_mtime_ns, status.st_size)
+        cached = self._definition_cache
+        if cached is not None and cached[0] == signature:
+            return dict(cached[1])
         with self.dataset_yaml.open("r", encoding="utf-8") as file:
             definition = yaml.safe_load(file) or {}
         if not isinstance(definition, dict):
             raise DatasetNotConfiguredError("dataset.yaml must contain a mapping.")
-        return definition
+        self._definition_cache = (signature, definition)
+        return dict(definition)
 
     def split_image_directory(self, split: str) -> Path:
         definition = self.definition()
@@ -172,10 +185,22 @@ class DatasetService:
         destination.write_text("\n".join(str(path.resolve()) for path in selected) + "\n", encoding="utf-8")
         return destination, chosen_count
 
-    @staticmethod
-    def _class_ids(label_path: Path) -> Iterable[int]:
-        if not label_path.exists():
+    def _class_ids(self, label_path: Path) -> Iterable[int]:
+        """Read the class ids of one YOLO label file, cached per unchanged file."""
+        try:
+            status = label_path.stat()
+        except OSError:
             return []
+        key = (str(label_path), status.st_size, status.st_mtime_ns)
+        cached = self._label_cache.get(key)
+        if cached is not None:
+            return cached
+        parsed = self._parse_class_ids(label_path)
+        self._label_cache[key] = parsed
+        return parsed
+
+    @staticmethod
+    def _parse_class_ids(label_path: Path) -> list[int]:
         class_ids: list[int] = []
         for line in label_path.read_text(encoding="utf-8").splitlines():
             parts = line.split()

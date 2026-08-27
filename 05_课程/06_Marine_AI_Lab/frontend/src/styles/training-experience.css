@@ -27,7 +27,10 @@
 .advanced-settings-panel__heading > div { display: flex; align-items: center; gap: 8px; color: var(--cyan); }
 .advanced-settings-panel__heading strong { font-size: 0.84rem; }
 .advanced-settings-panel__heading > span { color: var(--muted); font-size: 0.72rem; line-height: 1.4; }
+.advanced-settings-panel__note { margin: 0; padding: 9px 11px; color: var(--muted); border-left: 2px solid var(--cyan); background: rgba(58, 180, 181, 0.08); font-size: 0.7rem; line-height: 1.5; }
+.advanced-settings-panel__note strong { color: #d7fffb; }
 .settings-advanced-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.training-setting select:disabled { opacity: 0.5; cursor: not-allowed; }
 .setting-reset { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 7px 8px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; background: rgba(2, 20, 31, 0.34); font-size: 0.68rem; font-weight: 700; }
 .setting-reset:hover { color: var(--cyan); border-color: var(--line-bright); }
 .model-variant-note { display: grid; gap: 4px; padding: 10px 11px; border-left: 2px solid var(--cyan); background: rgba(58, 180, 181, 0.08); }

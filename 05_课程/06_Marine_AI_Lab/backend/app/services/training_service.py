@@ -43,6 +43,9 @@ class TrainingService:
         parameters = request.model_dump(exclude={"hypothesis"})
         parameters["model"] = variant.filename
         parameters["model_variant"] = variant.key
+        # Ultralytics decides optimizer, lr0 and momentum itself when
+        # optimizer='auto', so the requested learning rate is not applied then.
+        parameters["learning_rate_applied"] = request.optimizer != "auto"
         parameters["device"] = device.device
         parameters["model_path"] = str(model_path)
         active_version = dataset_version_service.active_manifest()

@@ -32,19 +32,20 @@ export function ContributionPage() {
     if (!saved) return;
     void api.contributionSubmission(saved).then((next) => {
       setSubmission(next);
-      const restored = Object.fromEntries(next.annotations.map((item) => [item.image_id, item.annotations]));
-      setAnnotations(restored);
+      setAnnotations(restoreAnnotations(next));
       setSelectedId(next.images[0]?.id ?? "");
       setReview(next.review ?? undefined);
       setVersion(next.dataset_version);
       setStep(next.status === "committed" ? "complete" : next.review?.ready ? "review" : "annotate");
-    }).catch(() => localStorage.removeItem(storageKey));
+    }).catch(() => clearStoredSubmission(saved));
   }, []);
   useEffect(() => {
-    if (submission) localStorage.setItem(storageKey, submission.id);
+    // A submission where every file was rejected has nothing to resume.
+    if (submission?.images.length) localStorage.setItem(storageKey, submission.id);
+    else if (submission) localStorage.removeItem(storageKey);
   }, [submission]);
   useEffect(() => {
-    if (submission) localStorage.setItem(`${storageKey}:${submission.id}:annotations`, JSON.stringify(annotations));
+    if (submission) localStorage.setItem(annotationsKey(submission.id), JSON.stringify(annotations));
   }, [annotations, submission]);
 
   const payload = useMemo(() => submission?.images.map((image) => ({ image_id: image.id, annotations: annotations[image.id] ?? [] })) ?? [], [annotations, submission]);
@@ -105,7 +106,7 @@ export function ContributionPage() {
     setReview(undefined);
   }
   function startNewContribution() {
-    localStorage.removeItem(storageKey);
+    clearStoredSubmission(submission?.id);
     setSubmission(undefined);
     setAnnotations({});
     setSelectedId("");
@@ -121,7 +122,7 @@ export function ContributionPage() {
       {error ? <StatusPanel title="Check the contribution" tone="error" detail={error} /> : null}
       {submission?.rejected.length ? <StatusPanel title="Some selected files were not staged" detail={submission.rejected.map((item) => `${item.filename}: ${item.reason}`).join(" ")} /> : null}
       {!dataset.loading && !dataset.data?.configured ? <StatusPanel title="Dataset Not Ready" detail="The course dataset must be prepared before student images can create a version." /> : null}
-      {!submission ? <UploadPanel uploading={uploading} onFiles={upload} /> : null}
+      {!submission || !submission.images.length ? <UploadPanel uploading={uploading} onFiles={upload} /> : null}
       {submission && step === "annotate" ? <>
         <section className="contribution-active-version"><span>Active Dataset Version</span><strong>{dataset.data?.active_version?.name ?? "Checking local dataset"}</strong><p>New student images are added to Train only. Validation and Test stay frozen.</p></section>
         <ContributionAnnotation submission={submission} selectedId={selectedId} annotations={annotations} classes={dataset.data?.classes ?? ["plastic", "bio", "rov"]} onSelect={setSelectedId} onChange={changeAnnotations} />
@@ -133,6 +134,29 @@ export function ContributionPage() {
       </> : null}
     </AppShell>
   );
+}
+
+function annotationsKey(submissionId: string) {
+  return `${storageKey}:${submissionId}:annotations`;
+}
+
+/** Prefer the local draft: boxes drawn since the last review are only stored there. */
+function restoreAnnotations(submission: ContributionSubmission): AnnotationMap {
+  const saved = submission.annotations.map((item) => [item.image_id, item.annotations] as const);
+  const server = Object.fromEntries(saved) as AnnotationMap;
+  if (submission.status === "committed") return server;
+  try {
+    const draft = JSON.parse(localStorage.getItem(annotationsKey(submission.id)) ?? "null") as AnnotationMap | null;
+    if (!draft || typeof draft !== "object") return server;
+    return Object.fromEntries(submission.images.map((image) => [image.id, draft[image.id] ?? server[image.id] ?? []]));
+  } catch {
+    return server;
+  }
+}
+
+function clearStoredSubmission(submissionId?: string) {
+  localStorage.removeItem(storageKey);
+  if (submissionId) localStorage.removeItem(annotationsKey(submissionId));
 }
 
 function UploadPanel({ uploading, onFiles }: { uploading: boolean; onFiles: (files: File[]) => void }) {

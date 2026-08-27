@@ -167,6 +167,9 @@ export type Experiment = {
     selected_base_training_images?: number;
     dataset_version_id?: string;
     dataset_version_name?: string;
+    learning_rate_applied?: boolean;
+    applied_optimizer?: string;
+    applied_learning_rate?: number;
   };
   metrics: { history: MetricPoint[]; latest: MetricPoint };
 };
@@ -211,6 +214,9 @@ export type ErrorReport = {
   experiment_id?: string;
   source_split?: string;
   iou_threshold: number;
+  prediction_confidence_threshold?: number;
+  max_detections_per_image?: number;
+  capped_images?: number;
   items: ErrorItem[];
   summary: Record<string, number>;
 };

@@ -92,11 +92,12 @@ export function ErrorAnalysisPage() {
           {report?.configured ? (
             <>
               <section className="metric-grid error-metric-grid">
-                <MetricCard label={t("errors.mistakes")} value={mistakeCount} hint={t("errors.mistakesHint")} tone="coral" />
+                <MetricCard label={t("errors.mistakes")} value={mistakeCount} hint={mistakeHint(report.prediction_confidence_threshold, t)} tone="coral" />
                 <MetricCard label={t("errors.falseNegative")} value={report.summary.false_negative ?? 0} tone="amber" />
                 <MetricCard label={t("errors.falsePositive")} value={report.summary.false_positive ?? 0} tone="coral" />
                 <MetricCard label={t("errors.wrongClass")} value={report.summary.wrong_class ?? 0} tone="blue" />
               </section>
+              {report.capped_images ? <StatusPanel title="Counted up to the per-image detection limit" detail={`${report.capped_images} of the inspected images reached the limit of ${report.max_detections_per_image} detections, so the mistake counts for those images are a lower bound. A model that predicts this many boxes is still very undertrained.`} /> : null}
               <SectionCard title={t("errors.filter")} description={t("errors.filterDescription")} telemetry={t("errors.filter")} tone="amber">
                 <div className="outcome-filter">
                   {(["all", "false_positive", "false_negative", "wrong_class"] as OutcomeFilter[]).map((value) => <button type="button" className={outcomeFilter === value ? "idea-choice active" : "idea-choice"} key={value} onClick={() => changeFilter(value)}>{readableOutcome(value, t)}</button>)}
@@ -118,6 +119,11 @@ export function ErrorAnalysisPage() {
       ) : null}
     </AppShell>
   );
+}
+
+function mistakeHint(threshold: number | undefined, t: (key: string) => string) {
+  const base = t("errors.mistakesHint");
+  return typeof threshold === "number" ? `${base} · CONFIDENCE ≥ ${threshold.toFixed(2)}` : base;
 }
 
 function readableOutcome(value: string, t: (key: string) => string) {

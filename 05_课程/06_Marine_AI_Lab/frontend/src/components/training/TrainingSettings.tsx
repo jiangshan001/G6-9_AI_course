@@ -30,6 +30,7 @@ export function TrainingSettings({ draft, dataset, variants, onChange }: Props) 
     ?? dataset?.active_version?.added_images_count
     ?? 0;
   const selectedVariant = variants.find((variant) => variant.id === draft.model);
+  const learningRateApplies = draft.optimizer !== "auto";
 
   return (
     <section className="training-settings" aria-label="Experiment settings">
@@ -86,13 +87,14 @@ export function TrainingSettings({ draft, dataset, variants, onChange }: Props) 
           <SettingSelect label="Image Size" hint="Resizes training images before the model sees them." value={draft.image_size} onChange={(value) => change("image_size", Number(value) as TrainingConfig["image_size"])} options={[320, 416, 512, 640].map((value) => ({ value, label: `${value} px` }))} onReset={() => reset("image_size")} />
           <SettingSelect label="Batch Size" hint="Images processed together. Lower values are safer on classroom hardware." value={draft.batch_size} onChange={(value) => change("batch_size", Number(value))} options={[1, 2, 4, 8].map((value) => ({ value, label: String(value) }))} onReset={() => reset("batch_size")} />
           <SettingSelect label="Optimizer" hint="Controls how model weights are updated after each batch." value={draft.optimizer} onChange={(value) => change("optimizer", value as TrainingConfig["optimizer"])} options={["auto", "SGD", "Adam", "AdamW"].map((value) => ({ value, label: value }))} onReset={() => reset("optimizer")} />
-          <SettingSelect label="Learning Rate" hint="Sets the size of each update. Larger is not automatically better." value={draft.learning_rate} onChange={(value) => change("learning_rate", Number(value))} options={[0.001, 0.005, 0.01, 0.02].map((value) => ({ value, label: String(value) }))} onReset={() => reset("learning_rate")} />
+          <SettingSelect label="Learning Rate" hint={learningRateApplies ? "Sets the size of each update. Larger is not automatically better." : "Optimizer = auto lets Ultralytics choose the learning rate, so this value is not used."} value={draft.learning_rate} disabled={!learningRateApplies} onChange={(value) => change("learning_rate", Number(value))} options={[0.001, 0.005, 0.01, 0.02].map((value) => ({ value, label: String(value) }))} onReset={() => reset("learning_rate")} />
           <SettingSelect label="Early Stopping / Patience" hint="Stops after this many epochs with no validation improvement. 0 disables it." value={draft.patience} onChange={(value) => change("patience", Number(value))} options={[0, 10, 20, 30].map((value) => ({ value, label: String(value) }))} onReset={() => reset("patience")} />
           <label className="training-setting training-setting--seed">
             <span><strong>Random Seed</strong><small>Keeps data ordering reproducible for a fair comparison.</small></span>
             <div><input min="0" max="2147483647" type="number" value={draft.random_seed} onChange={(event) => change("random_seed", Number(event.target.value))} /><ResetButton onClick={() => reset("random_seed")} /></div>
           </label>
         </div>
+        {learningRateApplies ? null : <p className="advanced-settings-panel__note">Optimizer is set to <strong>auto</strong>, so Ultralytics selects the optimizer and learning rate for this run and the Learning Rate above is not applied. Choose SGD, Adam, or AdamW to make Learning Rate a real experiment variable.</p>}
       </div> : null}
     </section>
   );

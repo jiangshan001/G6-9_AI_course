@@ -17,6 +17,11 @@ from app.services.dataset_version_service import DatasetVersionService, dataset_
 from app.utils.json_files import read_json, utc_now, write_json
 
 
+# Cached display sizes keep the annotation page responsive with phone photos.
+PREVIEW_DIR_NAME = "previews"
+PREVIEW_MAX_EDGE = {"thumbnail": 320, "display": 1600}
+
+
 class ContributionError(RuntimeError):
     pass
 
@@ -109,7 +114,7 @@ class ContributionService:
         write_json(self._submission_path(submission_id), submission)
         return {"dataset_version": version.model_dump(), "review": result}
 
-    def image_file(self, submission_id: str, image_id: str) -> Path:
+    def image_file(self, submission_id: str, image_id: str, variant: str = "original") -> Path:
         submission = self._load_submission(submission_id)
         image = next((item for item in submission["images"] if item["id"] == image_id), None)
         if not image:
@@ -118,7 +123,30 @@ class ContributionService:
         path = resolved_inside(directory / str(image["storage_name"]), directory)
         if not path.is_file():
             raise ContributionError("Student image file is no longer available.")
-        return path
+        if variant not in PREVIEW_MAX_EDGE:
+            return path
+        return self._preview_file(directory, image_id, path, PREVIEW_MAX_EDGE[variant])
+
+    def _preview_file(self, directory: Path, image_id: str, source: Path, max_edge: int) -> Path:
+        """Return a cached downscaled copy so the browser never decodes a full phone photo.
+
+        Annotation coordinates are stored normalised, so a smaller display copy
+        keeps every box exactly where the student drew it.
+        """
+        preview = directory / PREVIEW_DIR_NAME / f"{image_id}_{max_edge}.jpg"
+        if preview.is_file() and preview.stat().st_mtime_ns >= source.stat().st_mtime_ns:
+            return preview
+        try:
+            with Image.open(source) as opened:
+                if max(opened.size) <= max_edge:
+                    return source
+                copy = opened.convert("RGB")
+                copy.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+                preview.parent.mkdir(parents=True, exist_ok=True)
+                copy.save(preview, format="JPEG", quality=82, optimize=True)
+        except (UnidentifiedImageError, OSError, ValueError):
+            return source
+        return preview
 
     def _validate(self, submission: dict[str, Any], payload: dict[str, Any]) -> dict[str, Any]:
         images = submission.get("images", [])

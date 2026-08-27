@@ -18,15 +18,26 @@ export function AnnotationCanvas({ imageUrl, imageName, boxes, onChange }: Props
   const wrap = useRef<HTMLDivElement>(null);
   const stage = useRef<Konva.Stage>(null);
   const [image, setImage] = useState<HTMLImageElement>();
+  const [failed, setFailed] = useState(false);
   const [canvasWidth, setCanvasWidth] = useState(720);
   const [selectedId, setSelectedId] = useState<string>();
   const [drawing, setDrawing] = useState<DrawBox>();
 
   useEffect(() => {
+    // Clear the previous picture first: without this the canvas keeps showing
+    // the image the student just navigated away from, and sizes the new boxes
+    // against the wrong aspect ratio.
+    setImage(undefined);
+    setFailed(false);
+    setSelectedId(undefined);
+    setDrawing(undefined);
+    let active = true;
     const source = new window.Image();
-    source.onload = () => setImage(source);
+    source.decoding = "async";
+    source.onload = () => { if (active) setImage(source); };
+    source.onerror = () => { if (active) setFailed(true); };
     source.src = imageUrl;
-    return () => { source.onload = null; };
+    return () => { active = false; source.onload = null; source.onerror = null; };
   }, [imageUrl]);
   useEffect(() => {
     const element = wrap.current;
@@ -39,7 +50,8 @@ export function AnnotationCanvas({ imageUrl, imageName, boxes, onChange }: Props
   }, []);
   const width = canvasWidth;
   const height = image ? Math.round(width * image.naturalHeight / image.naturalWidth) : Math.round(width * 0.62);
-  const imageBoxes = boxes.map((box) => ({ ...box, id: box.id ?? crypto.randomUUID(), x: box.x * width, y: box.y * height, width: box.width * width, height: box.height * height }));
+  // A stable fallback id keeps React keys and drag targets from changing on every render.
+  const imageBoxes = boxes.map((box, index) => ({ ...box, id: box.id ?? `box-${index}`, x: box.x * width, y: box.y * height, width: box.width * width, height: box.height * height }));
 
   function point() {
     return stage.current?.getPointerPosition();
@@ -62,7 +74,7 @@ export function AnnotationCanvas({ imageUrl, imageName, boxes, onChange }: Props
   function finish() {
     if (!drawing) return;
     if (drawing.width >= 8 && drawing.height >= 8) {
-      const box: AnnotationBox = { id: crypto.randomUUID(), class_name: "", x: drawing.x / width, y: drawing.y / height, width: drawing.width / width, height: drawing.height / height };
+      const box: AnnotationBox = { id: newBoxId(), class_name: "", x: drawing.x / width, y: drawing.y / height, width: drawing.width / width, height: drawing.height / height };
       onChange([...boxes, box]);
       setSelectedId(box.id);
     }
@@ -111,9 +123,15 @@ export function AnnotationCanvas({ imageUrl, imageName, boxes, onChange }: Props
           }))}
         </Layer>
       </Stage>
-      {!image ? <p>Loading {imageName}</p> : null}
+      {image ? null : <p>{failed ? `${imageName} could not be loaded. Check that the backend is running, then reselect the image.` : `Loading ${imageName}`}</p>}
     </div>
   );
+}
+
+/** crypto.randomUUID is unavailable outside secure contexts, e.g. over a classroom LAN address. */
+function newBoxId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return `box-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 function clamp(value: number, minimum: number, maximum: number) {

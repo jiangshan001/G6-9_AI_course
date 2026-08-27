@@ -28,6 +28,7 @@ class DatasetVersionService:
         self.root = root
         self.versions_dir = self.root / "versions"
         self.active_path = self.root / "active.json"
+        self._hash_cache: dict[tuple[str, int, int], str] = {}
 
     def active_summary(self) -> DatasetVersionSummary | None:
         manifest = self.active_manifest()
@@ -305,8 +306,27 @@ class DatasetVersionService:
             rows.append(f"{class_ids[str(annotation['class_name'])]} {center_x:.6f} {center_y:.6f} {width:.6f} {height:.6f}")
         return "\n".join(rows) + ("\n" if rows else "")
 
+    def _sha256(self, path: Path) -> str:
+        """Hash a dataset image, reusing the digest while the file is untouched.
+
+        Duplicate detection hashes the whole course subset on every student
+        upload, so the cache is keyed on identity plus size and modification
+        time and recomputes as soon as a file actually changes.
+        """
+        try:
+            status = path.stat()
+        except OSError:
+            return self._digest(path)
+        key = (str(path), status.st_size, status.st_mtime_ns)
+        cached = self._hash_cache.get(key)
+        if cached is not None:
+            return cached
+        digest = self._digest(path)
+        self._hash_cache[key] = digest
+        return digest
+
     @staticmethod
-    def _sha256(path: Path) -> str:
+    def _digest(path: Path) -> str:
         digest = hashlib.sha256()
         with path.open("rb") as file:
             for block in iter(lambda: file.read(1024 * 1024), b""):

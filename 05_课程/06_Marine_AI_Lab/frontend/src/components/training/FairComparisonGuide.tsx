@@ -1,6 +1,6 @@
 import { CheckCircle2, Scale, SplitSquareVertical } from "lucide-react";
 
-import { comparisonParameterFields, trainingParameterLabel } from "../../app/trainingSummary";
+import { effectiveComparisonFields, trainingParameterLabel } from "../../app/trainingSummary";
 import { useI18n } from "../../i18n/I18nProvider";
 import type { Experiment, TrainingConfig } from "../../types/api";
 
@@ -12,7 +12,7 @@ export function FairComparisonGuide({ previous, draft, activeVersionName }: { pr
   const planned = { ...draft, dataset_version_name: activeVersionName };
   const savedParameters = previous.parameters as Record<string, unknown>;
   const plannedParameters = planned as Record<string, unknown>;
-  const changed = comparisonParameterFields.filter((key) => savedParameters[key] !== undefined && plannedParameters[key] !== undefined && savedParameters[key] !== plannedParameters[key]).map((key) => ({ key, label: trainingParameterLabel(key, t), before: savedParameters[key], after: plannedParameters[key] }));
+  const changed = effectiveComparisonFields(previous.parameters, planned).filter((key) => savedParameters[key] !== undefined && plannedParameters[key] !== undefined && savedParameters[key] !== plannedParameters[key]).map((key) => ({ key, label: trainingParameterLabel(key, t), before: savedParameters[key], after: plannedParameters[key] }));
   const fair = changed.length === 1;
 
   return (

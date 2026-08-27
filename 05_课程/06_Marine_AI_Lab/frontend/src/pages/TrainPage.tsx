@@ -53,9 +53,11 @@ export function TrainPage() {
     const selected = experiments.data.find((experiment) => experiment.status === "queued" || experiment.status === "running") ?? experiments.data.find((experiment) => experiment.status === "completed");
     if (!selected) return;
     setJobId(selected.id);
-    setDraft(draftFromExperiment(selected, draft));
+    // Reattaching must not undo a setting carried over from Error Detective,
+    // which is applied before the experiment list finishes loading.
+    setDraft({ ...draftFromExperiment(selected, draft), ...suggestedSettings(searchParams.get("suggestion")) });
     setHypothesis(selected.hypothesis ?? "");
-  }, [draft, experiments.data, jobId, setDraft]);
+  }, [draft, experiments.data, jobId, searchParams, setDraft]);
   useEffect(() => {
     if (appliedSuggestion.current) return;
     appliedSuggestion.current = true;

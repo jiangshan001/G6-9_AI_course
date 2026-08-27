@@ -23,6 +23,8 @@ import { translateCurrent } from "../i18n/I18nProvider";
 
 const apiBase = import.meta.env.VITE_API_BASE_URL ?? "";
 
+export type ContributionImageVariant = "original" | "display" | "thumbnail";
+
 export class ApiError extends Error {
   constructor(message: string, public readonly status?: number) {
     super(message);
@@ -94,7 +96,8 @@ export const api = {
     return request<ContributionSubmission>("/api/contributions/upload", { method: "POST", body: data });
   },
   contributionSubmission: (submissionId: string) => request<ContributionSubmission>(`/api/contributions/${encodeURIComponent(submissionId)}`),
-  contributionImage: (submissionId: string, imageId: string) => assetUrl(`/api/contributions/${encodeURIComponent(submissionId)}/images/${encodeURIComponent(imageId)}`),
+  contributionImage: (submissionId: string, imageId: string, variant: ContributionImageVariant = "original") =>
+    assetUrl(`/api/contributions/${encodeURIComponent(submissionId)}/images/${encodeURIComponent(imageId)}?variant=${variant}`),
   reviewContribution: (submissionId: string, images: Array<{ image_id: string; annotations: AnnotationBox[] }>) =>
     request<ContributionReview>(`/api/contributions/${encodeURIComponent(submissionId)}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ images }) }),
   commitContribution: (submissionId: string, images: Array<{ image_id: string; annotations: AnnotationBox[] }>) =>

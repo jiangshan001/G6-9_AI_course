@@ -23,11 +23,11 @@ export function ContributionAnnotation({ submission, selectedId, annotations, cl
     <section className="contribution-annotation">
       <aside className="contribution-image-list" aria-label="Uploaded images">
         <div><Boxes size={17} /><strong>Uploaded images</strong><span>{submission.images.length} ready for annotation</span></div>
-        {submission.images.map((image) => <button className={image.id === selected.id ? "contribution-thumb is-active" : "contribution-thumb"} key={image.id} type="button" onClick={() => onSelect(image.id)}><img alt={image.filename} src={api.contributionImage(submission.id, image.id)} /><span>{image.filename}</span><b>{(annotations[image.id] ?? []).length}</b></button>)}
+        {submission.images.map((image) => <button className={image.id === selected.id ? "contribution-thumb is-active" : "contribution-thumb"} key={image.id} type="button" onClick={() => onSelect(image.id)}><img alt={image.filename} decoding="async" loading="lazy" src={api.contributionImage(submission.id, image.id, "thumbnail")} /><span>{image.filename}</span><b>{(annotations[image.id] ?? []).length}</b></button>)}
       </aside>
       <div className="contribution-canvas-panel">
         <div className="contribution-canvas-panel__heading"><div><span>Draw Bounding Boxes</span><strong>{selected.filename}</strong></div><small>{selected.width} × {selected.height} px</small></div>
-        <AnnotationCanvas imageUrl={api.contributionImage(submission.id, selected.id)} imageName={selected.filename} boxes={boxes} onChange={(next) => onChange(selected.id, next)} />
+        <AnnotationCanvas imageUrl={api.contributionImage(submission.id, selected.id, "display")} imageName={selected.filename} boxes={boxes} onChange={(next) => onChange(selected.id, next)} />
       </div>
       <AnnotationInspector image={selected} boxes={boxes} classes={classes} onChange={(next) => onChange(selected.id, next)} />
     </section>

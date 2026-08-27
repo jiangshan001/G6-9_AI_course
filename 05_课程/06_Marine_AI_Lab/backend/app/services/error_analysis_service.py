@@ -16,6 +16,10 @@ from app.utils.json_files import read_json, utc_now, write_json
 
 
 IOU_THRESHOLD = 0.50
+# The UI only ever displays predictions at or above this confidence, so the
+# matched outcomes and the mistake counts are measured at the same threshold.
+PREDICTION_CONFIDENCE = 0.10
+MAX_DETECTIONS = 100
 
 
 class ErrorAnalysisUnavailableError(RuntimeError):
@@ -32,7 +36,11 @@ class ErrorAnalysisService:
             raise ErrorAnalysisUnavailableError(str(error)) from error
         cached_path = experiment_dir / "predictions" / "errors.json"
         if cached_path.exists() and not refresh:
-            return read_json(cached_path, self._setup_state("No cached error analysis is available."))
+            cached = read_json(cached_path, {})
+            # Reports measured at a different confidence threshold cannot be
+            # compared with new ones, so those are recomputed instead of shown.
+            if cached.get("prediction_confidence_threshold") == PREDICTION_CONFIDENCE:
+                return cached
         if find_spec("ultralytics") is None:
             return self._setup_state("Ultralytics is not installed in backend/venv.")
         try:
@@ -46,7 +54,7 @@ class ErrorAnalysisService:
             return self._setup_state("The configured course subset has no validation or test images.")
 
         try:
-            items, summary = self._evaluate(model_path, images[:limit], split)
+            items, summary, capped_images = self._evaluate(model_path, images[:limit], split)
         except Exception as error:
             raise ErrorAnalysisUnavailableError(f"Error analysis failed: {error}") from error
         report = {
@@ -54,6 +62,9 @@ class ErrorAnalysisService:
             "experiment_id": experiment_id,
             "source_split": split,
             "iou_threshold": IOU_THRESHOLD,
+            "prediction_confidence_threshold": PREDICTION_CONFIDENCE,
+            "max_detections_per_image": MAX_DETECTIONS,
+            "capped_images": capped_images,
             "generated_at": utc_now(),
             "items": items,
             "summary": dict(summary),
@@ -72,7 +83,7 @@ class ErrorAnalysisService:
         write_json(reflection_path, reflections)
         return {"saved": True, "reflection_count": len(reflections)}
 
-    def _evaluate(self, model_path: Path, image_paths: list[Path], split: str) -> tuple[list[dict[str, Any]], Counter[str]]:
+    def _evaluate(self, model_path: Path, image_paths: list[Path], split: str) -> tuple[list[dict[str, Any]], Counter[str], int]:
         from ultralytics import YOLO
 
         model = YOLO(str(model_path))
@@ -80,16 +91,19 @@ class ErrorAnalysisService:
         class_frequency = self._training_class_frequency(names)
         results = model.predict(
             source=[str(path) for path in image_paths],
-            conf=0.001,
+            conf=PREDICTION_CONFIDENCE,
             device=detect_device().device,
             verbose=False,
-            max_det=300,
+            max_det=MAX_DETECTIONS,
         )
         items: list[dict[str, Any]] = []
         summary: Counter[str] = Counter()
+        capped_images = 0
         for image_path, result in zip(image_paths, results):
             ground_truth = self._ground_truth(image_path, split, names)
             predictions = self._predictions(result, names)
+            if len(predictions) >= MAX_DETECTIONS:
+                capped_images += 1
             outcomes = self._match(ground_truth, predictions)
             errors = [outcome for outcome in outcomes if outcome["outcome"] != "true_positive"]
             for error in errors:
@@ -108,7 +122,7 @@ class ErrorAnalysisService:
                         "evidence": self._evidence(ground_truth, errors, class_frequency),
                     }
                 )
-        return items, summary
+        return items, summary, capped_images
 
     @staticmethod
     def _training_class_frequency(names: list[str]) -> dict[str, int]:
@@ -259,7 +273,14 @@ class ErrorAnalysisService:
 
     @staticmethod
     def _setup_state(reason: str) -> dict[str, Any]:
-        return {"configured": False, "reason": reason, "items": [], "summary": {}, "iou_threshold": IOU_THRESHOLD}
+        return {
+            "configured": False,
+            "reason": reason,
+            "items": [],
+            "summary": {},
+            "iou_threshold": IOU_THRESHOLD,
+            "prediction_confidence_threshold": PREDICTION_CONFIDENCE,
+        }
 
 
 error_analysis_service = ErrorAnalysisService()

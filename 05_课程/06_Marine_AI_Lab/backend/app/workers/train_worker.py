@@ -5,6 +5,7 @@ import shutil
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 from app.services.experiment_service import experiment_service
 from app.services.model_service import base_model_service
@@ -56,7 +57,9 @@ def main() -> int:
                     "erasing": 0.0,
                 }
             )
-        YOLO(str(parameters.get("model_path") or base_model_service.path(parameters["model"]))).train(**train_options)
+        model = YOLO(str(parameters.get("model_path") or base_model_service.path(parameters["model"])))
+        model.train(**train_options)
+        record_applied_optimizer(experiment_dir, parameters, model)
         normalise_artifacts(experiment_dir)
         metrics = experiment_service.metrics_from_csv(experiment_dir / "metrics.csv")
         write_json(experiment_dir / "metrics.json", metrics)
@@ -82,6 +85,26 @@ def main() -> int:
         )
         print(f"Marine AI Lab training failed: {error}", file=sys.stderr)
         return 1
+
+
+def record_applied_optimizer(experiment_dir: Path, parameters: dict[str, Any], model: Any) -> None:
+    """Store the optimizer and learning rate Ultralytics actually used.
+
+    With ``optimizer='auto'`` Ultralytics picks its own optimizer and lr0 and
+    ignores the requested ``lr0`` entirely, so the requested value alone would
+    not describe the run. The values below are read back from the real torch
+    optimizer that trained the model.
+    """
+    optimizer = getattr(getattr(model, "trainer", None), "optimizer", None)
+    groups = getattr(optimizer, "param_groups", None)
+    if optimizer is None or not groups:
+        return
+    first = groups[0]
+    learning_rate = first.get("initial_lr", first.get("lr"))
+    parameters["applied_optimizer"] = type(optimizer).__name__
+    if learning_rate is not None:
+        parameters["applied_learning_rate"] = round(float(learning_rate), 8)
+    write_json(experiment_dir / "parameters.json", parameters)
 
 
 def normalise_artifacts(experiment_dir: Path) -> None:
